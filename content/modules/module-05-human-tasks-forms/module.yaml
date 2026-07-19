@@ -1,0 +1,20 @@
+id: module-05
+slug: human-tasks-forms
+title: Human Tasks and Forms
+order: 5
+description: Design Tasklist work, assignment, form data, validation, and escalation.
+unlock:
+  type: module_completed
+  module_id: module-04
+total_xp: 300
+lessons:
+  - lessons/lesson-05-01.md
+  - lessons/lesson-05-02.md
+  - lessons/lesson-05-03.md
+  - lessons/lesson-05-04.md
+  - lessons/lesson-05-05.md
+quizzes:
+  - quizzes/quiz-05-01.json
+labs:
+  - labs/lab-05-01.md
+  - labs/lab-05-02.md

@@ -1,0 +1,224 @@
+{
+  "id": "quiz-04-01",
+  "lesson_id": "lesson-04-05",
+  "title": "Variables and Expressions Check",
+  "passing_score": 80,
+  "questions": [
+    {
+      "id": "question-04-01-01",
+      "type": "single_choice",
+      "prompt": "What is the safest REST representation for an amount used as a number?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An untyped sentence"
+        },
+        {
+          "id": "b",
+          "text": "A serialized Java object"
+        },
+        {
+          "id": "c",
+          "text": "A numeric value with Integer, Long, or Double type"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Explicit numeric values avoid string coercion ambiguity.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Explicit numeric values avoid string coercion ambiguity.",
+        "similar_example": "Apply the same distinction to Variables and Expressions in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-04-01-02",
+      "type": "single_choice",
+      "prompt": "Where is a process variable normally visible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only in Cockpit"
+        },
+        {
+          "id": "b",
+          "text": "Across executions in the process instance subject to scope rules"
+        },
+        {
+          "id": "c",
+          "text": "Only inside one HTML form"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Process variables are instance data; local variables have narrower execution scope.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Process variables are instance data; local variables have narrower execution scope.",
+        "similar_example": "Apply the same distinction to Variables and Expressions in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-04-01-03",
+      "type": "single_choice",
+      "prompt": "Why use input/output mapping?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To make an activity data boundary explicit"
+        },
+        {
+          "id": "b",
+          "text": "To replace sequence flow"
+        },
+        {
+          "id": "c",
+          "text": "To create an extra process engine"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Mappings reduce coupling by selecting activity inputs and outputs.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Mappings reduce coupling by selecting activity inputs and outputs.",
+        "similar_example": "Apply the same distinction to Variables and Expressions in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-04-01-04",
+      "type": "single_choice",
+      "prompt": "Which syntax belongs on a common Camunda 7 BPMN gateway condition?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A SQL trigger"
+        },
+        {
+          "id": "b",
+          "text": "A JavaScript npm callback"
+        },
+        {
+          "id": "c",
+          "text": "A Unified EL/JUEL-style ${...} expression"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Camunda 7 BPMN condition expressions commonly use Unified EL/JUEL conventions.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Camunda 7 BPMN condition expressions commonly use Unified EL/JUEL conventions.",
+        "similar_example": "Apply the same distinction to Variables and Expressions in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-04-01-05",
+      "type": "single_choice",
+      "prompt": "Which language is native to DMN unary tests?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unified EL only"
+        },
+        {
+          "id": "b",
+          "text": "FEEL"
+        },
+        {
+          "id": "c",
+          "text": "CSS"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "DMN uses FEEL for input expressions and unary tests.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "DMN uses FEEL for input expressions and unary tests.",
+        "similar_example": "Apply the same distinction to Variables and Expressions in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-04-01-06",
+      "type": "single_choice",
+      "prompt": "What risk comes from a missing variable in a condition?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Null or evaluation behavior may route incorrectly or fail"
+        },
+        {
+          "id": "b",
+          "text": "It starts a new process"
+        },
+        {
+          "id": "c",
+          "text": "It automatically becomes zero in every case"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Missing and null data must be modeled and tested explicitly.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Missing and null data must be modeled and tested explicitly.",
+        "similar_example": "Apply the same distinction to Variables and Expressions in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-04-01-07",
+      "type": "single_choice",
+      "prompt": "What can a local variable do to a wider variable with the same name?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Convert a user task to a service task"
+        },
+        {
+          "id": "b",
+          "text": "Delete the process definition"
+        },
+        {
+          "id": "c",
+          "text": "Shadow it in the local scope"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Local scope can resolve a same-named value before a process-scope value.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Local scope can resolve a same-named value before a process-scope value.",
+        "similar_example": "Apply the same distinction to Variables and Expressions in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-04-01-08",
+      "type": "single_choice",
+      "prompt": "Which mapping minimizes accidental data exposure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Copy every variable both ways"
+        },
+        {
+          "id": "b",
+          "text": "Map only fields the activity needs and only required outputs"
+        },
+        {
+          "id": "c",
+          "text": "Serialize the whole engine context"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "A narrow contract is easier to test and safer to evolve.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "A narrow contract is easier to test and safer to evolve.",
+        "similar_example": "Apply the same distinction to Variables and Expressions in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    }
+  ]
+}

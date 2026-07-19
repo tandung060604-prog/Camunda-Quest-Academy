@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "bpm",
+    "term": "Business Process Management",
+    "definition": "A discipline for discovering, designing, executing, measuring, and improving business processes."
+  },
+  {
+    "slug": "bpmn",
+    "term": "BPMN",
+    "definition": "Business Process Model and Notation, the standard visual language used to describe process and collaboration semantics."
+  },
+  {
+    "slug": "process-engine",
+    "term": "Process Engine",
+    "definition": "The Camunda 7 runtime component that executes deployed process definitions and persists process-instance state."
+  },
+  {
+    "slug": "process-definition",
+    "term": "Process Definition",
+    "definition": "A deployed executable version of a BPMN process model identified by a key and version."
+  },
+  {
+    "slug": "process-instance",
+    "term": "Process Instance",
+    "definition": "One runtime execution of a process definition with its own state, variables, and business key."
+  },
+  {
+    "slug": "tasklist",
+    "term": "Tasklist",
+    "definition": "The Camunda 7 web application for finding, claiming, and completing human tasks."
+  },
+  {
+    "slug": "cockpit",
+    "term": "Cockpit",
+    "definition": "The Camunda 7 operations web application for inspecting definitions, instances, failed jobs, and incidents."
+  },
+  {
+    "slug": "admin",
+    "term": "Admin",
+    "definition": "The Camunda 7 web application for identity, group, tenant, and authorization administration."
+  },
+  {
+    "slug": "token",
+    "term": "Token",
+    "definition": "A learning metaphor for the current execution position or positions in a BPMN process."
+  },
+  {
+    "slug": "user-task",
+    "term": "User Task",
+    "definition": "A BPMN activity that waits for a person to claim or complete work."
+  },
+  {
+    "slug": "service-task",
+    "term": "Service Task",
+    "definition": "A BPMN activity representing automated work implemented by delegation code, an external task, a connector, or another supported mechanism."
+  },
+  {
+    "slug": "external-task",
+    "term": "External Task",
+    "definition": "A Camunda 7 work item fetched and locked by an out-of-process worker through the engine API."
+  },
+  {
+    "slug": "job-executor",
+    "term": "Job Executor",
+    "definition": "The Camunda 7 component that acquires and runs asynchronous jobs such as timers and async continuations."
+  },
+  {
+    "slug": "incident",
+    "term": "Incident",
+    "definition": "A recorded process-execution failure that requires operational attention, commonly after retries reach zero."
+  },
+  {
+    "slug": "dmn",
+    "term": "DMN",
+    "definition": "Decision Model and Notation, used to represent and evaluate business decisions such as approval levels."
+  }
+]

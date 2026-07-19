@@ -1,0 +1,14 @@
+id: module-00
+slug: orientation
+title: Orientation
+order: 0
+description: Understand Camunda 7, its local simulation, and the optional live engine boundary.
+unlock:
+  type: always
+total_xp: 120
+lessons:
+  - lessons/lesson-00-01.md
+quizzes:
+  - quizzes/quiz-00-01.json
+labs:
+  - labs/lab-00-01.md

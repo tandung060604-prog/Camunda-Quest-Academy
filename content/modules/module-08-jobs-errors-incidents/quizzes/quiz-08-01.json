@@ -1,0 +1,224 @@
+{
+  "id": "quiz-08-01",
+  "lesson_id": "lesson-08-05",
+  "title": "Jobs, Errors, and Incidents Check",
+  "passing_score": 80,
+  "questions": [
+    {
+      "id": "question-08-01-01",
+      "type": "single_choice",
+      "prompt": "Which is a business error?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Database connection refused"
+        },
+        {
+          "id": "b",
+          "text": "A modeled policy rejection"
+        },
+        {
+          "id": "c",
+          "text": "Worker process crashed"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Policy rejection is an expected domain outcome.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Policy rejection is an expected domain outcome.",
+        "similar_example": "Apply the same distinction to Jobs, Errors, and Incidents in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-08-01-02",
+      "type": "single_choice",
+      "prompt": "What catches a BPMN error?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A matching error boundary event or event subprocess"
+        },
+        {
+          "id": "b",
+          "text": "A message flow automatically"
+        },
+        {
+          "id": "c",
+          "text": "A CSS selector"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "BPMN error propagation follows modeled error catchers.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "BPMN error propagation follows modeled error catchers.",
+        "similar_example": "Apply the same distinction to Jobs, Errors, and Incidents in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-08-01-03",
+      "type": "single_choice",
+      "prompt": "What does async-before create?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A DMN hit policy"
+        },
+        {
+          "id": "b",
+          "text": "A candidate user"
+        },
+        {
+          "id": "c",
+          "text": "A transaction boundary and engine job"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "The Job Executor later executes the asynchronous continuation.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "The Job Executor later executes the asynchronous continuation.",
+        "similar_example": "Apply the same distinction to Jobs, Errors, and Incidents in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-08-01-04",
+      "type": "single_choice",
+      "prompt": "Who executes Camunda engine jobs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tasklist users"
+        },
+        {
+          "id": "b",
+          "text": "The Job Executor"
+        },
+        {
+          "id": "c",
+          "text": "The external task worker"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Engine jobs and external tasks have distinct executors.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Engine jobs and external tasks have distinct executors.",
+        "similar_example": "Apply the same distinction to Jobs, Errors, and Incidents in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-08-01-05",
+      "type": "single_choice",
+      "prompt": "What should a retry policy distinguish?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Transient from permanent failure"
+        },
+        {
+          "id": "b",
+          "text": "Pool from lane color"
+        },
+        {
+          "id": "c",
+          "text": "Dark from light theme"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Permanent failures should not loop like transient outages.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Permanent failures should not loop like transient outages.",
+        "similar_example": "Apply the same distinction to Jobs, Errors, and Incidents in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-08-01-06",
+      "type": "single_choice",
+      "prompt": "When can an incident appear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When a quiz answer is wrong"
+        },
+        {
+          "id": "b",
+          "text": "After every business approval"
+        },
+        {
+          "id": "c",
+          "text": "When technical execution exhausts configured retries or cannot proceed"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Incidents signal operator attention for technical execution state.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Incidents signal operator attention for technical execution state.",
+        "similar_example": "Apply the same distinction to Jobs, Errors, and Incidents in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-08-01-07",
+      "type": "single_choice",
+      "prompt": "What is the first Cockpit incident step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete the instance immediately"
+        },
+        {
+          "id": "b",
+          "text": "Inspect evidence and identify the cause"
+        },
+        {
+          "id": "c",
+          "text": "Award XP"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Operators need error details and context before changing state.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Operators need error details and context before changing state.",
+        "similar_example": "Apply the same distinction to Jobs, Errors, and Incidents in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-08-01-08",
+      "type": "single_choice",
+      "prompt": "What proves incident recovery?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The cause is fixed and execution advances as intended"
+        },
+        {
+          "id": "b",
+          "text": "The model label changes"
+        },
+        {
+          "id": "c",
+          "text": "The error message is hidden"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Resolution includes verification, not only changing retry count.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Resolution includes verification, not only changing retry count.",
+        "similar_example": "Apply the same distinction to Jobs, Errors, and Incidents in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    }
+  ]
+}

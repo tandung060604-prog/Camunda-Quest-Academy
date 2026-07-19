@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Camunda 7 Academy · {{ app_name }}{% endblock %}
+
+{% block content %}
+  <div class="cultivation-vista" aria-hidden="true">
+    <span class="vista-mist"></span>
+    <span class="vista-stream vista-stream-one"></span>
+    <span class="vista-stream vista-stream-two"></span>
+    <span class="vista-seal">☯</span>
+  </div>
+  <section class="hero hero-academic" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div class="bagua-emblem" aria-hidden="true">
+        <span class="bagua-center">☯</span>
+        <span class="trigram t1">☰</span><span class="trigram t2">☱</span>
+        <span class="trigram t3">☲</span><span class="trigram t4">☳</span>
+        <span class="trigram t5">☴</span><span class="trigram t6">☵</span>
+        <span class="trigram t7">☶</span><span class="trigram t8">☷</span>
+      </div>
+      <p class="eyebrow" data-i18n="home_eyebrow">Camunda 7 · Học thuật · Thực chiến</p>
+      <h1 id="hero-title" data-i18n="home_title">Tu luyện tư duy quy trình. Kiến tạo hệ thống vận hành.</h1>
+      <p data-i18n="home_intro">Hành trình song ngữ từ BPMN nền tảng đến Camunda 7 production thinking, kết hợp bài giảng, mô phỏng và capstone có thể kiểm chứng.</p>
+      <dl class="academic-facts">
+        <div><dt>45</dt><dd data-i18n="fact_lessons">Bài học</dd></div>
+        <div><dt>81</dt><dd data-i18n="fact_questions">Câu hỏi</dd></div>
+        <div><dt>15</dt><dd data-i18n="fact_labs">Phòng lab</dd></div>
+      </dl>
+      <section class="cultivation-tools" aria-labelledby="cultivation-tools-title">
+        <h2 id="cultivation-tools-title" data-i18n="cultivation_tools">Đạo cụ học thuật</h2>
+        <div class="tool-grid">
+          <div class="cultivation-tool">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 14h36M14 50h36M18 14v36M46 14v36M23 23h18M23 31h18M23 39h13"/></svg>
+            <span data-i18n="tool_scroll">Bí quyển</span>
+          </div>
+          <div class="cultivation-tool">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 45h27l5 7H13l5-7Zm22-31 8 8-21 22-9 3 3-9 19-24Z"/></svg>
+            <span data-i18n="tool_ink">Bút & nghiên</span>
+          </div>
+          <div class="cultivation-tool">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 14h14M32 14v7M19 45h26M22 45l3-19h14l3 19M27 51h10"/></svg>
+            <span data-i18n="tool_bell">Chuông tỉnh thức</span>
+          </div>
+          <div class="cultivation-tool">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="m45 12 7 7-28 28-9 2 2-9 28-28ZM18 38l8 8M12 52l8-8"/></svg>
+            <span data-i18n="tool_sword">Kiếm thực hành</span>
+          </div>
+        </div>
+      </section>
+      <div class="hero-actions">
+        <a class="primary-link" data-sound="advance" href="/onboarding" data-i18n="home_start">Khai mở đạo trình</a>
+        <a class="health-link" href="/playground" data-i18n="home_lab">Đến Diễn Pháp Đài</a>
+      </div>
+      <p class="simulation-boundary" data-i18n="home_boundary">Simulation Mode hoạt động hoàn toàn local và không giả lập kết quả deployment thật.</p>
+    </div>
+    <figure class="bpmn-manuscript" aria-labelledby="diagram-caption">
+      <div class="manuscript-heading"><span data-i18n="diagram_plate">Học đồ BPMN động</span><small>PLATE 01</small></div>
+      <svg class="hero-bpmn" viewBox="0 0 720 360" role="img" aria-label="Animated BPMN purchase approval flow">
+        <defs><filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <path class="bpmn-path" d="M90 180 H210 M350 180 H410 M490 180 H610"/>
+        <circle class="bpmn-event" cx="60" cy="180" r="28"/>
+        <rect class="bpmn-task" x="210" y="130" width="140" height="100" rx="16"/>
+        <polygon class="bpmn-gateway" points="450,135 495,180 450,225 405,180"/>
+        <rect class="bpmn-task" x="490" y="130" width="120" height="100" rx="16"/>
+        <circle class="bpmn-event bpmn-end" cx="650" cy="180" r="28"/>
+        <text x="280" y="174" text-anchor="middle" data-i18n="diagram_review">Thẩm định</text>
+        <text x="280" y="196" text-anchor="middle">User Task</text>
+        <text x="550" y="174" text-anchor="middle" data-i18n="diagram_persist">Ghi nhận</text>
+        <text x="550" y="196" text-anchor="middle">External Task</text>
+        <circle class="flow-token" r="10" filter="url(#glow)" aria-hidden="true"/>
+      </svg>
+      <figcaption id="diagram-caption" data-i18n="diagram_caption">Token di chuyển qua event, human work, gateway và external work. Chuyển động sẽ tự tắt khi hệ điều hành yêu cầu reduced motion.</figcaption>
+    </figure>
+  </section>
+{% endblock %}

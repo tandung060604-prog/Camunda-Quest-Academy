@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Tạo hồ sơ · {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel form-panel" aria-labelledby="onboarding-title">
+    <p class="eyebrow" data-i18n="profile_eyebrow">Khởi tạo học tịch local</p>
+    <h1 id="onboarding-title" data-i18n="profile_title">Tạo hồ sơ học viên</h1>
+    <p data-i18n="profile_intro">Hồ sơ và tiến độ được lưu cục bộ. Email là tùy chọn.</p>
+
+    {% if error %}
+      <p class="form-error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="/onboarding">
+      <label for="display-name" data-i18n="profile_name">Danh xưng hiển thị</label>
+      <input
+        id="display-name"
+        name="display_name"
+        value="{{ values.get('display_name', '') }}"
+        maxlength="80"
+        autocomplete="name"
+        required
+      >
+
+      <label for="email" data-i18n="profile_email">Email (tùy chọn)</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        value="{{ values.get('email', '') }}"
+        maxlength="254"
+        autocomplete="email"
+      >
+
+      <label for="avatar" data-i18n="profile_role">Học phái khởi đầu</label>
+      <select id="avatar" name="avatar">
+        {% for avatar in avatars %}
+          <option
+            value="{{ avatar }}"
+            {% if values.get('avatar', 'process-explorer') == avatar %}selected{% endif %}
+          >
+            {{ avatar | replace('-', ' ') | title }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <button type="submit" data-sound="advance" data-i18n="profile_submit">Nhập sơn môn</button>
+    </form>
+  </section>
+{% endblock %}

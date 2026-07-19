@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{% if content_locale == "vi" %}Tấn thăng tu vi{% else %}Cultivation breakthrough{% endif %} · {{ app_name }}{% endblock %}
+{% block body_attrs %}data-cultivation-level="{{ cultivation.realm_number }}" data-cultivation-realm="{% if content_locale == 'vi' %}{{ cultivation.realm_vi }}{% else %}{{ cultivation.realm_en }}{% endif %}" data-learner-id="{{ learner_id }}"{% endblock %}
+
+{% block content %}
+  <section class="breakthrough-page" aria-labelledby="breakthrough-title">
+    <div class="breakthrough-mandala" aria-hidden="true">
+      <span>☯</span>
+    </div>
+    <p class="eyebrow">{% if content_locale == "vi" %}Năng lực đã được backend xác nhận{% else %}Competency confirmed by the backend{% endif %}</p>
+    <h1 id="breakthrough-title">{% if content_locale == "vi" %}Tấn thăng {{ cultivation.realm_vi }}{% else %}Ascended to {{ cultivation.realm_en }}{% endif %}</h1>
+    <p>{% if content_locale == "vi" %}XP và học vực bắt buộc đều đã hoàn thành. Cảnh giới này phản ánh bằng chứng học tập thật, không phải hiệu ứng do trình duyệt tự cấp.{% else %}Both XP and required regions are complete. This realm reflects real learning evidence, not a browser-awarded effect.{% endif %}</p>
+    <div class="hero-actions">
+      <a class="primary-link" href="/map?learner_id={{ learner_id }}&amp;locale={{ content_locale }}">{% if content_locale == "vi" %}Tiếp tục hành trình{% else %}Continue the journey{% endif %}</a>
+      <a href="/learners/{{ learner_id }}/dashboard?locale={{ content_locale }}">{% if content_locale == "vi" %}Về Động phủ{% else %}Return to sanctuary{% endif %}</a>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}{% if content_locale == "vi" %}Học đồ tu luyện{% else %}Cultivation learning map{% endif %} · {{ app_name }}{% endblock %}
+{% block body_attrs %}{% if cultivation %}data-cultivation-level="{{ cultivation.realm_number }}" data-cultivation-realm="{% if content_locale == 'vi' %}{{ cultivation.realm_vi }}{% else %}{{ cultivation.realm_en }}{% endif %}" data-learner-id="{{ learner_id }}"{% endif %}{% endblock %}
+
+{% block content %}
+  <section class="learning-map cultivation-journey" aria-labelledby="map-title">
+    <header class="journey-heading">
+      <div>
+        <p class="eyebrow" data-i18n="map_eyebrow">12 học vực Camunda 7</p>
+        <h1 id="map-title" data-i18n="map_title">Học đồ Đạo giới</h1>
+        <p data-i18n="map_intro">Mỗi học vực khai mở theo prerequisite và thành tựu đã được backend xác nhận.</p>
+      </div>
+      <div class="journey-compass" aria-hidden="true"><span>☯</span></div>
+    </header>
+
+    {% if map_overview %}
+      <section class="map-journey-hud" aria-label="{% if content_locale == 'vi' %}Tổng quan hành trình học tập{% else %}Learning journey overview{% endif %}" data-map-journey-progress="{{ map_overview.journey_percent }}">
+        <div class="hud-realm">
+          <span aria-hidden="true">道</span>
+          <div>
+            <small>{% if content_locale == "vi" %}Tu vi hiện tại{% else %}Current realm{% endif %}</small>
+            <strong>{% if content_locale == "vi" %}{{ cultivation.realm_vi }}{% else %}{{ cultivation.realm_en }}{% endif %}</strong>
+          </div>
+        </div>
+        <div class="hud-progress">
+          <div>
+            <span>{% if content_locale == "vi" %}Độ khám phá học đồ{% else %}Atlas exploration{% endif %}</span>
+            <strong>{{ map_overview.journey_percent }}%</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="{% if content_locale == 'vi' %}Tiến độ toàn hành trình{% else %}Overall journey progress{% endif %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ map_overview.journey_percent }}">
+            <span style="width: {{ map_overview.journey_percent }}%"></span>
+          </div>
+          <small>{{ map_overview.completed_regions }}/{{ map_overview.total_regions }} {% if content_locale == "vi" %}học vực đã tinh thông{% else %}regions mastered{% endif %}</small>
+        </div>
+        <div class="hud-location">
+          <small>{% if content_locale == "vi" %}Vị trí hiện tại{% else %}Current position{% endif %}</small>
+          {% if map_overview.current_region %}
+            <strong>{{ map_overview.current_region.title }}</strong>
+            <button type="button" data-map-locate>{% if content_locale == "vi" %}Định vị{% else %}Locate{% endif %}</button>
+          {% endif %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if cultivation %}
+      <section class="cultivation-gate{% if cultivation.ready_for_breakthrough %} is-ready{% endif %}" id="breakthrough" aria-labelledby="gate-title">
+        <div class="gate-realm">
+          <span class="gate-realm-number" aria-hidden="true">{{ cultivation.realm_number }}</span>
+          <div>
+            <p class="eyebrow">{% if content_locale == "vi" %}Cảnh giới hiện tại{% else %}Current realm{% endif %}</p>
+            <h2 id="gate-title">{% if content_locale == "vi" %}{{ cultivation.realm_vi }}{% else %}{{ cultivation.realm_en }}{% endif %}</h2>
+            <p>{{ cultivation.title_vi }}</p>
+          </div>
+        </div>
+
+        {% if cultivation.next_realm_vi %}
+          <div class="gate-path">
+            <div class="gate-path-heading">
+              <div>
+                <span>{% if content_locale == "vi" %}Cửa ải kế tiếp{% else %}Next gate{% endif %}</span>
+                <strong>{% if content_locale == "vi" %}{{ cultivation.next_realm_vi }}{% else %}{{ cultivation.next_realm_en }}{% endif %}</strong>
+              </div>
+              <strong>{{ cultivation.progress_percent }}%</strong>
+            </div>
+            <div class="cultivation-progress" role="progressbar" aria-label="{% if content_locale == 'vi' %}Tiến độ cửa ải tu vi{% else %}Cultivation gate progress{% endif %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ cultivation.progress_percent }}">
+              <span style="width: {{ cultivation.progress_percent }}%"></span>
+            </div>
+            <ul class="gate-requirements">
+              {% for requirement in cultivation.requirements %}
+                <li class="{% if requirement.completed %}is-complete{% endif %}">
+                  <span aria-hidden="true">{% if requirement.completed %}✓{% else %}○{% endif %}</span>
+                  <div>
+                    <strong>{{ requirement.label }}</strong>
+                    <small>{{ requirement.current }}/{{ requirement.target }}</small>
+                  </div>
+                  {% if not requirement.completed and requirement.action_url %}
+                    <a href="{{ requirement.action_url }}">{% if content_locale == "vi" %}Tu luyện{% else %}Study{% endif %}</a>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+            <p class="adaptive-guidance">{{ cultivation.recommended_action }}</p>
+            {% if cultivation.ready_for_breakthrough %}
+              <form method="post" action="/learners/{{ learner_id }}/cultivation/breakthrough?locale={{ content_locale }}">
+                <button type="submit" class="breakthrough-button" data-sound="advance">
+                  {% if content_locale == "vi" %}Khai mở nghi thức tấn thăng{% else %}Begin the breakthrough ritual{% endif %}
+                </button>
+              </form>
+            {% else %}
+              <a class="gate-next-action" href="{{ cultivation.recommended_url }}">{% if content_locale == "vi" %}Tiếp tục công khóa{% else %}Continue training{% endif %}</a>
+            {% endif %}
+          </div>
+        {% else %}
+          <p class="adaptive-guidance">{{ cultivation.recommended_action }}</p>
+        {% endif %}
+      </section>
+    {% else %}
+      <aside class="journey-onboarding">
+        <div aria-hidden="true">印</div>
+        <p>{% if content_locale == "vi" %}Tạo học tịch để bản đồ ghi nhận tiến độ, mở khóa đạo vực và kiểm định điều kiện tấn thăng.{% else %}Create a learner profile so the map can record progress, unlock regions, and validate breakthrough gates.{% endif %}</p>
+        <a class="primary-link" href="/onboarding">{% if content_locale == "vi" %}Khởi tạo học tịch{% else %}Create learner profile{% endif %}</a>
+      </aside>
+    {% endif %}
+
+    <section class="adventure-atlas" aria-labelledby="atlas-title">
+      <div class="atlas-topography" aria-hidden="true"></div>
+      <span class="atlas-cloud atlas-cloud-one" aria-hidden="true"></span>
+      <span class="atlas-cloud atlas-cloud-two" aria-hidden="true"></span>
+      <span class="atlas-river" aria-hidden="true"></span>
+      <header class="atlas-toolbar">
+        <div>
+          <p class="eyebrow">{% if content_locale == "vi" %}Vân du thập nhị cảnh{% else %}Journey through twelve realms{% endif %}</p>
+          <h2 id="atlas-title">{% if content_locale == "vi" %}Đạo giới Camunda 7{% else %}Camunda 7 Adventure Atlas{% endif %}</h2>
+        </div>
+        <ul class="atlas-legend" aria-label="{% if content_locale == 'vi' %}Chú giải bản đồ{% else %}Map legend{% endif %}">
+          <li><i class="is-mastered"></i>{% if content_locale == "vi" %}Tinh thông{% else %}Mastered{% endif %}</li>
+          <li><i class="is-present"></i>{% if content_locale == "vi" %}Hiện tại{% else %}Current{% endif %}</li>
+          <li><i class="is-sealed"></i>{% if content_locale == "vi" %}Phong ấn{% else %}Sealed{% endif %}</li>
+        </ul>
+      </header>
+      <div class="atlas-viewport" tabindex="0" aria-label="{% if content_locale == 'vi' %}Bản đồ có thể cuộn ngang trên màn hình nhỏ{% else %}Horizontally scrollable map on small screens{% endif %}">
+        <ol class="mountain-path" aria-label="{% if content_locale == 'vi' %}Mười hai đạo vực Camunda 7{% else %}Twelve Camunda 7 learning regions{% endif %}">
+      {% for module in modules %}
+        {% set is_map_current = map_overview and map_overview.current_region and map_overview.current_region.id == module.id %}
+        <li class="dao-region{% if module.locked %} is-locked{% elif learner_id and module.completed %} is-complete{% elif is_map_current or (not learner_id and loop.first) %} is-current{% else %} is-available{% endif %}" data-region-id="{{ module.id }}"{% if is_map_current %} aria-current="step"{% endif %}>
+          <div class="mountain-peak" aria-hidden="true">
+            <span>{{ "%02d" | format(module.order + 1) }}</span>
+          </div>
+          <article class="region-scroll">
+            {% if map_overview and map_overview.current_region and map_overview.current_region.id == module.id %}
+              <span class="current-location-beacon"><i aria-hidden="true"></i>{% if content_locale == "vi" %}Bạn đang ở đây{% else %}You are here{% endif %}</span>
+            {% endif %}
+            <div class="region-meta">
+              <span>{% if content_locale == "vi" %}Đạo vực{% else %}Region{% endif %} {{ module.order + 1 }}</span>
+              {% if module.locked %}
+                <strong>{% if content_locale == "vi" %}Phong ấn{% else %}Sealed{% endif %}</strong>
+              {% elif learner_id and module.completed %}
+                <strong>{% if content_locale == "vi" %}Tinh thông{% else %}Mastered{% endif %}</strong>
+              {% else %}
+                <strong>{% if content_locale == "vi" %}Đang khai mở{% else %}Available{% endif %}</strong>
+              {% endif %}
+            </div>
+            <h2 data-module-title="{{ module.id }}">{{ module.title }}</h2>
+            <p>{{ module.description }}</p>
+            <p class="region-volume">{{ module.lesson_count }} {% if content_locale == "vi" %}bài{% else %}lessons{% endif %} · {{ module.total_xp }} XP</p>
+            {% if learner_id %}
+              <div class="progress-track" role="progressbar" aria-label="{% if content_locale == 'vi' %}Tiến độ{% else %}Progress{% endif %} {{ module.title }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ module.progress_percent }}">
+                <span style="width: {{ module.progress_percent }}%"></span>
+              </div>
+              <p class="region-progress-copy">{{ module.progress_percent }}%{% if module.completed %} · {% if content_locale == "vi" %}Đã tinh thông{% else %}Mastered{% endif %}{% endif %}</p>
+            {% endif %}
+            {% if module.locked %}
+              <span class="lock-state">{{ module.lock_reason }}</span>
+            {% elif module.first_lesson_slug %}
+              <a class="region-entry" href="/lessons/{{ module.first_lesson_slug }}?locale={{ content_locale }}{% if learner_id %}&amp;learner_id={{ learner_id }}{% endif %}">
+                {% if learner_id and module.completed %}{% if content_locale == "vi" %}Ôn luyện học vực{% else %}Review region{% endif %}{% else %}<span data-i18n="map_open">Tiến vào học vực</span>{% endif %}
+              </a>
+            {% endif %}
+          </article>
+        </li>
+      {% endfor %}
+        </ol>
+      </div>
+    </section>
+  </section>
+{% endblock %}

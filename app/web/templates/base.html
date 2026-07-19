@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi" data-locale="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>{% block title %}{{ app_name }}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+  </head>
+  <body{% if content_locale is defined %} data-content-locale="{{ content_locale }}"{% endif %} {% block body_attrs %}{% endblock %}>
+    <a class="skip-link" href="#main-content" data-i18n="skip_content">Bỏ qua điều hướng</a>
+    <div class="ambient-orb ambient-orb-one" aria-hidden="true"></div>
+    <div class="ambient-orb ambient-orb-two" aria-hidden="true"></div>
+    <div class="cultivation-scenery" aria-hidden="true">
+      <div class="mist-layer mist-layer-one"></div>
+      <div class="mist-layer mist-layer-two"></div>
+      <svg class="crane-flight" viewBox="0 0 360 120" focusable="false">
+        <g class="crane crane-one"><path d="M12 42 Q35 17 60 42 Q84 16 110 42"/><path d="M60 42 q8 12 18 18"/></g>
+        <g class="crane crane-two"><path d="M160 76 Q179 56 200 76 Q222 55 244 76"/><path d="M200 76 q7 10 16 15"/></g>
+        <g class="crane crane-three"><path d="M260 28 Q276 11 294 28 Q312 10 332 28"/><path d="M294 28 q6 8 14 12"/></g>
+      </svg>
+      <div class="river-motion"><i></i><i></i><i></i></div>
+    </div>
+    <div class="scholar-cursor" data-scholar-cursor hidden aria-hidden="true">
+      <span class="scholar-cursor-brush"></span>
+      <span class="scholar-cursor-ring"></span>
+    </div>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Camunda Quest Academy home">
+        <span class="academy-seal" aria-hidden="true">CQ</span>
+        <span><strong>{{ app_name }}</strong><small data-i18n="academy_subtitle">Đạo viện Điều phối Quy trình</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/map" data-i18n="nav_map">Vân du Học đồ</a>
+        <a href="/playground" data-i18n="nav_playground">Diễn Pháp Đài · BPMN</a>
+        <a href="/api/docs" data-i18n="nav_reference">Tàng Kinh Các API</a>
+      </nav>
+      <div class="experience-controls">
+        <div class="locale-switch" role="group" aria-label="Language">
+          <button type="button" data-locale-choice="vi" aria-pressed="true">VI</button>
+          <button type="button" data-locale-choice="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="tour-launcher" data-tour-start aria-haspopup="dialog">
+          <span class="tour-launcher-mark" aria-hidden="true">?</span>
+          <span data-i18n="tour_start">Dẫn lộ</span>
+        </button>
+        <button type="button" class="sound-toggle" data-sound-toggle aria-pressed="false">
+          <span aria-hidden="true">♪</span> <span data-sound-label>Thiền âm: Tịch</span>
+        </button>
+        <details class="experience-settings">
+          <summary aria-label="Điều tức trải nghiệm" data-experience-settings-summary>調</summary>
+          <div class="experience-settings-panel">
+            <strong data-i18n="experience_settings">Điều tức trải nghiệm</strong>
+            <label>
+              <span data-i18n="ambience_level">Âm nền thiên nhiên</span>
+              <span data-ambience-value>35%</span>
+              <input type="range" min="0" max="100" step="5" value="35" data-ambience-level>
+            </label>
+            <label>
+              <span data-i18n="effects_level">Hiệu ứng hành động</span>
+              <span data-effects-value>60%</span>
+              <input type="range" min="0" max="100" step="5" value="60" data-effects-level>
+            </label>
+            <label class="low-effects-choice">
+              <input type="checkbox" data-low-effects-toggle>
+              <span data-i18n="low_effects">Chế độ hiệu ứng thấp</span>
+            </label>
+            <small data-i18n="audio_privacy">Thiền âm nguyên bản được tổng hợp cục bộ; không tải hay sao chép nhạc bên ngoài.</small>
+          </div>
+        </details>
+        <span class="mode" aria-label="Operating mode">{{ operating_mode | capitalize }}</span>
+      </div>
+    </header>
+    <main id="main-content">
+      {% block content %}{% endblock %}
+    </main>
+    <aside class="dao-wisdom" data-dao-wisdom aria-labelledby="dao-wisdom-title">
+      <div class="dao-wisdom-seal" aria-hidden="true">道</div>
+      <div class="dao-wisdom-copy">
+        <p class="eyebrow" id="dao-wisdom-title" data-i18n="dao_wisdom_label">Đạo ngôn Học viện</p>
+        <blockquote data-dao-quote>Đạo không chỉ là con đường qua thế giới; đó còn là lối quay vào bên trong.</blockquote>
+        <p class="dao-wisdom-source" data-dao-source>Camunda Quest · Đạo ngôn 01</p>
+      </div>
+      <button type="button" class="dao-wisdom-next" data-dao-next aria-label="Đạo ngôn tiếp theo">
+        <span aria-hidden="true">↻</span>
+        <span data-i18n="dao_wisdom_next">Đổi đạo ngôn</span>
+      </button>
+    </aside>
+    <div class="visually-hidden" role="status" aria-live="polite" data-live-status></div>
+    <div class="ascension-overlay" data-ascension-overlay hidden role="status" aria-live="assertive">
+      <div class="ascension-sigil" aria-hidden="true"></div>
+      <p data-i18n="ascension_label">Tấn thăng tu vi</p>
+      <strong data-ascension-realm></strong>
+    </div>
+    <div class="guided-tour" data-guided-tour hidden>
+      <div class="tour-spotlight" data-tour-spotlight aria-hidden="true"></div>
+      <div class="tour-pointer" data-tour-pointer aria-hidden="true"><span></span></div>
+      <section
+        class="tour-dialog"
+        data-tour-dialog
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="guided-tour-title"
+        aria-describedby="guided-tour-description"
+        tabindex="-1"
+      >
+        <header class="tour-dialog-header">
+          <span class="tour-step-count" data-tour-step-count></span>
+          <button type="button" class="tour-close" data-tour-close aria-label="Đóng hướng dẫn">×</button>
+        </header>
+        <p class="eyebrow tour-kicker" data-tour-kicker>Chỉ dẫn nhập môn</p>
+        <h2 id="guided-tour-title" data-tour-title></h2>
+        <p id="guided-tour-description" data-tour-description></p>
+        <div class="tour-progress" data-tour-progress aria-hidden="true"></div>
+        <div class="tour-actions">
+          <button type="button" class="text-button" data-tour-skip>Bỏ qua</button>
+          <span></span>
+          <button type="button" class="secondary-button" data-tour-back>Quay lại</button>
+          <button type="button" data-tour-next>Tiếp tục</button>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <span data-i18n="footer_disclaimer">Khóa học local độc lập, không phải chứng chỉ chính thức của Camunda.</span>
+    </footer>
+    <script src="{{ url_for('static', path='/js/experience.js') }}" defer></script>
+  </body>
+</html>

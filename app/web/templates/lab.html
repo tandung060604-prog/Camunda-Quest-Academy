@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lab.title }} · {{ app_name }}{% endblock %}
+
+{% block content %}
+  <article class="assessment" aria-labelledby="lab-title">
+    <p class="eyebrow">{% if content_locale == "vi" %}Lab kiểm định cục bộ{% else %}Validated local lab{% endif %} · {{ lab.xp_reward }} XP</p>
+    <h1 id="lab-title">{{ lab.title }}</h1>
+    <div class="lesson-content">{{ lab.content_html | safe }}</div>
+
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    {% if hint %}
+      <aside class="hint-panel" aria-live="polite">
+        <h2>{% if content_locale == "vi" %}Gợi ý{% else %}Hint{% endif %} {{ hint.hint_number }} · {{ hint.stage }}</h2>
+        <p>{{ hint.message }}</p>
+        <p>{% if content_locale == "vi" %}Bonus không dùng hint đã bị loại; XP hoàn thành vẫn giữ nguyên.{% else %}The no-hint bonus is no longer available; completion XP remains unchanged.{% endif %}</p>
+      </aside>
+    {% endif %}
+    {% if result %}
+      <section class="result-panel" aria-live="polite">
+        <h2>{% if content_locale == "vi" %}Lần{% else %}Attempt{% endif %} {{ result.attempt_number }} · {% if result.passed %}{% if content_locale == "vi" %}Đạt{% else %}Passed{% endif %}{% else %}{% if content_locale == "vi" %}Chưa đạt{% else %}Not passed{% endif %}{% endif %}</h2>
+        <p>{% if content_locale == "vi" %}Gợi ý đã dùng{% else %}Hints used{% endif %}: {{ result.hints_used }} · {% if content_locale == "vi" %}XP mới{% else %}New XP{% endif %}: {{ result.xp_awarded }}</p>
+        <ul class="feedback-list">
+          {% for check in result.checks %}
+            <li class="{% if check.passed %}is-correct{% else %}is-wrong{% endif %}">
+              <strong>{{ check.id }}</strong> — {{ check.message }}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    <form method="post" action="/learners/{{ learner_id }}/labs/{{ lab.id }}/submit?locale={{ content_locale }}">
+      <label for="submission-json">{% if content_locale == "vi" %}Nội dung JSON{% else %}JSON submission{% endif %}</label>
+      <textarea id="submission-json" name="submission_json" rows="18" spellcheck="false" required>{{ submission_json }}</textarea>
+      <button type="submit">{% if content_locale == "vi" %}Kiểm định lab{% else %}Validate lab{% endif %}</button>
+    </form>
+    <form method="post" action="/learners/{{ learner_id }}/labs/{{ lab.id }}/hint?locale={{ content_locale }}">
+      <button class="secondary-button" type="submit">{% if content_locale == "vi" %}Mở gợi ý tiếp theo{% else %}Open next hint{% endif %}</button>
+    </form>
+
+    <section class="history" aria-labelledby="lab-history-title">
+      <h2 id="lab-history-title">{% if content_locale == "vi" %}Lịch sử attempt{% else %}Attempt history{% endif %}</h2>
+      {% if history %}
+        <ol>{% for item in history %}<li>{% if content_locale == "vi" %}Lần{% else %}Attempt{% endif %} {{ item.attempt_number }} · {% if item.passed %}{% if content_locale == "vi" %}Đạt{% else %}Passed{% endif %}{% else %}{% if content_locale == "vi" %}Chưa đạt{% else %}Not passed{% endif %}{% endif %} · {{ item.xp_awarded }} {% if content_locale == "vi" %}XP mới{% else %}new XP{% endif %}</li>{% endfor %}</ol>
+      {% else %}<p>{% if content_locale == "vi" %}Chưa có attempt.{% else %}No attempts yet.{% endif %}</p>{% endif %}
+    </section>
+  </article>
+{% endblock %}

@@ -1,0 +1,19 @@
+id: module-06
+slug: service-external-tasks
+title: Service Tasks and External Tasks
+order: 6
+description: Separate embedded Java execution from reliable external-worker boundaries.
+unlock:
+  type: module_completed
+  module_id: module-05
+total_xp: 200
+lessons:
+  - lessons/lesson-06-01.md
+  - lessons/lesson-06-02.md
+  - lessons/lesson-06-03.md
+  - lessons/lesson-06-04.md
+  - lessons/lesson-06-05.md
+quizzes:
+  - quizzes/quiz-06-01.json
+labs:
+  - labs/lab-06-01.md

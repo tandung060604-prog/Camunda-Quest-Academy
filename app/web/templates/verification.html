@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Certificate Verification · {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel verification-panel" aria-labelledby="verification-title">
+    <p class="eyebrow">Local verification</p>
+    <h1 id="verification-title">Certificate: {{ verification.status }}</h1>
+    <p class="verification-status status-{{ verification.status }}" role="status">{{ verification.status | upper }}</p>
+    {% if verification.status != "not_found" %}
+      <dl class="certificate-details">
+        <dt>Certificate ID</dt><dd>{{ verification.certificate_code }}</dd>
+        <dt>Learner</dt><dd>{{ verification.learner_name }}</dd>
+        <dt>Course</dt><dd>{{ verification.course_name }}</dd>
+        <dt>Completion</dt><dd>{{ verification.completion_date }}</dd>
+        <dt>Score</dt><dd>{{ verification.final_score }}/100 · {{ verification.classification }}</dd>
+        <dt>Capstone</dt><dd>{{ verification.project_name }}</dd>
+      </dl>
+    {% else %}
+      <p>No certificate with this code exists in the current local SQLite database.</p>
+    {% endif %}
+    <p class="certificate-disclaimer">{{ verification.disclaimer }}</p>
+  </section>
+{% endblock %}

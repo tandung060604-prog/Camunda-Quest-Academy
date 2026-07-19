@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Không tìm thấy · {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="error-title">
+    <p class="eyebrow">Không thể tiếp tục</p>
+    <h1 id="error-title">{{ message }}</h1>
+    <a class="health-link" href="/onboarding">Tạo hồ sơ mới</a>
+  </section>
+{% endblock %}

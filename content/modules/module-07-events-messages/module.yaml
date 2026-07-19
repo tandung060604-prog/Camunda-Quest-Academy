@@ -1,0 +1,19 @@
+id: module-07
+slug: events-messages
+title: Events and Messages
+order: 7
+description: Model time, communication, correlation, boundaries, and timeout outcomes.
+unlock:
+  type: module_completed
+  module_id: module-06
+total_xp: 200
+lessons:
+  - lessons/lesson-07-01.md
+  - lessons/lesson-07-02.md
+  - lessons/lesson-07-03.md
+  - lessons/lesson-07-04.md
+  - lessons/lesson-07-05.md
+quizzes:
+  - quizzes/quiz-07-01.json
+labs:
+  - labs/lab-07-01.md

@@ -1,0 +1,224 @@
+{
+  "id": "quiz-11-01",
+  "lesson_id": "lesson-11-04",
+  "title": "Testing and Production Thinking Check",
+  "passing_score": 80,
+  "questions": [
+    {
+      "id": "question-11-01-01",
+      "type": "single_choice",
+      "prompt": "Which paths belong in a minimum process test matrix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the happy path"
+        },
+        {
+          "id": "b",
+          "text": "Happy, rejection, timeout, and technical failure"
+        },
+        {
+          "id": "c",
+          "text": "Only page rendering"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Branch and failure coverage proves modeled outcomes and recovery.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Branch and failure coverage proves modeled outcomes and recovery.",
+        "similar_example": "Apply the same distinction to Testing and Production Thinking in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-11-01-02",
+      "type": "single_choice",
+      "prompt": "What is an observable process assertion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Expected end state, variable, task, incident, or side effect"
+        },
+        {
+          "id": "b",
+          "text": "A developer opinion"
+        },
+        {
+          "id": "c",
+          "text": "A diagram color"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Tests need evidence available from engine state or controlled integrations.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Tests need evidence available from engine state or controlled integrations.",
+        "similar_example": "Apply the same distinction to Testing and Production Thinking in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-11-01-03",
+      "type": "single_choice",
+      "prompt": "Why use a business key in operations?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It stores a password"
+        },
+        {
+          "id": "b",
+          "text": "It replaces the process definition key"
+        },
+        {
+          "id": "c",
+          "text": "It connects business requests with process evidence"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "A stable business identifier helps support and correlation.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "A stable business identifier helps support and correlation.",
+        "similar_example": "Apply the same distinction to Testing and Production Thinking in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-11-01-04",
+      "type": "single_choice",
+      "prompt": "What happens to running instances after a new deployment by default?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They all migrate automatically"
+        },
+        {
+          "id": "b",
+          "text": "They remain on their original definition version"
+        },
+        {
+          "id": "c",
+          "text": "They are deleted"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Version deployment and running-instance migration are separate decisions.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Version deployment and running-instance migration are separate decisions.",
+        "similar_example": "Apply the same distinction to Testing and Production Thinking in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-11-01-05",
+      "type": "single_choice",
+      "prompt": "Which instances usually start on the latest version?",
+      "options": [
+        {
+          "id": "a",
+          "text": "New instances started by definition key without a version"
+        },
+        {
+          "id": "b",
+          "text": "Only failed jobs"
+        },
+        {
+          "id": "c",
+          "text": "Every historic instance"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Start-by-key resolves the latest eligible process definition.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Start-by-key resolves the latest eligible process definition.",
+        "similar_example": "Apply the same distinction to Testing and Production Thinking in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-11-01-06",
+      "type": "single_choice",
+      "prompt": "What must migration map?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Passwords to URLs"
+        },
+        {
+          "id": "b",
+          "text": "Quiz options to CSS"
+        },
+        {
+          "id": "c",
+          "text": "Active activity instances to compatible target activities"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Migration instructions relate current execution state to the target definition.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Migration instructions relate current execution state to the target definition.",
+        "similar_example": "Apply the same distinction to Testing and Production Thinking in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-11-01-07",
+      "type": "single_choice",
+      "prompt": "What belongs in production readiness?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only BPMN colors"
+        },
+        {
+          "id": "b",
+          "text": "Recovery, security, capacity, observability, and ownership"
+        },
+        {
+          "id": "c",
+          "text": "Only a successful local simulation"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Production operation spans technical and organizational controls.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Production operation spans technical and organizational controls.",
+        "similar_example": "Apply the same distinction to Testing and Production Thinking in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-11-01-08",
+      "type": "single_choice",
+      "prompt": "What is a safe rollout principle?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Test, observe, limit impact, and retain a recovery path"
+        },
+        {
+          "id": "b",
+          "text": "Hide failures"
+        },
+        {
+          "id": "c",
+          "text": "Change every instance at once without backup"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Controlled rollout makes evidence and rollback possible.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Controlled rollout makes evidence and rollback possible.",
+        "similar_example": "Apply the same distinction to Testing and Production Thinking in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    }
+  ]
+}

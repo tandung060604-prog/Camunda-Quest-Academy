@@ -1,0 +1,15 @@
+id: module-01
+slug: process-foundation
+title: Process Foundation
+order: 1
+description: Discover process boundaries, actors, current pain, and a measurable future state.
+unlock:
+  type: module_completed
+  module_id: module-00
+total_xp: 120
+lessons:
+  - lessons/lesson-01-01.md
+quizzes:
+  - quizzes/quiz-01-01.json
+labs:
+  - labs/lab-01-01.md

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}{% if content_locale == "vi" %}Động phủ{% else %}Learner sanctuary{% endif %} · {{ app_name }}{% endblock %}
+{% block body_attrs %}class="dashboard-page" data-cultivation-level="{{ gamification.cultivation.realm_number }}" data-cultivation-realm="{% if content_locale == 'vi' %}{{ gamification.cultivation.realm_vi }}{% else %}{{ gamification.cultivation.realm_en }}{% endif %}" data-learner-id="{{ dashboard.profile.id }}"{% endblock %}
+
+{% block content %}
+  <section class="dashboard sanctuary-dashboard" aria-labelledby="dashboard-title">
+    <header class="sanctuary-hero" data-sanctuary-reveal data-ink-interactive data-hover-sound="hero">
+      <div class="sanctuary-landscape" aria-hidden="true">
+        <div class="sanctuary-sun"></div>
+        <div class="sanctuary-water"></div>
+      </div>
+      <div class="sanctuary-profile">
+        <span class="profile-seal" aria-hidden="true">{{ dashboard.profile.display_name[:1] | upper }}</span>
+        <div>
+          <p class="eyebrow" data-i18n="dashboard_eyebrow">Học cung cá nhân</p>
+          <h1 id="dashboard-title"><span data-i18n="dashboard_greeting">Chào mừng trở lại,</span> {{ dashboard.profile.display_name }}.</h1>
+          <p>{% if content_locale == "vi" %}Động phủ lưu giữ tu vi, công khóa và pháp khí đã được học tập thực tế khai mở.{% else %}Your sanctuary preserves realms, daily practice, and artifacts unlocked by real learning evidence.{% endif %}</p>
+        </div>
+      </div>
+      <div class="sanctuary-realm-seal">
+        <span>{% if content_locale == "vi" %}Cảnh giới{% else %}Realm{% endif %}</span>
+        <strong>{% if content_locale == "vi" %}{{ gamification.cultivation.realm_vi }}{% else %}{{ gamification.cultivation.realm_en }}{% endif %}</strong>
+        <small>{{ gamification.cultivation.title_vi }}</small>
+      </div>
+    </header>
+
+    <div class="sanctuary-overview">
+      <section class="cultivation-card" aria-labelledby="cultivation-title" data-sanctuary-reveal data-ink-interactive data-hover-sound="cultivation">
+        <div class="realm-orbit" aria-hidden="true"><span>{{ gamification.cultivation.realm_number }}</span></div>
+        <div data-sanctuary-reveal data-ink-interactive data-hover-sound="stat">
+          <p class="eyebrow" data-i18n="cultivation_system">Hệ tu vi Workflow</p>
+          <h2 id="cultivation-title">{% if content_locale == "vi" %}{{ gamification.cultivation.realm_vi }}{% else %}{{ gamification.cultivation.realm_en }}{% endif %} <small>/ {{ gamification.level.name }}</small></h2>
+          <p>{{ gamification.cultivation.title_vi }} · {% if content_locale == "vi" %}Tu vi được kiểm định bằng XP và năng lực{% else %}Realm verified by XP and competency{% endif %}</p>
+          <div class="cultivation-progress" role="progressbar" aria-label="Cultivation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ gamification.cultivation.progress_percent }}"><span style="width: {{ gamification.cultivation.progress_percent }}%"></span></div>
+          <p>{{ gamification.cultivation.recommended_action }}</p>
+          {% if gamification.cultivation.next_realm_vi %}
+            <a class="gate-next-action" href="/map?learner_id={{ dashboard.profile.id }}&amp;locale={{ content_locale }}#breakthrough">
+              {% if gamification.cultivation.ready_for_breakthrough %}{% if content_locale == "vi" %}Mở nghi thức tấn thăng{% else %}Open breakthrough ritual{% endif %}{% else %}{% if content_locale == "vi" %}Xem điều kiện cửa ải{% else %}View gate requirements{% endif %}{% endif %}
+            </a>
+          {% else %}
+            <p data-i18n="highest_realm">Bạn đã đạt cảnh giới cao nhất.</p>
+          {% endif %}
+        </div>
+      </section>
+
+      <dl class="sanctuary-stats" aria-label="{% if content_locale == 'vi' %}Tiến độ hiện tại{% else %}Current progress{% endif %}">
+        <div data-sanctuary-reveal data-ink-interactive data-hover-sound="stat">
+          <dt data-i18n="stat_academic_rank">Học vị</dt>
+          <dd class="level-name">{{ gamification.level.name }}</dd>
+          <small>Level {{ gamification.level.number }}</small>
+        </div>
+        <div data-sanctuary-reveal data-ink-interactive data-hover-sound="stat">
+          <dt data-i18n="stat_xp">Kinh nghiệm</dt>
+          <dd>{{ dashboard.stats.total_xp }}</dd>
+          <small>XP</small>
+        </div>
+        <div>
+          <dt data-i18n="stat_streak">Liên tục</dt>
+          <dd>{{ dashboard.stats.streak_count }}</dd>
+          <small>{% if content_locale == "vi" %}ngày công khóa{% else %}study days{% endif %}</small>
+        </div>
+      </dl>
+    </div>
+
+    <section class="artifact-sanctuary" aria-labelledby="artifacts-title" data-sanctuary-reveal>
+      <div class="sanctuary-section-heading">
+        <div>
+          <p class="eyebrow">{% if content_locale == "vi" %}Bằng chứng năng lực{% else %}Evidence of competency{% endif %}</p>
+          <h2 id="artifacts-title">{% if content_locale == "vi" %}Pháp khí học thuật{% else %}Scholarly artifacts{% endif %}</h2>
+        </div>
+        <p>{% if content_locale == "vi" %}Mỗi pháp khí được khai mở từ một học ấn backend; không có vật phẩm ngẫu nhiên.{% else %}Each artifact unlocks from a backend-owned scholarly seal; there are no random drops.{% endif %}</p>
+      </div>
+      <ul class="artifact-shelf">
+        {% for artifact in gamification.artifacts %}
+          <li class="artifact-item{% if artifact.unlocked %} is-unlocked{% else %} is-locked{% endif %}" data-artifact="{{ artifact.slug }}" data-ink-interactive data-hover-sound="artifact">
+            <span class="artifact-symbol" aria-hidden="true">{{ artifact.symbol }}</span>
+            <div>
+              <strong>{% if content_locale == "vi" %}{{ artifact.name_vi }}{% else %}{{ artifact.name_en }}{% endif %}</strong>
+              <p>{% if content_locale == "vi" %}{{ artifact.description_vi }}{% else %}{{ artifact.description_en }}{% endif %}</p>
+              <small>{% if artifact.unlocked %}{% if content_locale == "vi" %}Đã khai mở{% else %}Unlocked{% endif %}{% else %}{% if content_locale == "vi" %}Phong ấn bởi học vực{% else %}Sealed by curriculum{% endif %}{% endif %}</small>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <div class="sanctuary-practice-grid">
+      <section class="practice-board" aria-labelledby="quests-title" data-sanctuary-reveal>
+        <div class="sanctuary-section-heading">
+          <div>
+            <p class="eyebrow">{% if content_locale == "vi" %}Nhịp học hôm nay{% else %}Today's study rhythm{% endif %}</p>
+            <h2 id="quests-title" data-i18n="daily_practice">Công khóa hằng ngày</h2>
+          </div>
+        </div>
+        <ul class="quest-grid">
+          {% for quest in quests %}
+            <li class="{% if quest.completed %}is-complete{% endif %}" data-quest-copy="{{ quest.id }}" data-ink-interactive data-hover-sound="quest">
+              <strong data-quest-title>{{ quest.title }}</strong>
+              <span>{{ quest.current }}/{{ quest.target }}</span>
+              <p data-quest-description>{{ quest.description }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="seal-cabinet" aria-labelledby="badges-title" data-sanctuary-reveal>
+        <div class="sanctuary-section-heading">
+          <div>
+            <p class="eyebrow">{% if content_locale == "vi" %}Dấu mốc hành trình{% else %}Journey milestones{% endif %}</p>
+            <h2 id="badges-title" data-i18n="scholarly_seals">Học ấn thành tựu</h2>
+          </div>
+        </div>
+        <ul class="badge-grid">
+          {% for badge in gamification.badges %}
+            <li class="{% if badge.unlocked %}is-unlocked{% else %}is-locked{% endif %}" data-badge-copy="{{ badge.slug }}" data-ink-interactive data-hover-sound="seal">
+              <strong data-badge-title>{{ badge.title }}</strong>
+              <p data-badge-description>{{ badge.description }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+
+    <p class="dashboard-note" data-i18n="ethical_effects" data-sanctuary-reveal>Âm thanh tắt mặc định. Hiệu ứng chỉ mang tính trình bày và tôn trọng reduced motion.</p>
+
+    <nav class="sanctuary-actions" aria-label="{% if content_locale == 'vi' %}Lối đi từ Động phủ{% else %}Sanctuary routes{% endif %}" data-sanctuary-reveal data-ink-interactive data-hover-sound="routes">
+      <a class="primary-link" href="/map?learner_id={{ dashboard.profile.id }}&amp;locale={{ content_locale }}" data-i18n="dashboard_map">Vân du học đồ</a>
+      <a class="health-link" href="/playground" data-i18n="nav_playground">Diễn Pháp Đài · BPMN</a>
+      <a class="health-link" href="/learners/{{ dashboard.profile.id }}/capstone" data-i18n="dashboard_capstone">Mở capstone Smart Lab</a>
+      <a class="health-link" href="/learners/{{ dashboard.profile.id }}/boss-challenges" data-i18n="dashboard_boss">Thử thách cao cấp</a>
+      <a class="health-link" href="/learners/{{ dashboard.profile.id }}/assessment" data-i18n="dashboard_assessment">Đánh giá cuối khóa</a>
+    </nav>
+  </section>
+{% endblock %}

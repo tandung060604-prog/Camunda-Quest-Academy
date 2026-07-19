@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ quiz.title }} · {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="assessment" aria-labelledby="quiz-title">
+    <p class="eyebrow">{% if content_locale == "vi" %}Quiz chấm bởi backend · Mốc đạt{% else %}Backend-scored quiz · Pass{% endif %} {{ quiz.passing_score }}%</p>
+    <h1 id="quiz-title">{{ quiz.title }}</h1>
+    <p>{% if content_locale == "vi" %}Đáp án đúng chỉ được xử lý ở backend. Feedback mở dần qua mỗi lần thử.{% else %}Correct answers are handled only by the backend. Feedback opens gradually across attempts.{% endif %}</p>
+
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    {% if result %}
+      <section class="result-panel" aria-live="polite">
+        <h2>{% if content_locale == "vi" %}Lần{% else %}Attempt{% endif %} {{ result.attempt_number }} · {{ result.score }}% · {% if result.passed %}{% if content_locale == "vi" %}Đạt{% else %}Passed{% endif %}{% else %}{% if content_locale == "vi" %}Chưa đạt{% else %}Not passed{% endif %}{% endif %}</h2>
+        <p>{% if content_locale == "vi" %}XP mới{% else %}New XP{% endif %}: {{ result.xp_awarded }} · {% if content_locale == "vi" %}Điểm tốt nhất{% else %}Best score{% endif %}: {{ result.best_score }}%</p>
+        <ul class="feedback-list">
+          {% for item in result.feedback %}
+            <li class="{% if item.correct %}is-correct{% else %}is-wrong{% endif %}">
+              <strong>{{ item.question_id }} · {{ item.stage }}</strong>
+              <p>{{ item.message }}</p>
+              {% if item.correct_answer %}<p>{% if content_locale == "vi" %}Đáp án{% else %}Answer{% endif %}: {{ item.correct_answer }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    <form method="post" action="/learners/{{ learner_id }}/quizzes/{{ quiz.id }}/submit?locale={{ content_locale }}">
+      {% for question in quiz.questions %}
+        <fieldset>
+          <legend>{{ loop.index }}. {{ question.prompt }}</legend>
+          {% for option in question.options %}
+            <label class="choice">
+              <input type="radio" name="answer__{{ question.id }}" value="{{ option.id }}" required>
+              <span>{{ option.id }}. {{ option.text }}</span>
+            </label>
+          {% endfor %}
+        </fieldset>
+      {% endfor %}
+      <button type="submit">{% if content_locale == "vi" %}Nộp quiz{% else %}Submit quiz{% endif %}</button>
+    </form>
+
+    <section class="history" aria-labelledby="quiz-history-title">
+      <h2 id="quiz-history-title">{% if content_locale == "vi" %}Lịch sử attempt{% else %}Attempt history{% endif %}</h2>
+      {% if history %}
+        <ol>{% for item in history %}<li>{% if content_locale == "vi" %}Lần{% else %}Attempt{% endif %} {{ item.attempt_number }} · {{ item.score }}% · {{ item.xp_awarded }} {% if content_locale == "vi" %}XP mới{% else %}new XP{% endif %}</li>{% endfor %}</ol>
+      {% else %}<p>{% if content_locale == "vi" %}Chưa có attempt.{% else %}No attempts yet.{% endif %}</p>{% endif %}
+    </section>
+  </section>
+{% endblock %}

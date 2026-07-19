@@ -1,0 +1,18 @@
+id: module-09
+slug: dmn
+title: DMN
+order: 9
+description: Build FEEL-based decisions with explicit inputs, rules, hit policies, and BPMN integration.
+unlock:
+  type: module_completed
+  module_id: module-08
+total_xp: 180
+lessons:
+  - lessons/lesson-09-01.md
+  - lessons/lesson-09-02.md
+  - lessons/lesson-09-03.md
+  - lessons/lesson-09-04.md
+quizzes:
+  - quizzes/quiz-09-01.json
+labs:
+  - labs/lab-09-01.md

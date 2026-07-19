@@ -1,0 +1,62 @@
+{
+  "id": "quiz-01-01",
+  "lesson_id": "lesson-01-01",
+  "title": "Process Discovery Check",
+  "passing_score": 80,
+  "questions": [
+    {
+      "id": "question-01-01-01",
+      "type": "single_choice",
+      "prompt": "Which boundary is most testable?",
+      "options": [
+        {"id": "a", "text": "Handle purchasing"},
+        {"id": "b", "text": "From submitted request to persisted decision and requester notification"},
+        {"id": "c", "text": "Improve everything related to suppliers"}
+      ],
+      "correct_answer": "b",
+      "explanation": "A testable boundary has a concrete trigger and observable end outcome.",
+      "feedback": {
+        "misconception": "A broad business ambition is not yet a process boundary.",
+        "conceptual_hint": "Look for one observable start and one observable end.",
+        "similar_example": "From received invoice to recorded payment is testable; improve finance is not."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-01-01-02",
+      "type": "single_choice",
+      "prompt": "What belongs in an As-Is description?",
+      "options": [
+        {"id": "a", "text": "Only the ideal happy path"},
+        {"id": "b", "text": "Observed handoffs, delays, workarounds, and exceptions"},
+        {"id": "c", "text": "Only future automation requirements"}
+      ],
+      "correct_answer": "b",
+      "explanation": "As-Is discovery records reality, including inconvenient paths and manual workarounds.",
+      "feedback": {
+        "misconception": "Removing inconvenient facts turns discovery into an unverified future design.",
+        "conceptual_hint": "Describe what people do today, including exceptions and unofficial handoffs.",
+        "similar_example": "An approval copied into a spreadsheet is relevant even when policy says to use email."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-01-01-03",
+      "type": "single_choice",
+      "prompt": "Which statement is a measurable To-Be goal?",
+      "options": [
+        {"id": "a", "text": "Approvals should be better"},
+        {"id": "b", "text": "Managers are often busy"},
+        {"id": "c", "text": "Escalate requests that wait more than two business days"}
+      ],
+      "correct_answer": "c",
+      "explanation": "The timeout and resulting action can be modeled and tested.",
+      "feedback": {
+        "misconception": "Words such as better or faster do not define a verifiable result.",
+        "conceptual_hint": "Choose a statement with a threshold and an observable action.",
+        "similar_example": "Notify support after four hours is measurable; improve response time is not."
+      },
+      "difficulty": "medium"
+    }
+  ]
+}

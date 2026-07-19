@@ -1,0 +1,224 @@
+{
+  "id": "quiz-05-01",
+  "lesson_id": "lesson-05-05",
+  "title": "Human Tasks and Forms Check",
+  "passing_score": 80,
+  "questions": [
+    {
+      "id": "question-05-01-01",
+      "type": "single_choice",
+      "prompt": "What does a Camunda 7 user task represent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An automatic Java callback only"
+        },
+        {
+          "id": "b",
+          "text": "Human work that waits for completion"
+        },
+        {
+          "id": "c",
+          "text": "A message flow between pools"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "A user task creates a runtime task and pauses the token for human action.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "A user task creates a runtime task and pauses the token for human action.",
+        "similar_example": "Apply the same distinction to Human Tasks and Forms in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-05-01-02",
+      "type": "single_choice",
+      "prompt": "What is the role of a candidate group?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its members may discover and claim eligible tasks"
+        },
+        {
+          "id": "b",
+          "text": "It runs the Job Executor"
+        },
+        {
+          "id": "c",
+          "text": "It deploys BPMN XML"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Candidate groups identify potential owners before claim.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Candidate groups identify potential owners before claim.",
+        "similar_example": "Apply the same distinction to Human Tasks and Forms in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-05-01-03",
+      "type": "single_choice",
+      "prompt": "What does claiming a task do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Creates a new process definition"
+        },
+        {
+          "id": "b",
+          "text": "Completes the task immediately"
+        },
+        {
+          "id": "c",
+          "text": "Sets the user as assignee when allowed"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Claim transitions candidate work to explicit ownership.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Claim transitions candidate work to explicit ownership.",
+        "similar_example": "Apply the same distinction to Human Tasks and Forms in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-05-01-04",
+      "type": "single_choice",
+      "prompt": "What happens when delegated work is resolved?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The process instance is deleted"
+        },
+        {
+          "id": "b",
+          "text": "It returns to its owner for completion"
+        },
+        {
+          "id": "c",
+          "text": "The delegate becomes process administrator"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Resolve finishes the delegation without completing the underlying task.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Resolve finishes the delegation without completing the underlying task.",
+        "similar_example": "Apply the same distinction to Human Tasks and Forms in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-05-01-05",
+      "type": "single_choice",
+      "prompt": "Where should authoritative form validation live?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At the trusted API/process boundary"
+        },
+        {
+          "id": "b",
+          "text": "Only in CSS"
+        },
+        {
+          "id": "c",
+          "text": "Only in browser JavaScript"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Browser validation can be bypassed, so trusted validation must enforce rules.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Browser validation can be bypassed, so trusted validation must enforce rules.",
+        "similar_example": "Apply the same distinction to Human Tasks and Forms in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-05-01-06",
+      "type": "single_choice",
+      "prompt": "When is a rejection reason commonly required?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only after process deletion"
+        },
+        {
+          "id": "b",
+          "text": "For every page view"
+        },
+        {
+          "id": "c",
+          "text": "When the reject outcome is selected"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Conditional validation should align the data requirement with the selected outcome.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Conditional validation should align the data requirement with the selected outcome.",
+        "similar_example": "Apply the same distinction to Human Tasks and Forms in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-05-01-07",
+      "type": "single_choice",
+      "prompt": "What can model a task SLA timeout?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A sequence-flow label alone"
+        },
+        {
+          "id": "b",
+          "text": "A boundary timer or related escalation path"
+        },
+        {
+          "id": "c",
+          "text": "A candidate group"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "A modeled timer makes overdue behavior explicit and testable.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "A modeled timer makes overdue behavior explicit and testable.",
+        "similar_example": "Apply the same distinction to Human Tasks and Forms in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-05-01-08",
+      "type": "single_choice",
+      "prompt": "Why avoid hard-coding a person as assignee?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Roles change and assignment should follow maintainable rules"
+        },
+        {
+          "id": "b",
+          "text": "BPMN forbids assignees"
+        },
+        {
+          "id": "c",
+          "text": "Tasklist cannot display names"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Groups or expressions usually adapt better to organizational change.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Groups or expressions usually adapt better to organizational change.",
+        "similar_example": "Apply the same distinction to Human Tasks and Forms in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    }
+  ]
+}

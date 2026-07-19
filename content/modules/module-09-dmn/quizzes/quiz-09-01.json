@@ -1,0 +1,224 @@
+{
+  "id": "quiz-09-01",
+  "lesson_id": "lesson-09-04",
+  "title": "DMN Check",
+  "passing_score": 80,
+  "questions": [
+    {
+      "id": "question-09-01-01",
+      "type": "single_choice",
+      "prompt": "What does a DMN input expression provide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The value tested by rule input entries"
+        },
+        {
+          "id": "b",
+          "text": "A Java class loader"
+        },
+        {
+          "id": "c",
+          "text": "A BPMN lane"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Each input clause evaluates a value for rule matching.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Each input clause evaluates a value for rule matching.",
+        "similar_example": "Apply the same distinction to DMN in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-09-01-02",
+      "type": "single_choice",
+      "prompt": "What does UNIQUE require?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rules have no outputs"
+        },
+        {
+          "id": "b",
+          "text": "Every rule must match"
+        },
+        {
+          "id": "c",
+          "text": "At most one matching rule"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Multiple UNIQUE matches indicate an ambiguous table.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Multiple UNIQUE matches indicate an ambiguous table.",
+        "similar_example": "Apply the same distinction to DMN in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-09-01-03",
+      "type": "single_choice",
+      "prompt": "What makes FIRST deterministic?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Random selection"
+        },
+        {
+          "id": "b",
+          "text": "Rule order plus the first match"
+        },
+        {
+          "id": "c",
+          "text": "Candidate groups"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "FIRST returns the earliest matching rule.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "FIRST returns the earliest matching rule.",
+        "similar_example": "Apply the same distinction to DMN in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-09-01-04",
+      "type": "single_choice",
+      "prompt": "What does COLLECT return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All matching rule outputs"
+        },
+        {
+          "id": "b",
+          "text": "No result ever"
+        },
+        {
+          "id": "c",
+          "text": "Only the first rule"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "COLLECT is intended for multiple applicable results.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "COLLECT is intended for multiple applicable results.",
+        "similar_example": "Apply the same distinction to DMN in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-09-01-05",
+      "type": "single_choice",
+      "prompt": "Which is a FEEL interval unary test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SELECT * FROM amount"
+        },
+        {
+          "id": "b",
+          "text": "${amount > 1000}"
+        },
+        {
+          "id": "c",
+          "text": "[1000..5000]"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Bracket notation expresses an inclusive FEEL interval.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Bracket notation expresses an inclusive FEEL interval.",
+        "similar_example": "Apply the same distinction to DMN in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-09-01-06",
+      "type": "single_choice",
+      "prompt": "What does the wildcard dash mean in a DMN input entry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The decision is deleted"
+        },
+        {
+          "id": "b",
+          "text": "Any input value matches"
+        },
+        {
+          "id": "c",
+          "text": "Only null matches"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "The dash places no restriction for that input clause.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "The dash places no restriction for that input clause.",
+        "similar_example": "Apply the same distinction to DMN in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-09-01-07",
+      "type": "single_choice",
+      "prompt": "How does BPMN invoke a deployed decision?",
+      "options": [
+        {
+          "id": "a",
+          "text": "With a Business Rule Task and decision key mapping"
+        },
+        {
+          "id": "b",
+          "text": "With CSS"
+        },
+        {
+          "id": "c",
+          "text": "With a message flow to Tasklist"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Business Rule Tasks integrate process flow with DMN decisions.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Business Rule Tasks integrate process flow with DMN decisions.",
+        "similar_example": "Apply the same distinction to DMN in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-09-01-08",
+      "type": "single_choice",
+      "prompt": "What should be tested at interval boundaries?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only text labels"
+        },
+        {
+          "id": "b",
+          "text": "Only one middle value"
+        },
+        {
+          "id": "c",
+          "text": "Values just below, at, and just above each boundary"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Boundary tests detect gaps and overlaps.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Boundary tests detect gaps and overlaps.",
+        "similar_example": "Apply the same distinction to DMN in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    }
+  ]
+}

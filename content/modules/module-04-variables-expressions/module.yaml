@@ -1,0 +1,20 @@
+id: module-04
+slug: variables-expressions
+title: Variables and Expressions
+order: 4
+description: Manage typed process data, scopes, mappings, and bounded expressions.
+unlock:
+  type: module_completed
+  module_id: module-03
+total_xp: 300
+lessons:
+  - lessons/lesson-04-01.md
+  - lessons/lesson-04-02.md
+  - lessons/lesson-04-03.md
+  - lessons/lesson-04-04.md
+  - lessons/lesson-04-05.md
+quizzes:
+  - quizzes/quiz-04-01.json
+labs:
+  - labs/lab-04-01.md
+  - labs/lab-04-02.md

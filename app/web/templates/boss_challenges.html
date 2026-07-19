@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Boss Challenges · {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="assessment-page" aria-labelledby="boss-title">
+    <p class="eyebrow">20% weighted course component</p>
+    <h1 id="boss-title">Boss Challenges</h1>
+    <p>Ba scenario check được chấm ở backend. Mỗi challenge đạt từ 80% thưởng 300 XP một lần.</p>
+    {% if result %}<aside class="result-panel" aria-live="polite"><strong>{{ result.challenge_id }}: {{ result.score }}%</strong> · +{{ result.xp_awarded }} XP</aside>{% endif %}
+    {% for boss in bosses.challenges %}
+      <form method="post" action="/learners/{{ learner_id }}/boss-challenges/{{ boss.id }}/submit" class="assessment-form">
+        <h2>{{ boss.title }}</h2>
+        <p>Best: {{ boss.best_score }}% · {% if boss.passed %}Passed{% else %}Not passed{% endif %}</p>
+        {% for question in boss.questions %}
+          <fieldset>
+            <legend>{{ loop.index }}. {{ question.prompt }}</legend>
+            {% for option in question.options %}<label><input type="radio" name="answer__{{ question.id }}" value="{{ option.id }}" required> {{ option.text }}</label>{% endfor %}
+          </fieldset>
+        {% endfor %}
+        <button type="submit">Submit {{ boss.title }}</button>
+      </form>
+    {% endfor %}
+    <p><a class="health-link" href="/learners/{{ learner_id }}/assessment">Xem weighted eligibility</a></p>
+  </section>
+{% endblock %}

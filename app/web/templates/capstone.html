@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Lab Capstone · {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="capstone" aria-labelledby="capstone-title">
+    <p class="eyebrow">Camunda 7 capstone · 100 points</p>
+    <h1 id="capstone-title">{{ capstone.project_name }}</h1>
+    <p>Tám milestone được chấm bằng rubric backend cố định. Cùng một JSON đã chuẩn hóa luôn tạo cùng điểm và feedback.</p>
+
+    <div class="capstone-summary" role="status">
+      <strong>{{ capstone.total_score }}/100</strong>
+      <span>{% if capstone.completed %}Hoàn thành{% elif capstone.mandatory_complete %}Đủ mandatory checks, cần 80 điểm{% else %}Chưa đủ mandatory checks{% endif %}</span>
+    </div>
+
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    {% if result %}
+      <aside class="result-panel" aria-live="polite">
+        <strong>Đã chấm {{ result.milestone.title }}: {{ result.milestone.score }}/{{ result.milestone.max_score }}</strong>
+      </aside>
+    {% endif %}
+    {% if validation %}
+      <aside class="result-panel" aria-live="polite">
+        <h2>{% if validation.completed %}Capstone hợp lệ{% else %}Capstone chưa thể hoàn thành{% endif %}</h2>
+        <p>Điểm: {{ validation.total_score }}/100 · XP mới: {{ validation.xp_awarded }}</p>
+        {% if validation.missing_milestones %}<p>Thiếu: {{ validation.missing_milestones | join(", ") }}</p>{% endif %}
+        {% if validation.blocked_checks %}<p>Mandatory checks bị chặn: {{ validation.blocked_checks | join(", ") }}</p>{% endif %}
+      </aside>
+    {% endif %}
+
+    <div class="capstone-grid">
+      {% for milestone in capstone.milestones %}
+        <details class="milestone-card" {% if loop.first or milestone.status != "not_started" %}open{% endif %}>
+          <summary>
+            <span>{{ milestone.id }} · {{ milestone.title }}</span>
+            <strong>{{ milestone.score }}/{{ milestone.max_score }} · {{ milestone.status }}</strong>
+          </summary>
+          {% if milestone.checks %}
+            <ul class="rubric-list">
+              {% for check in milestone.checks %}
+                <li class="{% if check.passed %}is-correct{% else %}is-wrong{% endif %}">
+                  <strong>{{ check.id }} · {{ check.points }}/{{ check.max_points }}{% if check.required %} · mandatory{% endif %}</strong>
+                  <p>{{ check.message }}</p>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          <form method="post" action="/learners/{{ learner_id }}/capstone/{{ milestone.id }}/submit">
+            <label for="submission-{{ milestone.id }}">Submission JSON</label>
+            <textarea id="submission-{{ milestone.id }}" name="submission_json" rows="16" spellcheck="false" required>{% if milestone.submission %}{{ milestone.submission | tojson(indent=2) }}{% else %}{{ milestone.submission_example | tojson(indent=2) }}{% endif %}</textarea>
+            <button type="submit">Chấm milestone</button>
+          </form>
+        </details>
+      {% endfor %}
+    </div>
+
+    <form method="post" action="/learners/{{ learner_id }}/capstone/validate">
+      <button type="submit">Validate toàn bộ capstone</button>
+    </form>
+  </section>
+{% endblock %}

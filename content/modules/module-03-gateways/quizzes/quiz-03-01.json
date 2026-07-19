@@ -1,0 +1,224 @@
+{
+  "id": "quiz-03-01",
+  "lesson_id": "lesson-03-05",
+  "title": "Gateways Check",
+  "passing_score": 80,
+  "questions": [
+    {
+      "id": "question-03-01-01",
+      "type": "single_choice",
+      "prompt": "How many outgoing paths does an exclusive gateway select for one evaluation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exactly one"
+        },
+        {
+          "id": "b",
+          "text": "At least two paths"
+        },
+        {
+          "id": "c",
+          "text": "Every path"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "An exclusive data-based decision selects one matching path, using a default when needed.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "An exclusive data-based decision selects one matching path, using a default when needed.",
+        "similar_example": "Apply the same distinction to Gateways in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-03-01-02",
+      "type": "single_choice",
+      "prompt": "What does a parallel split evaluate before activating branches?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The message name"
+        },
+        {
+          "id": "b",
+          "text": "Only the first true condition"
+        },
+        {
+          "id": "c",
+          "text": "No conditions; it activates all branches"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "A parallel gateway activates all outgoing sequence flows without evaluating conditions.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "A parallel gateway activates all outgoing sequence flows without evaluating conditions.",
+        "similar_example": "Apply the same distinction to Gateways in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-03-01-03",
+      "type": "single_choice",
+      "prompt": "Which gateway can activate several condition-based branches?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exclusive gateway"
+        },
+        {
+          "id": "b",
+          "text": "Inclusive gateway"
+        },
+        {
+          "id": "c",
+          "text": "Event-based gateway"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Inclusive gateway conditions are independent, so several paths can be active.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Inclusive gateway conditions are independent, so several paths can be active.",
+        "similar_example": "Apply the same distinction to Gateways in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-03-01-04",
+      "type": "single_choice",
+      "prompt": "What selects the path after an event-based gateway?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first configured event that occurs"
+        },
+        {
+          "id": "b",
+          "text": "The highest-priority user"
+        },
+        {
+          "id": "c",
+          "text": "A JUEL amount condition"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Event-based routing is decided by which message, timer, or supported event occurs first.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Event-based routing is decided by which message, timer, or supported event occurs first.",
+        "similar_example": "Apply the same distinction to Gateways in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-03-01-05",
+      "type": "single_choice",
+      "prompt": "Why can an XOR split followed by an AND join deadlock?",
+      "options": [
+        {
+          "id": "a",
+          "text": "XOR always creates two tokens"
+        },
+        {
+          "id": "b",
+          "text": "The join has no outgoing flow"
+        },
+        {
+          "id": "c",
+          "text": "The join waits for branches the split never activated"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "A parallel join expects every incoming token, but an exclusive split produces only one.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "A parallel join expects every incoming token, but an exclusive split produces only one.",
+        "similar_example": "Apply the same distinction to Gateways in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-03-01-06",
+      "type": "single_choice",
+      "prompt": "Where should an unmatched exclusive decision go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An implicit random path"
+        },
+        {
+          "id": "b",
+          "text": "A modeled default flow"
+        },
+        {
+          "id": "c",
+          "text": "A message flow"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "A default flow makes unmatched data explicit and prevents an execution error.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "A default flow makes unmatched data explicit and prevents an execution error.",
+        "similar_example": "Apply the same distinction to Gateways in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-03-01-07",
+      "type": "single_choice",
+      "prompt": "What does an inclusive join wait for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only branches activated upstream for that instance"
+        },
+        {
+          "id": "b",
+          "text": "The Job Executor"
+        },
+        {
+          "id": "c",
+          "text": "Every diagram branch whether active or not"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "The inclusive join synchronizes the branches that can still deliver active tokens.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "The inclusive join synchronizes the branches that can still deliver active tokens.",
+        "similar_example": "Apply the same distinction to Gateways in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-03-01-08",
+      "type": "single_choice",
+      "prompt": "Which connector leaves a gateway inside one process?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data association only"
+        },
+        {
+          "id": "b",
+          "text": "Message flow"
+        },
+        {
+          "id": "c",
+          "text": "Sequence flow"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Gateways control sequence flow within a process participant.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Gateways control sequence flow within a process participant.",
+        "similar_example": "Apply the same distinction to Gateways in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lesson.title }} · {{ app_name }}{% endblock %}
+
+{% block content %}
+  <article class="lesson lesson-scroll" data-lesson-scroll aria-labelledby="lesson-title">
+    <header class="scroll-cover">
+      <div class="scroll-roller scroll-roller-top" aria-hidden="true"></div>
+      <p class="eyebrow">{{ lesson.estimated_minutes }} {% if content_locale == "vi" %}phút nghiên cứu{% else %}minutes of study{% endif %} · {{ lesson.xp_reward }} XP</p>
+      <h1 id="lesson-title">{{ lesson.title }}</h1>
+      <p class="scroll-subtitle">{% if content_locale == "vi" %}Camunda 7 học thuật · Từ khái niệm đến bằng chứng thực hành{% else %}Academic Camunda 7 · From concept to practical evidence{% endif %}</p>
+      <section class="objective-plate" aria-labelledby="lesson-objectives-title">
+        <span class="study-seal" aria-hidden="true">學</span>
+        <div>
+          <h2 id="lesson-objectives-title" data-i18n="lesson_objectives">Mục tiêu học thuật</h2>
+          <ul>
+            {% for objective in lesson.objectives %}
+              <li>{{ objective }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
+      <div class="scroll-roller scroll-roller-bottom" aria-hidden="true"></div>
+    </header>
+
+    <div class="reading-progress-shell" aria-hidden="true">
+      <span data-reading-progress></span>
+    </div>
+
+    <div class="lesson-reading-layout">
+      <aside class="lesson-toc-panel" aria-labelledby="lesson-toc-title">
+        <p class="eyebrow">{% if content_locale == "vi" %}Lộ trình nghiên cứu{% else %}Study route{% endif %}</p>
+        <h2 id="lesson-toc-title">{% if content_locale == "vi" %}Mục lục thư quyển{% else %}Scroll contents{% endif %}</h2>
+        <nav aria-label="{% if content_locale == 'vi' %}Mục lục bài học{% else %}Lesson table of contents{% endif %}">
+          <ol data-lesson-toc></ol>
+        </nav>
+        <p class="toc-progress-copy"><span data-reading-percent>0%</span> {% if content_locale == "vi" %}đã đọc{% else %}read{% endif %}</p>
+        <noscript><p>{% if content_locale == "vi" %}Bài học vẫn đọc được đầy đủ; mục lục theo dõi cần JavaScript.{% else %}The complete lesson remains readable; active tracking requires JavaScript.{% endif %}</p></noscript>
+      </aside>
+
+      <div class="lesson-scroll-body">
+        <div class="lesson-content" data-lesson-content>
+          {{ lesson.content_html | safe }}
+        </div>
+
+        <aside class="lesson-resources" aria-label="{% if content_locale == 'vi' %}Tài nguyên bài học{% else %}Lesson resources{% endif %}">
+          <span class="study-seal" aria-hidden="true">印</span>
+          {% if learner_id %}
+            <form method="post" action="/learners/{{ learner_id }}/lessons/{{ lesson.id }}/complete?locale={{ content_locale }}">
+              <button type="submit" data-sound="advance"><span data-i18n="lesson_complete">Xác nhận hoàn thành</span> · {{ lesson.xp_reward }} XP</button>
+            </form>
+            {% if lesson.quiz_id %}<a class="primary-link" href="/learners/{{ learner_id }}/quizzes/{{ lesson.quiz_id }}?locale={{ content_locale }}" data-i18n="lesson_quiz">Làm quiz</a>{% endif %}
+            {% if lesson.lab_id %}<a class="primary-link" href="/learners/{{ learner_id }}/labs/{{ lesson.lab_id }}?locale={{ content_locale }}" data-i18n="lesson_lab">Mở phòng lab</a>{% endif %}
+          {% else %}
+            <p>{% if content_locale == "vi" %}Tạo hồ sơ người học để lưu quiz và lab attempt.{% else %}Create a learner profile to save quiz and lab attempts.{% endif %}</p>
+            <a href="/onboarding">{% if content_locale == "vi" %}Tạo hồ sơ{% else %}Create profile{% endif %}</a>
+          {% endif %}
+        </aside>
+      </div>
+    </div>
+  </article>
+{% endblock %}

@@ -1,0 +1,1739 @@
+{
+  "version": 1,
+  "locale": "vi",
+  "modules": {
+    "module-00": {
+      "title": "Định hướng Camunda 7",
+      "description": "Hiểu Camunda 7, Simulation Mode cục bộ và ranh giới với Process Engine thật được kết nối tùy chọn."
+    },
+    "module-01": {
+      "title": "Nền tảng quy trình",
+      "description": "Khám phá ranh giới quy trình, actor, vấn đề hiện tại và trạng thái tương lai có thể đo lường."
+    },
+    "module-02": {
+      "title": "Nền tảng BPMN",
+      "description": "Chọn event, activity, flow, pool, lane và subprocess dựa trên đúng ngữ nghĩa."
+    },
+    "module-03": {
+      "title": "Gateway",
+      "description": "Điều khiển phân nhánh và đồng bộ bằng ngữ nghĩa BPMN gateway rõ ràng."
+    },
+    "module-04": {
+      "title": "Variable và Expression",
+      "description": "Quản lý process data có type, scope, mapping và expression trong phạm vi an toàn."
+    },
+    "module-05": {
+      "title": "Human Task và Form",
+      "description": "Thiết kế công việc Tasklist, assignment, form data, validation và escalation."
+    },
+    "module-06": {
+      "title": "Service Task và External Task",
+      "description": "Phân tách embedded Java execution khỏi ranh giới external worker đáng tin cậy."
+    },
+    "module-07": {
+      "title": "Event và Message",
+      "description": "Mô hình hóa thời gian, giao tiếp, correlation, boundary và timeout outcome."
+    },
+    "module-08": {
+      "title": "Job, Error và Incident",
+      "description": "Vận hành asynchronous work với business error, technical failure, retry và incident semantic rõ ràng."
+    },
+    "module-09": {
+      "title": "DMN",
+      "description": "Xây dựng decision dựa trên FEEL với input, rule, Hit Policy và BPMN integration rõ ràng."
+    },
+    "module-10": {
+      "title": "Integration",
+      "description": "Dùng Camunda 7 engine-rest an toàn cho deployment, process start, correlation và external work."
+    },
+    "module-11": {
+      "title": "Testing và tư duy Production",
+      "description": "Kiểm chứng path, observability, versioning và operational change an toàn."
+    }
+  },
+  "lessons": {
+    "lesson-00-01": {
+      "title": "Camunda 7 và điều phối quy trình",
+      "objectives": [
+        "Giải thích vì sao Process Engine điều phối công việc giữa con người và hệ thống.",
+        "Phân biệt Simulation Mode với Camunda 7 Process Engine đang hoạt động.",
+        "Nhận diện vai trò của Tasklist, Cockpit và Admin."
+      ],
+      "markdown": "## Câu chuyện\n\nMột phòng thí nghiệm đại học mua thiết bị qua email, bảng tính và tin nhắn. Không ai trả lời được câu hỏi đơn giản: *yêu cầu này đang ở đâu?* Workflow engine tạo cho yêu cầu một đường đi rõ ràng và trạng thái bền vững.\n\n## Mục tiêu\n\nSau bài học, bạn có thể giải thích orchestration, nêu tên các thành phần runtime chính của Camunda 7 và xác định một bài tập đang mô phỏng hay kết nối với engine thật.\n\n## Khái niệm\n\nCamunda 7 thực thi BPMN process definition trong **Process Engine**. Mô hình đã deployment trở thành process definition; mỗi lần khởi chạy là một process instance. Engine lưu trạng thái khi công việc chờ một người, timer, message hoặc hệ thống bên ngoài.\n\nHọc viện có hai chế độ:\n\n- **Simulation Mode** dùng logic Python cục bộ để minh họa token, variable và routing. Đây không phải Camunda engine.\n- **Live Camunda 7 Mode** là REST adapter tùy chọn tới endpoint `engine-rest` được cấu hình riêng và mặc định luôn tắt.\n\nCác ứng dụng web của Camunda 7 có trách nhiệm khác nhau:\n\n- Tasklist giúp người dùng tìm, claim và complete User Task.\n- Cockpit giúp người vận hành kiểm tra process instance, failed job và incident.\n- Admin quản lý user, group, tenant và authorization khi các chức năng này được cấu hình.\n\nCamunda 7.24 LTS là dòng minor cuối của Camunda 7. Dự án thực tế cần hiểu vòng đời hỗ trợ và phương án migration; khóa học này tập trung vào việc sử dụng chính xác các khái niệm đã ổn định.\n\n## Ví dụ đời thường\n\nHãy hình dung một đài kiểm soát không lưu. Phi công vẫn lái máy bay và đội mặt đất vẫn xếp hành lý, nhưng đài kiểm soát điều phối thứ tự, trạng thái và ngoại lệ. Process Engine đóng vai trò điều phối mà không trực tiếp làm mọi business task.\n\n## Ví dụ Camunda\n\nSmart Lab Purchase Approval bắt đầu khi requester gửi yêu cầu mua hàng. Process có thể chờ manager trong Tasklist, gọi External Task worker để lưu dữ liệu, chờ message từ vendor và công khai failed job hoặc External Task incident để điều tra.\n\n## Kiểm tra kiến thức\n\nNếu học viện làm token chuyển động qua gateway mà không liên hệ `engine-rest`, lượt chạy đó là simulation. Feedback phải nói rõ rule nào chọn đường đi nhưng không được gọi nó là process instance đã deployment trên Camunda.\n\n## Thử thách\n\nPhân loại từng hành động là công việc của học viên, business work hay operational work:\n\n1. Manager duyệt yêu cầu trong Tasklist.\n2. Cockpit hiển thị job có số retry bằng 0.\n3. Học viện dự đoán vị trí token tiếp theo bằng logic cục bộ.\n\nSau đó giải thích hành động nào cần Camunda 7 engine thật.\n\n## Tóm tắt\n\nCamunda 7 điều phối các BPMN process instance có trạng thái bền vững. Tasklist phục vụ human work, Cockpit phục vụ vận hành, còn Simulation Mode của học viện dạy khái niệm mà không cài đặt hoặc giả làm Process Engine."
+    },
+    "lesson-01-01": {
+      "title": "Khám phá As-Is và thiết kế To-Be",
+      "objectives": [
+        "Xác định ranh giới và kết quả quy trình có ích.",
+        "Phân tách actor, system, happy path và exception path.",
+        "Chuyển vấn đề quan sát được ở As-Is thành mục tiêu To-Be có thể đo lường."
+      ],
+      "markdown": "## Câu chuyện\n\nYêu cầu mua hàng của Smart Lab hiện bắt đầu trong chat, chuyển sang spreadsheet và đôi khi biến mất khi chờ báo giá. Vẽ mô hình ngay sẽ mã hóa các phỏng đoán, vì vậy nhóm cần khám phá công việc thực tế trước.\n\n## Mục tiêu\n\nBạn sẽ xác định trigger, business outcome cuối, participant, handoff, rule, độ trễ và ngoại lệ trước khi chọn BPMN element.\n\n## Khái niệm\n\n**As-Is** mô tả công việc thực sự diễn ra hôm nay, gồm cả workaround và failure path. **To-Be** mô tả quy trình tương lai có chủ đích với quyền sở hữu rõ ràng và cải tiến đo lường được.\n\nMột ranh giới quy trình tốt nêu rõ:\n\n- trigger tạo một process instance;\n- outcome làm instance hoàn tất;\n- actor và system nằm trong ranh giới;\n- thông tin đi vào và đi ra;\n- ngoại lệ quan trọng, không chỉ happy path.\n\nTránh ranh giới mơ hồ như “xử lý mua sắm” vì không có điều kiện bắt đầu và kết thúc. “Từ lúc gửi yêu cầu mua thiết bị đến khi thông báo cho requester cùng quyết định đã lưu” là ranh giới có thể kiểm thử.\n\n## Ví dụ đời thường\n\nTrước khi thiết kế lại bếp nhà hàng, hãy quan sát đơn hàng đi vào thế nào, ai chuẩn bị từng phần, phiếu chờ ở đâu và cách xử lý khi hết nguyên liệu. Sơ đồ tương lai đẹp mắt sẽ vô dụng nếu bỏ qua bottleneck thật.\n\n## Ví dụ Camunda\n\nVới Smart Lab Purchase Approval, actor gồm requester, manager, finance, vendor và dịch vụ lưu dữ liệu/thông báo tự động. Happy path kết thúc bằng giao dịch được duyệt và thông báo. Rejection, vendor timeout, dữ liệu không hợp lệ và lỗi lưu trữ kỹ thuật là các đường đi khác nhau.\n\n## Kiểm tra kiến thức\n\n“Manager phản hồi chậm” là quan sát. “Escalate sau hai ngày làm việc và công khai thời gian đã chờ phê duyệt” là yêu cầu To-Be đo lường được. Feedback phải phân biệt symptom với requirement có thể triển khai.\n\n## Thử thách\n\nViết một câu cho từng mục: trigger, outcome thành công, outcome bị từ chối, outcome timeout và công việc ngoài phạm vi của Smart Lab Purchase Approval.\n\n## Tóm tắt\n\nKhám phá quy trình thật trước khi tự động hóa. Ranh giới, actor, outcome và exception rõ ràng giúp lựa chọn BPMN sau này có căn cứ và kiểm thử được."
+    },
+    "lesson-02-01": {
+      "title": "BPMN element mang ngữ nghĩa",
+      "objectives": [
+        "Chọn event, task và Sequence Flow theo đúng ngữ nghĩa BPMN.",
+        "Dùng pool và lane mà không nối sai participant.",
+        "Nhận biết khi nào subprocess làm rõ thay vì che giấu hành vi."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm discovery vẽ mọi bước thành hình chữ nhật và mọi quan hệ thành mũi tên liền. Hình vẽ trông gọn nhưng không phân biệt được làm việc với chờ đợi, hay control flow nội bộ với giao tiếp cùng vendor.\n\n## Mục tiêu\n\nBạn sẽ dùng chính xác một bộ từ vựng BPMN nhỏ: event mô tả điều xảy ra, activity mô tả công việc, Sequence Flow sắp thứ tự công việc trong process và Message Flow mô tả giao tiếp giữa participant.\n\n## Khái niệm\n\nBPMN process thường bắt đầu bằng Start Event, thực hiện task hoặc subprocess rồi tới End Event. Ẩn dụ token giúp suy luận activity đang active, nhưng symbol trên sơ đồ mới mang business meaning.\n\n- **Task** là đơn vị công việc nguyên tử tại mức mô hình đang chọn.\n- **Event** biểu diễn điều xảy ra, ví dụ message tới hoặc timer.\n- **Sequence Flow** nối flow node bên trong một process hoặc pool.\n- **Message Flow** đi qua ranh giới participant; nó không phải control flow nội bộ.\n- **Lane** phân chia trách nhiệm trong một pool nhưng không tạo process instance riêng.\n- **Subprocess** gom hành vi cần internal flow hoặc boundary riêng.\n\n## Ví dụ đời thường\n\nMột cuộc chạy tiếp sức có các vận động viên thực hiện công việc và cây gậy thể hiện sự tiến triển. Cuộc điện thoại từ ban tổ chức tới nhà cung cấp bên ngoài là giao tiếp, không phải một đoạn mới của đường chạy.\n\n## Ví dụ Camunda\n\nTrong Smart Lab Purchase Approval, “Manager Approval” là User Task. “Wait for Vendor Message” là điểm chờ kiểu receive hoặc Message Catch Event. Trách nhiệm requester, manager và finance có thể là lane trong pool của tổ chức; vendor thường là participant riêng được nối bằng Message Flow.\n\nĐể thực thi trên Camunda 7, process cần process-definition key ổn định và được đánh dấu executable. Element ID phải ổn định vì incident, history và test tham chiếu chúng.\n\n## Kiểm tra kiến thức\n\nKhông vẽ Sequence Flow từ pool của phòng lab sang pool vendor. Feedback phải chỉ ra ranh giới participant và đề xuất Message Flow với message name rõ ràng.\n\n## Thử thách\n\nPhân loại các bước bắt buộc của capstone thành Start Event, Task, waiting event, subprocess candidate hoặc End Event. Sau đó xác định giao tiếp nào đi qua ranh giới vendor participant.\n\n## Tóm tắt\n\nBPMN không phải flowchart trang trí. Event, activity, Sequence Flow, Message Flow, pool, lane và subprocess mã hóa ngữ nghĩa thực thi/collaboration để Camunda 7 và người review có thể suy luận."
+    },
+    "lesson-03-01": {
+      "title": "Quyết định bằng Exclusive Gateway",
+      "objectives": [
+        "Giải thích quyết định bằng exclusive gateway bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về quyết định bằng exclusive gateway trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nExclusive Gateway chọn đúng một Sequence Flow đi ra dựa trên điều kiện dữ liệu; Default Flow xử lý input không khớp điều kiện nào.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nĐưa yêu cầu mua hàng tới bước manager approval hoặc từ chối trực tiếp bằng điều kiện có thứ tự và một Default Flow.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nĐịnh nghĩa các điều kiện amount và risk loại trừ lẫn nhau, sau đó xác định Default Flow.\n\n## Tóm tắt\n\nQuyết định bằng Exclusive Gateway đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Gateway.\n"
+    },
+    "lesson-03-02": {
+      "title": "Đồng bộ bằng Parallel Gateway",
+      "objectives": [
+        "Giải thích đồng bộ bằng parallel gateway bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về đồng bộ bằng parallel gateway trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nParallel Gateway khi split kích hoạt mọi nhánh đi ra; gateway join tương ứng chờ token từ mọi nhánh incoming đã active.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nChạy finance review và compliance screening đồng thời rồi đồng bộ trước khi liên hệ vendor.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nVẽ split và join, sau đó giải thích mỗi incoming token biểu diễn điều gì.\n\n## Tóm tắt\n\nĐồng bộ bằng Parallel Gateway đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Gateway.\n"
+    },
+    "lesson-03-03": {
+      "title": "Kích hoạt bằng Inclusive Gateway",
+      "objectives": [
+        "Giải thích kích hoạt bằng inclusive gateway bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về kích hoạt bằng inclusive gateway trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nInclusive Gateway khi split kích hoạt mọi condition đúng; gateway join chỉ đồng bộ các nhánh đã được kích hoạt cho process instance đó.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nChỉ chạy kiểm tra finance, legal và security khi threshold độc lập tương ứng được thỏa mãn.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nLiệt kê ba condition có thể cùng đúng và chỉ ra các nhánh được join cho hai request mẫu.\n\n## Tóm tắt\n\nKích hoạt bằng Inclusive Gateway đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Gateway.\n"
+    },
+    "lesson-03-04": {
+      "title": "Cuộc đua Event-Based Gateway",
+      "objectives": [
+        "Giải thích cuộc đua event-based gateway bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về cuộc đua event-based gateway trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nEvent-Based Gateway chờ một trong nhiều event; event xảy ra đầu tiên thắng và các subscription còn lại bị hủy.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nChờ vendor response message hoặc SLA timer mà không kiểm tra process data.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nMô hình hóa cuộc đua vendor response với timeout và đặt tên cho cả hai Catch Event.\n\n## Tóm tắt\n\nCuộc đua Event-Based Gateway đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Gateway.\n"
+    },
+    "lesson-03-05": {
+      "title": "Gateway deadlock và cách join an toàn",
+      "objectives": [
+        "Giải thích gateway deadlock và cách join an toàn bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về gateway deadlock và cách join an toàn trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nSplit bằng một loại gateway rồi join bằng giả định không tương thích có thể làm token chờ vô hạn.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nXOR split theo sau bởi Parallel Gateway join gây deadlock vì chỉ một incoming branch có thể nhận token.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nReview một cặp gateway hỗn hợp và thay unsafe join bằng ngữ nghĩa khớp cách kích hoạt.\n\n## Tóm tắt\n\nGateway deadlock và cách join an toàn đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Gateway.\n"
+    },
+    "lesson-04-01": {
+      "title": "Process Variable có type",
+      "objectives": [
+        "Giải thích process variable có type bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về process variable có type trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nCamunda 7 REST variable mang value và có thể có type rõ ràng; tên cùng type là một phần của process contract.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nStart `purchase-approval` với `amount` là Integer, `requester` là String và `urgent` là Boolean.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nTạo typed variable contract và từ chối number bị mã hóa mơ hồ dưới dạng string.\n\n## Tóm tắt\n\nProcess Variable có type đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Variable và Expression.\n"
+    },
+    "lesson-04-02": {
+      "title": "Process Scope và Local Scope",
+      "objectives": [
+        "Giải thích process scope và local scope bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về process scope và local scope trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nProcess Variable hiển thị rộng trong instance; Local Variable thuộc execution hoặc task scope cụ thể và có thể che giá trị rộng hơn.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nGiữ `requestId` ở process scope và `retryNote` của worker ở local scope khi complete một External Task.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nChọn scope cho sáu field và giải thích một rủi ro shadowing.\n\n## Tóm tắt\n\nProcess Scope và Local Scope đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Variable và Expression.\n"
+    },
+    "lesson-04-03": {
+      "title": "Input và Output Mapping",
+      "objectives": [
+        "Giải thích input và output mapping bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về input và output mapping trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nMapping tạo activity input rõ ràng và kiểm soát result nào quay về parent scope, nhờ đó giảm coupling ngoài ý muốn.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nMap `amount` và `currency` vào scoring activity rồi chỉ map `riskClass` trở ra.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nXác định input/output boundary tối thiểu cho vendor scoring.\n\n## Tóm tắt\n\nInput và Output Mapping đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Variable và Expression.\n"
+    },
+    "lesson-04-04": {
+      "title": "Điều kiện Unified EL/JUEL",
+      "objectives": [
+        "Giải thích điều kiện unified el/juel bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về điều kiện unified el/juel trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nBPMN condition trong Camunda 7 thường dùng expression kiểu Unified EL/JUEL; null, coercion và missing variable phải được xử lý có chủ đích.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nDùng `${amount > 1000 && approved == true}` trên Sequence Flow đi ra từ Exclusive Gateway.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nViết hai condition loại trừ lẫn nhau và nêu hành vi khi value là null.\n\n## Tóm tắt\n\nĐiều kiện Unified EL/JUEL đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Variable và Expression.\n"
+    },
+    "lesson-04-05": {
+      "title": "Ranh giới JUEL và FEEL",
+      "objectives": [
+        "Giải thích ranh giới juel và feel bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về ranh giới juel và feel trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nBPMN engine expression và delegate expression theo quy ước Unified EL/JUEL, còn DMN input và unary test dùng ngữ nghĩa FEEL.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nGiữ `${...}` trên BPMN Sequence Flow và dùng `[1000..5000]` hoặc `> 1000` trong DMN table.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nPhân loại sáu expression là JUEL, FEEL hoặc ngoài phạm vi simulator.\n\n## Tóm tắt\n\nRanh giới JUEL và FEEL đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Variable và Expression.\n"
+    },
+    "lesson-05-01": {
+      "title": "Vòng đời User Task",
+      "objectives": [
+        "Giải thích vòng đời user task bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về vòng đời user task trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nUser Task tạo human work được lưu trong runtime cho tới khi user có quyền complete, thường qua Tasklist.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nManager Approval xuất hiện trong Tasklist và token chờ tới khi task được complete.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nXác định state created, claimed, completed và cancelled cho manager approval.\n\n## Tóm tắt\n\nVòng đời User Task đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Human Task và Form.\n"
+    },
+    "lesson-05-02": {
+      "title": "Assignee và Candidate",
+      "objectives": [
+        "Giải thích assignee và candidate bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về assignee và candidate trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nAssignee sở hữu task; Candidate User hoặc Group có thể tìm và claim task, trong khi authorization và business routing vẫn phải rõ ràng.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nĐặt `finance-approvers` là Candidate Group và assign task cho user đã claim.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nChọn assignment rule mà không hard-code tên một nhân viên.\n\n## Tóm tắt\n\nAssignee và Candidate đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Human Task và Form.\n"
+    },
+    "lesson-05-03": {
+      "title": "Claim, Delegate và Resolve",
+      "objectives": [
+        "Giải thích claim, delegate và resolve bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về claim, delegate và resolve trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nClaim gán candidate work chưa có owner; delegation chuyển việc để nhờ hỗ trợ; resolve trả delegated task về owner trước khi complete.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nManager delegate request phức tạp cho procurement, sau review procurement resolve lại cho manager.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nMô tả khi nào claim, delegate, resolve và complete là hợp lệ.\n\n## Tóm tắt\n\nClaim, Delegate và Resolve đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Human Task và Form.\n"
+    },
+    "lesson-05-04": {
+      "title": "Các lựa chọn Form trong Camunda 7",
+      "objectives": [
+        "Giải thích các lựa chọn form trong camunda 7 bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về các lựa chọn form trong camunda 7 trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nCamunda 7 User Task có thể tham chiếu generated form, embedded form hoặc Camunda Form tùy deployment và web-app strategy.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nDùng embedded hoặc deployed form tải request variable và submit approval payload rõ ràng.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nChọn form approach và liệt kê tradeoff về deployment cùng maintenance.\n\n## Tóm tắt\n\nCác lựa chọn Form trong Camunda 7 đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Human Task và Form.\n"
+    },
+    "lesson-05-05": {
+      "title": "Validation và Escalation",
+      "objectives": [
+        "Giải thích validation và escalation bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về validation và escalation trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nClient validation cải thiện usability, nhưng authoritative validation và escalation policy phải do server hoặc process kiểm soát.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nBắt buộc rejection reason khi complete và kích hoạt SLA escalation timer nếu review còn mở.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nĐịnh nghĩa ba validation rule và một escalation path không mang tính trừng phạt.\n\n## Tóm tắt\n\nValidation và Escalation đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Human Task và Form.\n"
+    },
+    "lesson-06-01": {
+      "title": "Khái niệm Java Delegate",
+      "objectives": [
+        "Giải thích khái niệm java delegate bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về khái niệm java delegate trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nJava Delegate chạy trong application transaction của Camunda 7 engine và thường được tham chiếu bằng class hoặc Delegate Expression.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nDelegate Expression gọi managed bean để enrich request nội bộ ngay trong engine runtime.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nQuyết định một tightly coupled internal operation có phù hợp đặt trong delegate hay không.\n\n## Tóm tắt\n\nKhái niệm Java Delegate đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Service Task và External Task.\n"
+    },
+    "lesson-06-02": {
+      "title": "External Task Topic",
+      "objectives": [
+        "Giải thích external task topic bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về external task topic trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nExternal Service Task tạo work item dưới stable topic để independent worker fetch qua REST.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nPublish topic `persist-request` để Python learning worker có thể fetch mà không nhúng Python vào Java engine.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nĐặt topic theo business capability và tài liệu hóa variable contract.\n\n## Tóm tắt\n\nExternal Task Topic đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Service Task và External Task.\n"
+    },
+    "lesson-06-03": {
+      "title": "Fetch, Lock và Complete",
+      "objectives": [
+        "Giải thích fetch, lock và complete bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về fetch, lock và complete trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nWorker fetch và lock task bằng worker ID cùng lock duration, thực hiện công việc idempotent rồi complete bằng chính worker ID đó.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\n`academy_worker` lock `persist-request` trong mười giây và complete kèm `persistenceId`.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nViết đầy đủ lifecycle, gồm cả điều xảy ra khi lock hết hạn.\n\n## Tóm tắt\n\nFetch, Lock và Complete đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Service Task và External Task.\n"
+    },
+    "lesson-06-04": {
+      "title": "BPMN Error so với Failure",
+      "objectives": [
+        "Giải thích bpmn error so với failure bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về bpmn error so với failure trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nBPMN Error là business outcome đã mô hình hóa và được Error Event bắt; failure báo technical problem, retry và retry timeout.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nBáo `supplier-rejected` bằng BPMN Error nhưng báo `database-unavailable` bằng failure có retry.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nPhân loại sáu outcome và giải thích modeled handling so với technical handling.\n\n## Tóm tắt\n\nBPMN Error so với Failure đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Service Task và External Task.\n"
+    },
+    "lesson-06-05": {
+      "title": "Worker Idempotency và Lock",
+      "objectives": [
+        "Giải thích worker idempotency và lock bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về worker idempotency và lock trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nAt-least-once delivery và lock expiry yêu cầu worker dùng business idempotency key cùng lock duration thực tế.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nChỉ persist request `REQ-001` một lần dù retry fetch lại cùng External Task sau timeout.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nThiết kế idempotency key, safe retry và lock-extension rule.\n\n## Tóm tắt\n\nWorker Idempotency và Lock đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Service Task và External Task.\n"
+    },
+    "lesson-07-01": {
+      "title": "Timer Event",
+      "objectives": [
+        "Giải thích timer event bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về timer event trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nTimer Event biểu diễn date, duration hoặc cycle và có thể start, wait hay interrupt tùy vị trí cùng type.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nBoundary Timer `PT48H` route manager approval quá hạn tới escalation.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nChọn date, duration hoặc cycle semantic cho ba SLA requirement.\n\n## Tóm tắt\n\nTimer Event đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Event và Message.\n"
+    },
+    "lesson-07-02": {
+      "title": "Message Event",
+      "objectives": [
+        "Giải thích message event bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về message event trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nMessage Event biểu diễn communication có tên và tạo hoặc dùng subscription tại Start, Intermediate Catch, Boundary hay Throw position.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nMessage `vendor-response` tới Intermediate Catch Event sau khi request được gửi.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nĐặt tên message một lần và map sender, receiver cùng subscription timing.\n\n## Tóm tắt\n\nMessage Event đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Event và Message.\n"
+    },
+    "lesson-07-03": {
+      "title": "Message Correlation",
+      "objectives": [
+        "Giải thích message correlation bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về message correlation trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nCorrelation dùng message name cùng business key, process instance ID hoặc typed correlation variable để chọn đúng subscription.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nCorrelate `vendor-response` bằng business key `REQ-001` và `vendorId` là `V-42`.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nThiết kế correlation key ổn định qua các lần retry.\n\n## Tóm tắt\n\nMessage Correlation đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Event và Message.\n"
+    },
+    "lesson-07-04": {
+      "title": "Ngữ nghĩa Boundary Event",
+      "objectives": [
+        "Giải thích ngữ nghĩa boundary event bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về ngữ nghĩa boundary event trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nInterrupting Boundary Event hủy activity được gắn; Non-Interrupting Event tạo đường đi khác trong khi activity tiếp tục.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nInterrupting timeout kết thúc manager review; non-interrupting reminder để review tiếp tục active.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nSo sánh outcome của interrupting escalation và non-interrupting reminder.\n\n## Tóm tắt\n\nNgữ nghĩa Boundary Event đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Event và Message.\n"
+    },
+    "lesson-07-05": {
+      "title": "Timeout Path rõ ràng",
+      "objectives": [
+        "Giải thích timeout path rõ ràng bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về timeout path rõ ràng trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nTimeout là modeled business outcome khi business dự kiến nó, không tự động là technical incident.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nVendor im lặng dẫn tới `timed_out` và ghi reason thay vì giả vờ persistence thất bại.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nTách timeout, business rejection và technical connection failure trong test table.\n\n## Tóm tắt\n\nTimeout Path rõ ràng đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Event và Message.\n"
+    },
+    "lesson-08-01": {
+      "title": "Business Error và Technical Error",
+      "objectives": [
+        "Giải thích business error và technical error bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về business error và technical error trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nBusiness Error là domain outcome được dự kiến; Technical Error nghĩa là execution không thực hiện được intended work.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nCredit bị từ chối là business; database không khả dụng là technical.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nPhân loại outcome theo việc business có hiểu và mô hình hóa chúng hay không.\n\n## Tóm tắt\n\nBusiness Error và Technical Error đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Job, Error và Incident.\n"
+    },
+    "lesson-08-02": {
+      "title": "BPMN Error Event",
+      "objectives": [
+        "Giải thích bpmn error event bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về bpmn error event trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nBPMN Error propagate tới Boundary Error Event hoặc Event Subprocess catcher khớp và thay đổi modeled control flow.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nThrow `approval-policy-violation` và catch tại subprocess boundary.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nXác định error code, throw location, catcher và fallback outcome.\n\n## Tóm tắt\n\nBPMN Error Event đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Job, Error và Incident.\n"
+    },
+    "lesson-08-03": {
+      "title": "Async Continuation và Job Executor",
+      "objectives": [
+        "Giải thích async continuation và job executor bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về async continuation và job executor trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nAsync-before hoặc async-after tạo transaction boundary cùng job được Job Executor chạy ngoài initiating call.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nĐặt async-before trên persistence để commit User Task completion trước technical integration work.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nChọn transaction boundary và giải thích retry visibility.\n\n## Tóm tắt\n\nAsync Continuation và Job Executor đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Job, Error và Incident.\n"
+    },
+    "lesson-08-04": {
+      "title": "Retry cho Job và External Task",
+      "objectives": [
+        "Giải thích retry cho job và external task bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về retry cho job và external task trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nEngine Job và External Task có execution ownership khác nhau nhưng đều cần bounded retry policy và observable failure detail.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nDùng operational delay tăng dần cho vendor outage tạm thời và dừng sau documented limit.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nThiết kế retry riêng cho transient và permanent failure.\n\n## Tóm tắt\n\nRetry cho Job và External Task đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Job, Error và Incident.\n"
+    },
+    "lesson-08-05": {
+      "title": "Xử lý Incident trong Cockpit",
+      "objectives": [
+        "Giải thích xử lý incident trong cockpit bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về xử lý incident trong cockpit trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nIncident công khai failed execution cần operator điều tra; resolution sửa nguyên nhân, điều chỉnh state khi được phép và retry có chủ đích.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nKiểm tra error detail, phục hồi database access, đặt retry rồi xác nhận token tiến lên trong Cockpit.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nViết runbook có evidence, action, authorization và verification.\n\n## Tóm tắt\n\nXử lý Incident trong Cockpit đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Job, Error và Incident.\n"
+    },
+    "lesson-09-01": {
+      "title": "DMN Input, Output và Rule",
+      "objectives": [
+        "Giải thích dmn input, output và rule bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về dmn input, output và rule trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nDecision Table map named input expression qua ordered rule tới output clause rõ ràng.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nĐánh giá `amount` và `risk` để tạo `decision` cùng `reviewerGroup`.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nXác định typed input và output trước khi thêm rule.\n\n## Tóm tắt\n\nDMN Input, Output và Rule đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực DMN.\n"
+    },
+    "lesson-09-02": {
+      "title": "DMN Hit Policy",
+      "objectives": [
+        "Giải thích dmn hit policy bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về dmn hit policy trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nFIRST trả rule khớp đầu tiên, UNIQUE yêu cầu tối đa một rule khớp, còn COLLECT trả mọi result khớp với aggregation tùy chọn.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nDùng UNIQUE cho approval band không overlap và COLLECT cho các control cùng áp dụng.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nChọn Hit Policy và chứng minh rule set đáp ứng policy đó.\n\n## Tóm tắt\n\nDMN Hit Policy đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực DMN.\n"
+    },
+    "lesson-09-03": {
+      "title": "FEEL Unary Test",
+      "objectives": [
+        "Giải thích feel unary test bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về feel unary test trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nDMN input entry dùng FEEL unary test như comparison, interval, list và wildcard tùy engine support.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nDùng `<= 1000`, `[1000..5000]` và `-` cho các amount band.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nViết test không overlap cùng boundary case.\n\n## Tóm tắt\n\nFEEL Unary Test đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực DMN.\n"
+    },
+    "lesson-09-04": {
+      "title": "Tích hợp Business Rule Task",
+      "objectives": [
+        "Giải thích tích hợp business rule task bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về tích hợp business rule task trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nBPMN Business Rule Task gọi deployed decision bằng stable key và map decision result về Process Variable.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nGọi `purchase-approval-decision` và map `decision` tới gateway tiếp theo.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nĐặc tả decision key, input mapping, result mapping và hành vi khi không có result.\n\n## Tóm tắt\n\nTích hợp Business Rule Task đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực DMN.\n"
+    },
+    "lesson-10-01": {
+      "title": "Camunda 7 engine-rest",
+      "objectives": [
+        "Giải thích camunda 7 engine-rest bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về camunda 7 engine-rest trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nREST base URL công khai engine resource; academy adapter chỉ append fixed path, áp timeout và mặc định luôn disabled.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nProbe `GET /engine` rồi report đúng state connected, disabled hoặc error.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nTài liệu hóa base URL không nhúng credential hoặc resource path.\n\n## Tóm tắt\n\nCamunda 7 engine-rest đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Integration.\n"
+    },
+    "lesson-10-02": {
+      "title": "Deployment và Process Start",
+      "objectives": [
+        "Giải thích deployment và process start bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về deployment và process start trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nDeployment gửi BPMN dạng multipart data; start theo definition key dùng typed variable và business key tùy chọn.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nDeployment `purchase-approval.bpmn` rồi POST `process-definition/key/purchase-approval/start`.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nMap deployment response ID và evidence của started instance.\n\n## Tóm tắt\n\nDeployment và Process Start đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Integration.\n"
+    },
+    "lesson-10-03": {
+      "title": "Message và External Task REST",
+      "objectives": [
+        "Giải thích message và external task rest bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về message và external task rest trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nMessage correlation, fetch-and-lock, complete, BPMN Error và failure dùng resource cùng contract Camunda 7 REST riêng biệt.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nCorrelate `vendor-response` và xử lý `persist-request` bằng `academy_worker`.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nTạo request table có endpoint, required identifier và success status.\n\n## Tóm tắt\n\nMessage và External Task REST đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Integration.\n"
+    },
+    "lesson-10-04": {
+      "title": "Authentication, Timeout và Secret",
+      "objectives": [
+        "Giải thích authentication, timeout và secret bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về authentication, timeout và secret trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nBasic credential chỉ thuộc protected environment configuration và outbound header; timeout cùng sanitized error ngăn hang và leak.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nCấu hình `.env` cục bộ, từ chối redirect và không hiển thị password hay upstream error body.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nThreat-model rủi ro credential logging, redirect, timeout và fake success.\n\n## Tóm tắt\n\nAuthentication, Timeout và Secret đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Integration.\n"
+    },
+    "lesson-11-01": {
+      "title": "Process Test Matrix",
+      "objectives": [
+        "Giải thích process test matrix bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về process test matrix trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nTest matrix hữu ích bao phủ happy, rejection, timeout, business-error và technical-failure path bằng input cùng observable assertion.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nAssert end state, variable, waiting task, incident và side effect cho purchase approval.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nXây matrix có ít nhất năm path cùng authoritative evidence.\n\n## Tóm tắt\n\nProcess Test Matrix đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Testing và tư duy Production.\n"
+    },
+    "lesson-11-02": {
+      "title": "History và Cockpit Observability",
+      "objectives": [
+        "Giải thích history và cockpit observability bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về history và cockpit observability trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nRuntime state, history level, Cockpit view, log và business identifier cung cấp các evidence cùng retention tradeoff khác nhau.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nTìm `REQ-001` bằng business key, kiểm tra activity path rồi correlate với worker log.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nXác định operator có thể quan sát gì mà không lộ secret.\n\n## Tóm tắt\n\nHistory và Cockpit Observability đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Testing và tư duy Production.\n"
+    },
+    "lesson-11-03": {
+      "title": "Process Definition Versioning",
+      "objectives": [
+        "Giải thích process definition versioning bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về process definition versioning trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nMỗi deployment có thể tạo definition version mới; new instance thường dùng version mới nhất còn running instance giữ definition gốc nếu không migration.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nDeployment version 2 cho request mới trong khi instance version 1 hoàn tất an toàn.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nLập kế hoạch compatibility cho variable, message, job và External Task topic.\n\n## Tóm tắt\n\nProcess Definition Versioning đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Testing và tư duy Production.\n"
+    },
+    "lesson-11-04": {
+      "title": "Migration và Production Readiness",
+      "objectives": [
+        "Giải thích migration và production readiness bằng thuật ngữ Camunda 7 chính xác.",
+        "Áp dụng khái niệm vào Smart Lab Purchase Approval."
+      ],
+      "markdown": "## Câu chuyện\n\nNhóm Smart Lab phải đưa ra quyết định thiết kế về migration và production readiness trước khi workflow có thể được review và vận hành an toàn.\n\n## Mục tiêu\n\n- Giải thích execution meaning thay vì chỉ dựa vào hình thức sơ đồ.\n- Tạo một quyết định thiết kế có thể kiểm thử cho purchase-approval process.\n\n## Khái niệm\n\nMigration map active activity instance giữa definition tương thích và cần backup, validation, authorization, rollback thinking cùng operational rehearsal.\n\n## Ví dụ đời thường\n\nHãy xem process như một chuyến giao hàng có tracking: mỗi handoff cần owner, rule và bằng chứng cho thấy expected state đã đạt được.\n\n## Ví dụ Camunda\n\nChỉ map `task_manager_review` từ v1 tới activity v2 tương thích sau khi test migration plan.\n\n## Kiểm tra kiến thức\n\nNêu điều engine hoặc worker phải quan sát, rồi xác định một lựa chọn trông tương tự nhưng có ngữ nghĩa khác.\n\n## Thử thách\n\nTạo go/no-go checklist bao phủ recovery, security, load và support ownership.\n\n## Tóm tắt\n\nMigration và Production Readiness đáng tin cậy khi meaning, data contract, failure behavior và verification evidence đều rõ ràng trong học vực Testing và tư duy Production.\n"
+    }
+  },
+  "quizzes": {
+    "quiz-00-01": {
+      "title": "Kiểm tra định hướng Camunda 7",
+      "questions": {
+        "question-00-01-01": {
+          "prompt": "Phát biểu nào mô tả đúng Simulation Mode?",
+          "options": {
+            "a": "Deployment BPMN lên Camunda engine được nhúng trong học viện.",
+            "b": "Dùng logic Python cục bộ và không tự nhận là Camunda engine.",
+            "c": "Chỉ hoạt động khi Tasklist đang chạy."
+          },
+          "explanation": "Simulation Mode hoạt động độc lập với bản cài Camunda và luôn phải được ghi rõ là mô phỏng.",
+          "feedback": {
+            "misconception": "Token chuyển động trên giao diện không chứng minh Camunda Process Engine đang chạy.",
+            "conceptual_hint": "Hãy tách simulation bằng Python của học viện khỏi thao tác gửi tới engine-rest.",
+            "similar_example": "Trình mô phỏng bay có thể dạy thao tác hạ cánh mà không làm một máy bay thật di chuyển."
+          }
+        },
+        "question-00-01-02": {
+          "prompt": "Ứng dụng web nào của Camunda 7 chủ yếu dùng để kiểm tra failed job và incident?",
+          "options": {
+            "a": "Tasklist",
+            "b": "Cockpit",
+            "c": "Admin"
+          },
+          "explanation": "Cockpit cung cấp góc nhìn vận hành về definition, instance, failed job và incident.",
+          "feedback": {
+            "misconception": "Human task và việc điều tra incident vận hành thuộc hai ứng dụng Camunda 7 khác nhau.",
+            "conceptual_hint": "Hãy nghĩ tới công cụ dành cho operator, không phải người được giao User Task.",
+            "similar_example": "Support engineer điều tra Service Task thất bại trong khi nhân viên hoàn thành User Task ở nơi khác."
+          }
+        },
+        "question-00-01-03": {
+          "prompt": "Process Engine lưu gì khi workflow bước vào trạng thái chờ?",
+          "options": {
+            "a": "Chỉ lưu hình ảnh sơ đồ BPMN.",
+            "b": "Lưu trạng thái bền vững và variable của process instance.",
+            "c": "Chỉ lưu browser session của người dùng hiện tại."
+          },
+          "explanation": "Trạng thái bền vững giúp process tiếp tục sau User Task, timer, message và lần khởi động lại.",
+          "feedback": {
+            "misconception": "Một process đang chờ phải tồn tại lâu hơn browser đã khởi tạo nó.",
+            "conceptual_hint": "Hãy xét dữ liệu engine cần sau khi restart để tiếp tục tại Timer hoặc Message Catch Event.",
+            "similar_example": "Yêu cầu mua hàng có thể chờ phê duyệt qua đêm dù mọi người đã đóng browser."
+          }
+        }
+      }
+    },
+    "quiz-01-01": {
+      "title": "Kiểm tra khám phá quy trình",
+      "questions": {
+        "question-01-01-01": {
+          "prompt": "Ranh giới nào có thể kiểm thử rõ nhất?",
+          "options": {
+            "a": "Xử lý mua sắm",
+            "b": "Từ yêu cầu được gửi tới quyết định đã lưu và thông báo cho requester",
+            "c": "Cải thiện mọi thứ liên quan tới supplier"
+          },
+          "explanation": "Ranh giới kiểm thử được cần trigger cụ thể và outcome kết thúc quan sát được.",
+          "feedback": {
+            "misconception": "Mục tiêu kinh doanh rộng chưa phải ranh giới quy trình.",
+            "conceptual_hint": "Hãy tìm một điểm bắt đầu và một điểm kết thúc quan sát được.",
+            "similar_example": "Từ lúc nhận invoice tới khi ghi nhận payment là kiểm thử được; cải thiện finance thì không."
+          }
+        },
+        "question-01-01-02": {
+          "prompt": "Nội dung nào thuộc mô tả As-Is?",
+          "options": {
+            "a": "Chỉ happy path lý tưởng",
+            "b": "Handoff, độ trễ, workaround và exception quan sát được",
+            "c": "Chỉ các yêu cầu tự động hóa trong tương lai"
+          },
+          "explanation": "As-Is ghi lại thực tế, gồm cả đường đi bất tiện và workaround thủ công.",
+          "feedback": {
+            "misconception": "Loại bỏ sự thật bất tiện sẽ biến discovery thành thiết kế tương lai chưa kiểm chứng.",
+            "conceptual_hint": "Mô tả việc mọi người đang làm hôm nay, gồm exception và handoff không chính thức.",
+            "similar_example": "Approval được chép vào spreadsheet vẫn quan trọng dù policy yêu cầu dùng email."
+          }
+        },
+        "question-01-01-03": {
+          "prompt": "Phát biểu nào là mục tiêu To-Be có thể đo lường?",
+          "options": {
+            "a": "Approval cần tốt hơn",
+            "b": "Manager thường bận",
+            "c": "Escalate yêu cầu chờ quá hai ngày làm việc"
+          },
+          "explanation": "Mốc timeout và hành động sau đó có thể được mô hình hóa và kiểm thử.",
+          "feedback": {
+            "misconception": "Các từ như tốt hơn hoặc nhanh hơn không xác định kết quả kiểm chứng được.",
+            "conceptual_hint": "Chọn phát biểu có threshold và action quan sát được.",
+            "similar_example": "Thông báo support sau bốn giờ là đo được; cải thiện response time thì không."
+          }
+        }
+      }
+    },
+    "quiz-02-01": {
+      "title": "Kiểm tra nền tảng BPMN",
+      "questions": {
+        "question-02-01-01": {
+          "prompt": "Connector nào biểu diễn giao tiếp từ tổ chức phòng lab tới pool vendor bên ngoài?",
+          "options": {
+            "a": "Sequence Flow",
+            "b": "Message Flow",
+            "c": "Association tới text annotation"
+          },
+          "explanation": "Message Flow biểu diễn giao tiếp giữa các participant hoặc pool riêng biệt.",
+          "feedback": {
+            "misconception": "Sequence Flow không thể đi qua ranh giới participant.",
+            "conceptual_hint": "Xác định sender và receiver có thực thi trong cùng pool hay không.",
+            "similar_example": "Order từ buyer pool tới supplier pool là message, không phải internal step."
+          }
+        },
+        "question-02-01-02": {
+          "prompt": "Lane chủ yếu biểu diễn điều gì?",
+          "options": {
+            "a": "Một process instance được deployment riêng",
+            "b": "Trách nhiệm trong process của một participant",
+            "c": "Một database transaction"
+          },
+          "explanation": "Lane phân chia trách nhiệm trong pool; nó không tạo engine hoặc instance độc lập.",
+          "feedback": {
+            "misconception": "Lane tổ chức trách nhiệm nhưng không tạo participant riêng.",
+            "conceptual_hint": "Hãy nghĩ tới vai trò bên trong process của một tổ chức.",
+            "similar_example": "Lane Requester và Finance có thể cùng nằm trong một organization pool."
+          }
+        },
+        "question-02-01-03": {
+          "prompt": "Vì sao BPMN element ID nên ổn định trong mô hình Camunda 7 executable?",
+          "options": {
+            "a": "Chỉ để màu sơ đồ nhất quán",
+            "b": "Vì incident, history, migration và test có thể tham chiếu các ID đó",
+            "c": "Vì mọi ID phải giống visible label"
+          },
+          "explanation": "Technical ID ổn định giúp operational evidence và automated check có thể tái lập qua các lần sửa model.",
+          "feedback": {
+            "misconception": "Element ID là operational metadata, không chỉ là diagram label.",
+            "conceptual_hint": "Hãy xét cách test và incident record nhận diện Service Task sau khi label thay đổi.",
+            "similar_example": "`task_persist_decision` có thể giữ nguyên khi visible label được dịch."
+          }
+        }
+      }
+    },
+    "quiz-03-01": {
+      "title": "Kiểm tra Gateway",
+      "questions": {
+        "question-03-01-01": {
+          "prompt": "Exclusive Gateway chọn bao nhiêu đường đi ra trong một lần đánh giá?",
+          "options": {
+            "a": "Đúng một đường",
+            "b": "Ít nhất hai đường",
+            "c": "Mọi đường"
+          },
+          "explanation": "Quyết định exclusive dựa trên dữ liệu chọn một đường khớp và dùng Default Flow khi cần.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Quyết định exclusive dựa trên dữ liệu chọn một đường khớp và dùng Default Flow khi cần.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Gateway trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-03-01-02": {
+          "prompt": "Parallel Gateway split đánh giá gì trước khi kích hoạt các nhánh?",
+          "options": {
+            "a": "Message name",
+            "b": "Chỉ condition đúng đầu tiên",
+            "c": "Không đánh giá condition; nó kích hoạt mọi nhánh"
+          },
+          "explanation": "Parallel Gateway kích hoạt mọi Sequence Flow đi ra mà không đánh giá condition.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Parallel Gateway kích hoạt mọi Sequence Flow đi ra mà không đánh giá condition.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Gateway trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-03-01-03": {
+          "prompt": "Gateway nào có thể kích hoạt nhiều nhánh dựa trên condition?",
+          "options": {
+            "a": "Exclusive Gateway",
+            "b": "Inclusive Gateway",
+            "c": "Event-Based Gateway"
+          },
+          "explanation": "Các condition của Inclusive Gateway độc lập nên nhiều đường có thể active.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Các condition của Inclusive Gateway độc lập nên nhiều đường có thể active.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Gateway trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-03-01-04": {
+          "prompt": "Điều gì chọn đường đi sau Event-Based Gateway?",
+          "options": {
+            "a": "Event được cấu hình xảy ra đầu tiên",
+            "b": "User có priority cao nhất",
+            "c": "Một JUEL condition về amount"
+          },
+          "explanation": "Event-based routing được quyết định bởi message, timer hoặc supported event nào xảy ra trước.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Event-based routing được quyết định bởi message, timer hoặc supported event nào xảy ra trước.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Gateway trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-03-01-05": {
+          "prompt": "Vì sao XOR split theo sau AND join có thể deadlock?",
+          "options": {
+            "a": "XOR luôn tạo hai token",
+            "b": "Join không có outgoing flow",
+            "c": "Join chờ các nhánh mà split chưa từng kích hoạt"
+          },
+          "explanation": "Parallel join chờ mọi incoming token nhưng Exclusive split chỉ tạo một token.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Parallel join chờ mọi incoming token nhưng Exclusive split chỉ tạo một token.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Gateway trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-03-01-06": {
+          "prompt": "Quyết định exclusive không khớp condition nào nên đi đâu?",
+          "options": {
+            "a": "Một đường ngẫu nhiên ngầm định",
+            "b": "Một Default Flow được mô hình hóa",
+            "c": "Một Message Flow"
+          },
+          "explanation": "Default Flow làm dữ liệu không khớp trở nên rõ ràng và ngăn execution error.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Default Flow làm dữ liệu không khớp trở nên rõ ràng và ngăn execution error.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Gateway trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-03-01-07": {
+          "prompt": "Inclusive Gateway join chờ điều gì?",
+          "options": {
+            "a": "Chỉ các nhánh được kích hoạt upstream cho instance đó",
+            "b": "Job Executor",
+            "c": "Mọi nhánh trên sơ đồ dù active hay không"
+          },
+          "explanation": "Inclusive join đồng bộ các nhánh vẫn có thể đưa active token tới nó.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Inclusive join đồng bộ các nhánh vẫn có thể đưa active token tới nó.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Gateway trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-03-01-08": {
+          "prompt": "Connector nào đi ra từ gateway bên trong một process?",
+          "options": {
+            "a": "Chỉ Data Association",
+            "b": "Message Flow",
+            "c": "Sequence Flow"
+          },
+          "explanation": "Gateway điều khiển Sequence Flow trong một process participant.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Gateway điều khiển Sequence Flow trong một process participant.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Gateway trong Smart Lab Purchase Approval."
+          }
+        }
+      }
+    },
+    "quiz-04-01": {
+      "title": "Kiểm tra Variable và Expression",
+      "questions": {
+        "question-04-01-01": {
+          "prompt": "Biểu diễn REST nào an toàn nhất cho amount được dùng như số?",
+          "options": {
+            "a": "Một câu không có type",
+            "b": "Serialized Java object",
+            "c": "Numeric value với type Integer, Long hoặc Double"
+          },
+          "explanation": "Numeric value có type rõ ràng tránh mơ hồ do string coercion.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Numeric value có type rõ ràng tránh mơ hồ do string coercion.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Variable và Expression trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-04-01-02": {
+          "prompt": "Process Variable thường hiển thị ở đâu?",
+          "options": {
+            "a": "Chỉ trong Cockpit",
+            "b": "Qua các execution trong process instance theo scope rule",
+            "c": "Chỉ trong một HTML form"
+          },
+          "explanation": "Process Variable là instance data; Local Variable có execution scope hẹp hơn.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Process Variable là instance data; Local Variable có execution scope hẹp hơn.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Variable và Expression trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-04-01-03": {
+          "prompt": "Vì sao dùng Input/Output Mapping?",
+          "options": {
+            "a": "Để làm data boundary của activity rõ ràng",
+            "b": "Để thay thế Sequence Flow",
+            "c": "Để tạo thêm một Process Engine"
+          },
+          "explanation": "Mapping giảm coupling bằng cách chọn input và output của activity.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Mapping giảm coupling bằng cách chọn input và output của activity.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Variable và Expression trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-04-01-04": {
+          "prompt": "Syntax nào thường thuộc condition của Camunda 7 BPMN gateway?",
+          "options": {
+            "a": "SQL trigger",
+            "b": "JavaScript npm callback",
+            "c": "Expression kiểu Unified EL/JUEL `${...}`"
+          },
+          "explanation": "BPMN condition expression của Camunda 7 thường theo quy ước Unified EL/JUEL.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "BPMN condition expression của Camunda 7 thường theo quy ước Unified EL/JUEL.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Variable và Expression trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-04-01-05": {
+          "prompt": "Ngôn ngữ nào là native cho DMN unary test?",
+          "options": {
+            "a": "Chỉ Unified EL",
+            "b": "FEEL",
+            "c": "CSS"
+          },
+          "explanation": "DMN dùng FEEL cho input expression và unary test.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "DMN dùng FEEL cho input expression và unary test.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Variable và Expression trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-04-01-06": {
+          "prompt": "Missing Variable trong condition tạo rủi ro gì?",
+          "options": {
+            "a": "Hành vi null hoặc evaluation có thể route sai hay thất bại",
+            "b": "Khởi tạo process mới",
+            "c": "Luôn tự động trở thành 0"
+          },
+          "explanation": "Missing và null data phải được mô hình hóa và kiểm thử rõ ràng.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Missing và null data phải được mô hình hóa và kiểm thử rõ ràng.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Variable và Expression trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-04-01-07": {
+          "prompt": "Local Variable có thể làm gì với wider variable cùng tên?",
+          "options": {
+            "a": "Đổi User Task thành Service Task",
+            "b": "Xóa Process Definition",
+            "c": "Che nó trong local scope"
+          },
+          "explanation": "Local scope có thể resolve value cùng tên trước process-scope value.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Local scope có thể resolve value cùng tên trước process-scope value.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Variable và Expression trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-04-01-08": {
+          "prompt": "Mapping nào giảm accidental data exposure?",
+          "options": {
+            "a": "Copy mọi variable theo cả hai chiều",
+            "b": "Chỉ map field activity cần và output thực sự bắt buộc",
+            "c": "Serialize toàn bộ engine context"
+          },
+          "explanation": "Contract hẹp dễ kiểm thử và an toàn hơn khi thay đổi.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Contract hẹp dễ kiểm thử và an toàn hơn khi thay đổi.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Variable và Expression trong Smart Lab Purchase Approval."
+          }
+        }
+      }
+    },
+    "quiz-05-01": {
+      "title": "Kiểm tra Human Task và Form",
+      "questions": {
+        "question-05-01-01": {
+          "prompt": "Camunda 7 User Task biểu diễn điều gì?",
+          "options": {
+            "a": "Chỉ một Java callback tự động",
+            "b": "Human work chờ được complete",
+            "c": "Message Flow giữa các pool"
+          },
+          "explanation": "User Task tạo runtime task và dừng token để chờ human action.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "User Task tạo runtime task và dừng token để chờ human action.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Human Task và Form trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-05-01-02": {
+          "prompt": "Candidate Group có vai trò gì?",
+          "options": {
+            "a": "Member có thể tìm và claim task đủ điều kiện",
+            "b": "Chạy Job Executor",
+            "c": "Deployment BPMN XML"
+          },
+          "explanation": "Candidate Group xác định owner tiềm năng trước khi claim.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Candidate Group xác định owner tiềm năng trước khi claim.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Human Task và Form trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-05-01-03": {
+          "prompt": "Claim một task làm gì?",
+          "options": {
+            "a": "Tạo Process Definition mới",
+            "b": "Complete task ngay lập tức",
+            "c": "Đặt user làm assignee khi được phép"
+          },
+          "explanation": "Claim chuyển candidate work sang ownership rõ ràng.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Claim chuyển candidate work sang ownership rõ ràng.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Human Task và Form trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-05-01-04": {
+          "prompt": "Điều gì xảy ra khi delegated work được resolve?",
+          "options": {
+            "a": "Process Instance bị xóa",
+            "b": "Task quay về owner để complete",
+            "c": "Delegate trở thành process administrator"
+          },
+          "explanation": "Resolve kết thúc delegation mà không complete task nền.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Resolve kết thúc delegation mà không complete task nền.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Human Task và Form trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-05-01-05": {
+          "prompt": "Authoritative form validation nên nằm ở đâu?",
+          "options": {
+            "a": "Tại trusted API hoặc process boundary",
+            "b": "Chỉ trong CSS",
+            "c": "Chỉ trong browser JavaScript"
+          },
+          "explanation": "Browser validation có thể bị bỏ qua nên trusted validation phải enforce rule.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Browser validation có thể bị bỏ qua nên trusted validation phải enforce rule.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Human Task và Form trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-05-01-06": {
+          "prompt": "Khi nào thường bắt buộc rejection reason?",
+          "options": {
+            "a": "Chỉ sau khi xóa process",
+            "b": "Mỗi lần xem trang",
+            "c": "Khi outcome reject được chọn"
+          },
+          "explanation": "Conditional validation phải gắn data requirement với outcome được chọn.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Conditional validation phải gắn data requirement với outcome được chọn.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Human Task và Form trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-05-01-07": {
+          "prompt": "Điều gì có thể mô hình hóa task SLA timeout?",
+          "options": {
+            "a": "Chỉ nhãn Sequence Flow",
+            "b": "Boundary Timer hoặc escalation path liên quan",
+            "c": "Candidate Group"
+          },
+          "explanation": "Timer được mô hình hóa làm overdue behavior rõ ràng và kiểm thử được.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Timer được mô hình hóa làm overdue behavior rõ ràng và kiểm thử được.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Human Task và Form trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-05-01-08": {
+          "prompt": "Vì sao tránh hard-code một người làm assignee?",
+          "options": {
+            "a": "Role thay đổi và assignment nên theo rule dễ bảo trì",
+            "b": "BPMN cấm assignee",
+            "c": "Tasklist không hiển thị được tên"
+          },
+          "explanation": "Group hoặc expression thường thích nghi tốt hơn với thay đổi tổ chức.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Group hoặc expression thường thích nghi tốt hơn với thay đổi tổ chức.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Human Task và Form trong Smart Lab Purchase Approval."
+          }
+        }
+      }
+    },
+    "quiz-06-01": {
+      "title": "Kiểm tra Service Task và External Task",
+      "questions": {
+        "question-06-01-01": {
+          "prompt": "Java Delegate thực thi ở đâu?",
+          "options": {
+            "a": "Bên trong application context của Camunda engine",
+            "b": "Trong academy simulator này",
+            "c": "Trong JavaScript của Tasklist browser"
+          },
+          "explanation": "Java Delegate là Java code chạy phía engine.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Java Delegate là Java code chạy phía engine.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Service Task và External Task trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-06-01-02": {
+          "prompt": "Điều gì nhận diện External Task work cho worker?",
+          "options": {
+            "a": "Certificate code",
+            "b": "Màu của lane",
+            "c": "Stable topic name"
+          },
+          "explanation": "Worker subscribe theo External Task topic.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Worker subscribe theo External Task topic.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Service Task và External Task trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-06-01-03": {
+          "prompt": "Vì sao complete phải dùng cùng worker ID?",
+          "options": {
+            "a": "Process key thay đổi",
+            "b": "Lock thuộc về worker đó",
+            "c": "Cockpit yêu cầu display name"
+          },
+          "explanation": "Camunda kiểm tra worker đang sở hữu task lock.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Camunda kiểm tra worker đang sở hữu task lock.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Service Task và External Task trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-06-01-04": {
+          "prompt": "Khi nào worker nên report BPMN Error?",
+          "options": {
+            "a": "Với modeled business error có catcher tương ứng",
+            "b": "Sau mọi lần complete thành công",
+            "c": "Với mọi network timeout"
+          },
+          "explanation": "BPMN Error là một phần của modeled business control flow.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "BPMN Error là một phần của modeled business control flow.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Service Task và External Task trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-06-01-05": {
+          "prompt": "External Task failure truyền đạt điều gì?",
+          "options": {
+            "a": "Một deployment mới",
+            "b": "Business rejection thành công",
+            "c": "Technical problem cùng retry behavior"
+          },
+          "explanation": "Failure giữ technical retry và incident semantic tách khỏi business error.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Failure giữ technical retry và incident semantic tách khỏi business error.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Service Task và External Task trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-06-01-06": {
+          "prompt": "Vì sao idempotency là cần thiết?",
+          "options": {
+            "a": "Worker không bao giờ thấy một task hai lần",
+            "b": "Task có thể được giao lại sau retry hoặc lock expiry",
+            "c": "Nó thay đổi FEEL syntax"
+          },
+          "explanation": "External work phải chịu được kịch bản at-least-once execution.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "External work phải chịu được kịch bản at-least-once execution.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Service Task và External Task trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-06-01-07": {
+          "prompt": "Lock duration nên phản ánh điều gì?",
+          "options": {
+            "a": "Expected processing time cùng recovery margin",
+            "b": "Chiều rộng sơ đồ BPMN",
+            "c": "Tổng XP của học viên"
+          },
+          "explanation": "Lock quá ngắn có thể hết hạn giữa valid work; lock quá dài làm recovery chậm.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Lock quá ngắn có thể hết hạn giữa valid work; lock quá dài làm recovery chậm.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Service Task và External Task trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-06-01-08": {
+          "prompt": "Điều gì xảy ra khi retry giảm về 0 sau failure?",
+          "options": {
+            "a": "Process Definition tự undeploy",
+            "b": "Task âm thầm thành công",
+            "c": "Incident có thể được tạo để operator xử lý"
+          },
+          "explanation": "Technical retry cạn sẽ công khai incident.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Technical retry cạn sẽ công khai incident.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Service Task và External Task trong Smart Lab Purchase Approval."
+          }
+        }
+      }
+    },
+    "quiz-07-01": {
+      "title": "Kiểm tra Event và Message",
+      "questions": {
+        "question-07-01-01": {
+          "prompt": "Timer form nào biểu diễn khoảng chờ tương đối?",
+          "options": {
+            "a": "Candidate Group",
+            "b": "Message name",
+            "c": "Duration"
+          },
+          "explanation": "Duration như `PT48H` đo thời gian tương đối.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Duration như `PT48H` đo thời gian tương đối.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Event và Message trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-07-01-02": {
+          "prompt": "Điều gì phải khớp với Catching Message Event?",
+          "options": {
+            "a": "Lane name",
+            "b": "Message name",
+            "c": "Quiz ID"
+          },
+          "explanation": "Message subscription được nhận diện bằng modeled message name.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Message subscription được nhận diện bằng modeled message name.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Event và Message trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-07-01-03": {
+          "prompt": "Điều gì thu hẹp correlation về một business instance?",
+          "options": {
+            "a": "Business key hoặc correlation data rõ ràng",
+            "b": "Chỉ deployment filename",
+            "c": "Process label ngẫu nhiên"
+          },
+          "explanation": "Stable correlation data chọn đúng waiting instance.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Stable correlation data chọn đúng waiting instance.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Event và Message trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-07-01-04": {
+          "prompt": "Interrupting Boundary Event làm gì?",
+          "options": {
+            "a": "Deployment process khác",
+            "b": "Luôn để activity tiếp tục chạy",
+            "c": "Hủy activity được gắn khi event trigger"
+          },
+          "explanation": "Interrupting boundary semantic dừng attached scope.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Interrupting boundary semantic dừng attached scope.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Event và Message trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-07-01-05": {
+          "prompt": "Non-interrupting reminder làm gì?",
+          "options": {
+            "a": "Complete activity",
+            "b": "Bắt đầu đường khác trong khi activity tiếp tục",
+            "c": "Xóa timer"
+          },
+          "explanation": "Non-interrupting Boundary Event giữ attached activity.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Non-interrupting Boundary Event giữ attached activity.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Event và Message trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-07-01-06": {
+          "prompt": "Khi nào timeout là business outcome?",
+          "options": {
+            "a": "Khi process mô hình hóa rõ expected silence hoặc SLA expiry",
+            "b": "Không bao giờ",
+            "c": "Chỉ khi Java crash"
+          },
+          "explanation": "Expected timeout thuộc BPMN control flow thay vì technical incident handling.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Expected timeout thuộc BPMN control flow thay vì technical incident handling.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Event và Message trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-07-01-07": {
+          "prompt": "Khi nào Message Catch subscription tồn tại?",
+          "options": {
+            "a": "Chỉ sau khi mở Cockpit",
+            "b": "Tồn tại mãi trước deployment",
+            "c": "Khi execution tới modeled waiting point"
+          },
+          "explanation": "Correlation chỉ thành công khi appropriate subscription tồn tại.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Correlation chỉ thành công khi appropriate subscription tồn tại.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Event và Message trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-07-01-08": {
+          "prompt": "Correlation nào không an toàn?",
+          "options": {
+            "a": "Dùng stable business key",
+            "b": "Dùng key không unique có thể khớp nhiều subscription",
+            "c": "Dùng typed variable"
+          },
+          "explanation": "Ambiguous correlation có thể fail hoặc nhắm vào execution ngoài ý muốn.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Ambiguous correlation có thể fail hoặc nhắm vào execution ngoài ý muốn.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Event và Message trong Smart Lab Purchase Approval."
+          }
+        }
+      }
+    },
+    "quiz-08-01": {
+      "title": "Kiểm tra Job, Error và Incident",
+      "questions": {
+        "question-08-01-01": {
+          "prompt": "Trường hợp nào là Business Error?",
+          "options": {
+            "a": "Database connection bị từ chối",
+            "b": "Một policy rejection đã được mô hình hóa",
+            "c": "Worker process crash"
+          },
+          "explanation": "Policy rejection là expected domain outcome.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Policy rejection là expected domain outcome.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Job, Error và Incident trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-08-01-02": {
+          "prompt": "Điều gì bắt BPMN Error?",
+          "options": {
+            "a": "Error Boundary Event hoặc Event Subprocess khớp",
+            "b": "Message Flow tự động",
+            "c": "CSS selector"
+          },
+          "explanation": "BPMN Error propagation đi theo modeled error catcher.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "BPMN Error propagation đi theo modeled error catcher.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Job, Error và Incident trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-08-01-03": {
+          "prompt": "Async-before tạo điều gì?",
+          "options": {
+            "a": "DMN Hit Policy",
+            "b": "Candidate User",
+            "c": "Transaction boundary và Engine Job"
+          },
+          "explanation": "Job Executor thực thi asynchronous continuation sau đó.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Job Executor thực thi asynchronous continuation sau đó.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Job, Error và Incident trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-08-01-04": {
+          "prompt": "Ai thực thi Camunda Engine Job?",
+          "options": {
+            "a": "Tasklist user",
+            "b": "Job Executor",
+            "c": "External Task worker"
+          },
+          "explanation": "Engine Job và External Task có executor khác nhau.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Engine Job và External Task có executor khác nhau.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Job, Error và Incident trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-08-01-05": {
+          "prompt": "Retry policy nên phân biệt điều gì?",
+          "options": {
+            "a": "Transient failure với permanent failure",
+            "b": "Pool color với lane color",
+            "c": "Dark theme với light theme"
+          },
+          "explanation": "Permanent failure không nên loop như transient outage.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Permanent failure không nên loop như transient outage.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Job, Error và Incident trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-08-01-06": {
+          "prompt": "Khi nào incident có thể xuất hiện?",
+          "options": {
+            "a": "Khi quiz answer sai",
+            "b": "Sau mọi business approval",
+            "c": "Khi technical execution cạn retry hoặc không thể tiếp tục"
+          },
+          "explanation": "Incident báo hiệu execution state kỹ thuật cần operator chú ý.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Incident báo hiệu execution state kỹ thuật cần operator chú ý.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Job, Error và Incident trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-08-01-07": {
+          "prompt": "Bước đầu tiên khi xử lý incident trong Cockpit là gì?",
+          "options": {
+            "a": "Xóa instance ngay",
+            "b": "Kiểm tra evidence và xác định nguyên nhân",
+            "c": "Award XP"
+          },
+          "explanation": "Operator cần error detail và context trước khi thay đổi state.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Operator cần error detail và context trước khi thay đổi state.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Job, Error và Incident trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-08-01-08": {
+          "prompt": "Điều gì chứng minh incident đã recovery?",
+          "options": {
+            "a": "Nguyên nhân được sửa và execution tiến lên như dự kiến",
+            "b": "Model label thay đổi",
+            "c": "Error message bị ẩn"
+          },
+          "explanation": "Resolution gồm verification, không chỉ đổi retry count.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Resolution gồm verification, không chỉ đổi retry count.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Job, Error và Incident trong Smart Lab Purchase Approval."
+          }
+        }
+      }
+    },
+    "quiz-09-01": {
+      "title": "Kiểm tra DMN",
+      "questions": {
+        "question-09-01-01": {
+          "prompt": "DMN Input Expression cung cấp điều gì?",
+          "options": {
+            "a": "Value được Rule Input Entry kiểm tra",
+            "b": "Một Java class loader",
+            "c": "Một BPMN lane"
+          },
+          "explanation": "Mỗi Input Clause đánh giá một value để rule matching.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Mỗi Input Clause đánh giá một value để rule matching.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho DMN trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-09-01-02": {
+          "prompt": "UNIQUE yêu cầu điều gì?",
+          "options": {
+            "a": "Rule không có output",
+            "b": "Mọi rule phải khớp",
+            "c": "Tối đa một rule khớp"
+          },
+          "explanation": "Nhiều UNIQUE match cho thấy table mơ hồ.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Nhiều UNIQUE match cho thấy table mơ hồ.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho DMN trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-09-01-03": {
+          "prompt": "Điều gì làm FIRST deterministic?",
+          "options": {
+            "a": "Random selection",
+            "b": "Rule order cùng match đầu tiên",
+            "c": "Candidate Group"
+          },
+          "explanation": "FIRST trả rule khớp sớm nhất.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "FIRST trả rule khớp sớm nhất.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho DMN trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-09-01-04": {
+          "prompt": "COLLECT trả về điều gì?",
+          "options": {
+            "a": "Mọi output của rule khớp",
+            "b": "Không bao giờ có result",
+            "c": "Chỉ rule đầu tiên"
+          },
+          "explanation": "COLLECT dành cho nhiều result cùng áp dụng.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "COLLECT dành cho nhiều result cùng áp dụng.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho DMN trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-09-01-05": {
+          "prompt": "Đâu là FEEL interval unary test?",
+          "options": {
+            "a": "SELECT * FROM amount",
+            "b": "${amount > 1000}",
+            "c": "[1000..5000]"
+          },
+          "explanation": "Bracket notation biểu diễn inclusive FEEL interval.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Bracket notation biểu diễn inclusive FEEL interval.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho DMN trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-09-01-06": {
+          "prompt": "Wildcard dash trong DMN Input Entry có nghĩa gì?",
+          "options": {
+            "a": "Decision bị xóa",
+            "b": "Mọi input value đều khớp",
+            "c": "Chỉ null khớp"
+          },
+          "explanation": "Dấu gạch ngang không đặt restriction cho Input Clause đó.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Dấu gạch ngang không đặt restriction cho Input Clause đó.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho DMN trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-09-01-07": {
+          "prompt": "BPMN gọi deployed decision bằng cách nào?",
+          "options": {
+            "a": "Business Rule Task và decision key mapping",
+            "b": "CSS",
+            "c": "Message Flow tới Tasklist"
+          },
+          "explanation": "Business Rule Task tích hợp Process Flow với DMN Decision.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Business Rule Task tích hợp Process Flow với DMN Decision.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho DMN trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-09-01-08": {
+          "prompt": "Cần kiểm thử gì tại interval boundary?",
+          "options": {
+            "a": "Chỉ text label",
+            "b": "Chỉ một value ở giữa",
+            "c": "Value ngay dưới, đúng tại và ngay trên mỗi boundary"
+          },
+          "explanation": "Boundary test phát hiện gap và overlap.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Boundary test phát hiện gap và overlap.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho DMN trong Smart Lab Purchase Approval."
+          }
+        }
+      }
+    },
+    "quiz-10-01": {
+      "title": "Kiểm tra Integration",
+      "questions": {
+        "question-10-01-01": {
+          "prompt": "Configuration nên chứa URL nào?",
+          "options": {
+            "a": "Deployment filename",
+            "b": "Arbitrary callback URL do user cung cấp",
+            "c": "Base URL của engine-rest"
+          },
+          "explanation": "Adapter append fixed REST resource path vào base đã cấu hình.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Adapter append fixed REST resource path vào base đã cấu hình.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Integration trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-10-01-02": {
+          "prompt": "GET /engine kiểm chứng điều gì?",
+          "options": {
+            "a": "Một process đã deployment",
+            "b": "Process Engine name khả dụng và REST reachability",
+            "c": "Certificate là chính thức"
+          },
+          "explanation": "Engine-list health chứng minh REST response thật, không chứng minh deployment success.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Engine-list health chứng minh REST response thật, không chứng minh deployment success.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Integration trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-10-01-03": {
+          "prompt": "Deployment được gửi tới Camunda 7 REST như thế nào?",
+          "options": {
+            "a": "Multipart form data có resource",
+            "b": "Chỉ một SQLite row",
+            "c": "Một CSS file"
+          },
+          "explanation": "Resource `deployment/create` nhận multipart deployment data.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Resource `deployment/create` nhận multipart deployment data.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Integration trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-10-01-04": {
+          "prompt": "Start process bằng stable key như thế nào?",
+          "options": {
+            "a": "POST /certificate",
+            "b": "GET /tasklist/start",
+            "c": "POST process-definition/key/{key}/start"
+          },
+          "explanation": "Camunda cung cấp REST resource start-by-definition-key.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Camunda cung cấp REST resource start-by-definition-key.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Integration trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-10-01-05": {
+          "prompt": "Điều gì nhận diện ownership của fetch-and-lock?",
+          "options": {
+            "a": "Learner avatar",
+            "b": "Worker ID",
+            "c": "Chỉ message name"
+          },
+          "explanation": "Cùng worker ID sở hữu và complete task lock.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Cùng worker ID sở hữu và complete task lock.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Integration trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-10-01-06": {
+          "prompt": "Basic password nên xuất hiện ở đâu?",
+          "options": {
+            "a": "Chỉ trong protected configuration và outbound Authorization header",
+            "b": "Trong template",
+            "c": "Trong URL"
+          },
+          "explanation": "Secret không được persist, log hoặc render.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Secret không được persist, log hoặc render.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Integration trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-10-01-07": {
+          "prompt": "Vì sao từ chối redirect?",
+          "options": {
+            "a": "Để đổi BPMN semantic",
+            "b": "Để cải thiện quiz scoring",
+            "c": "Để giữ credential và operation tại endpoint đã cấu hình"
+          },
+          "explanation": "Đi theo redirect có thể gửi authorization hoặc mutation sang nơi khác.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Đi theo redirect có thể gửi authorization hoặc mutation sang nơi khác.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Integration trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-10-01-08": {
+          "prompt": "Connection error phải report điều gì?",
+          "options": {
+            "a": "Fake deployment ID",
+            "b": "Failure thật mà không tạo simulated success",
+            "c": "Password đã cấu hình"
+          },
+          "explanation": "Live failure phải tách biệt trong khi Simulation vẫn khả dụng.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Live failure phải tách biệt trong khi Simulation vẫn khả dụng.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Integration trong Smart Lab Purchase Approval."
+          }
+        }
+      }
+    },
+    "quiz-11-01": {
+      "title": "Kiểm tra Testing và tư duy Production",
+      "questions": {
+        "question-11-01-01": {
+          "prompt": "Path nào thuộc process test matrix tối thiểu?",
+          "options": {
+            "a": "Chỉ happy path",
+            "b": "Happy, rejection, timeout và technical failure",
+            "c": "Chỉ page rendering"
+          },
+          "explanation": "Bao phủ branch và failure chứng minh modeled outcome cùng recovery.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Bao phủ branch và failure chứng minh modeled outcome cùng recovery.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Testing và tư duy Production trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-11-01-02": {
+          "prompt": "Đâu là observable process assertion?",
+          "options": {
+            "a": "Expected end state, variable, task, incident hoặc side effect",
+            "b": "Ý kiến developer",
+            "c": "Màu sơ đồ"
+          },
+          "explanation": "Test cần evidence từ engine state hoặc controlled integration.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Test cần evidence từ engine state hoặc controlled integration.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Testing và tư duy Production trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-11-01-03": {
+          "prompt": "Vì sao dùng business key trong vận hành?",
+          "options": {
+            "a": "Nó lưu password",
+            "b": "Nó thay Process Definition key",
+            "c": "Nó nối business request với process evidence"
+          },
+          "explanation": "Stable business identifier hỗ trợ support và correlation.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Stable business identifier hỗ trợ support và correlation.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Testing và tư duy Production trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-11-01-04": {
+          "prompt": "Mặc định running instance ra sao sau deployment mới?",
+          "options": {
+            "a": "Tất cả tự động migration",
+            "b": "Giữ nguyên definition version ban đầu",
+            "c": "Bị xóa"
+          },
+          "explanation": "Version deployment và running-instance migration là hai quyết định riêng.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Version deployment và running-instance migration là hai quyết định riêng.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Testing và tư duy Production trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-11-01-05": {
+          "prompt": "Instance nào thường start trên version mới nhất?",
+          "options": {
+            "a": "New instance start bằng definition key không chỉ định version",
+            "b": "Chỉ failed job",
+            "c": "Mọi historic instance"
+          },
+          "explanation": "Start-by-key resolve Process Definition mới nhất đủ điều kiện.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Start-by-key resolve Process Definition mới nhất đủ điều kiện.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Testing và tư duy Production trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-11-01-06": {
+          "prompt": "Migration phải map điều gì?",
+          "options": {
+            "a": "Password tới URL",
+            "b": "Quiz option tới CSS",
+            "c": "Active activity instance tới target activity tương thích"
+          },
+          "explanation": "Migration instruction liên kết current execution state với target definition.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Migration instruction liên kết current execution state với target definition.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Testing và tư duy Production trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-11-01-07": {
+          "prompt": "Production readiness gồm điều gì?",
+          "options": {
+            "a": "Chỉ màu BPMN",
+            "b": "Recovery, security, capacity, observability và ownership",
+            "c": "Chỉ một local simulation thành công"
+          },
+          "explanation": "Production operation bao phủ technical và organizational control.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Production operation bao phủ technical và organizational control.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Testing và tư duy Production trong Smart Lab Purchase Approval."
+          }
+        },
+        "question-11-01-08": {
+          "prompt": "Đâu là safe rollout principle?",
+          "options": {
+            "a": "Test, observe, giới hạn impact và giữ recovery path",
+            "b": "Ẩn failure",
+            "c": "Đổi mọi instance cùng lúc mà không backup"
+          },
+          "explanation": "Controlled rollout giúp evidence và rollback khả thi.",
+          "feedback": {
+            "misconception": "Lựa chọn đó thuộc một ranh giới ngữ nghĩa Camunda 7 khác.",
+            "conceptual_hint": "Controlled rollout giúp evidence và rollback khả thi.",
+            "similar_example": "Áp dụng cùng sự phân biệt này cho Testing và tư duy Production trong Smart Lab Purchase Approval."
+          }
+        }
+      }
+    }
+  },
+  "labs": {
+    "lab-00-01": {
+      "title": "Phân loại ranh giới vận hành Camunda 7",
+      "markdown": "## Bối cảnh\n\nNhóm của bạn thấy token chuyển động trong học viện và cho rằng một Camunda 7 process đã được deployment. Bạn phải sửa mô tả kiến trúc trước khi nhóm thiết kế purchase workflow.\n\n## Mục tiêu\n\nPhân loại sáu capability thành `simulation`, `live_camunda_7` hoặc `both`, đồng thời giải thích vì sao simulation không được trả về deployment ID giả.\n\n## Trạng thái ban đầu\n\nHọc viện đang chạy cục bộ với `CAMUNDA_QUEST_SIMULATION_MODE=true` và không có URL `engine-rest`.\n\n## Các bước\n\n1. Phân loại token animation, gateway evaluation, hoàn thành Tasklist task, kiểm tra Cockpit incident, chấm quiz cục bộ và REST message correlation.\n2. Nêu các component tồn tại bên trong ứng dụng Python này.\n3. Nêu các component cần một bản cài Camunda 7 được quản lý riêng.\n4. Viết một failure message mà UI nên hiển thị khi Live Mode bị tắt.\n\n## Định dạng nộp bài\n\nNộp JSON object có các field `classifications`, `academy_components`, `external_components` và `disabled_message`.\n\n## Gợi ý\n\n- Simulation có thể minh họa hành vi mà không tạo process instance ở phía engine.\n- Tasklist và Cockpit là ứng dụng web của Camunda 7, không phải trang do học viện này cung cấp.\n\n## Tiêu chí hoàn thành\n\nMọi capability được phân loại, ranh giới Process Engine được nói rõ và disabled message xác nhận không có kết nối hoặc deployment nào diễn ra."
+    },
+    "lab-01-01": {
+      "title": "Khám phá quy trình mua hàng Smart Lab",
+      "markdown": "## Bối cảnh\n\nYêu cầu tới qua chat. Manager duyệt trong email, finance kiểm tra spreadsheet và báo giá vendor có thể không bao giờ tới. Lãnh đạo muốn tự động hóa nhưng chưa thống nhất ranh giới quy trình.\n\n## Mục tiêu\n\nTạo bản ghi discovery ngắn gọn đủ để dẫn dắt BPMN model mà không phát minh thông tin còn thiếu.\n\n## Trạng thái ban đầu\n\nThông tin đã biết: requester cung cấp item và amount; luôn cần manager approval; finance approval phụ thuộc policy; process có thể chờ vendor message; timeout phải thông báo requester.\n\n## Các bước\n\n1. Nêu trigger và ba end outcome có thể xảy ra.\n2. Liệt kê actor và external system.\n3. Tách năm happy-path step khỏi ít nhất ba exception path.\n4. Ghi hai assumption cần stakeholder xác nhận.\n5. Xác định hai cải tiến To-Be đo lường được.\n\n## Định dạng nộp bài\n\nNộp JSON có các field `trigger`, `outcomes`, `actors`, `systems`, `happy_path`, `exceptions`, `assumptions` và `measures`.\n\n## Gợi ý\n\n- Vendor là external participant, không tự động là internal lane.\n- Technical persistence failure khác business rejection.\n\n## Tiêu chí hoàn thành\n\nTrigger và outcome tạo ranh giới rõ ràng, mọi actor đã biết đều xuất hiện, exception path được nói rõ và assumption không được trình bày như fact."
+    },
+    "lab-02-01": {
+      "title": "Dựng bộ khung BPMN có ngữ nghĩa",
+      "markdown": "## Bối cảnh\n\nBạn có process boundary đã duyệt nhưng mới chỉ có flowchart chung chung. Hãy chuyển nó thành bộ khung BPMN có ngữ nghĩa cho Smart Lab Purchase Approval trước khi thêm gateway và implementation detail.\n\n## Mục tiêu\n\nMô tả pool, lane, event, activity và flow bắt buộc bằng stable ID cùng participant boundary chính xác.\n\n## Trạng thái ban đầu\n\nTổ chức có trách nhiệm requester, manager và finance. Vendor là bên ngoài. Process bắt đầu bằng submitted request và kết thúc sau khi lưu dữ liệu cùng thông báo.\n\n## Các bước\n\n1. Xác định một organization pool và các internal lane phù hợp.\n2. Xác định vendor là participant riêng.\n3. Thêm Start Event, activity bắt buộc, điểm chờ vendor và End Event.\n4. Nối internal node bằng Sequence Flow.\n5. Nối giao tiếp vendor bằng Message Flow có tên.\n6. Gán stable snake_case element ID và kebab-case process-definition key.\n\n## Định dạng nộp bài\n\nNộp JSON có `process_definition_key`, `participants`, `lanes`, `flow_nodes`, `sequence_flows` và `message_flows`.\n\n## Gợi ý\n\n- Visible label có thể đổi trong khi technical element ID vẫn ổn định.\n- Lane không phải pool thứ hai.\n- Chờ vendor là event-driven state, không phải human work trong Tasklist.\n\n## Tiêu chí hoàn thành\n\nMọi flow node có stable ID duy nhất, Sequence Flow nằm trong organization pool, giao tiếp vendor dùng Message Flow và ngữ nghĩa Start/End khớp ranh giới đã khám phá."
+    },
+    "lab-03-01": {
+      "title": "Thiết kế Gateway Routing",
+      "markdown": "## Bối cảnh\n\nSmart Lab Purchase Approval cần một artifact có thể review cho học vực Gateway trước khi implementation tiếp tục.\n\n## Mục tiêu\n\nXác định routing exclusive, inclusive và default cho purchase approval.\n\n## Trạng thái ban đầu\n\nProcess key là `smart-lab-purchase-approval`; requester, manager, finance, vendor integration, timeout và persistence behavior đã được xác định.\n\n## Các bước\n\n1. Nêu ít nhất bốn khái niệm Camunda 7 liên quan.\n2. Giải thích cách áp dụng chúng vào Smart Lab scenario.\n3. Xác định một semantic hoặc operational risk.\n4. Cung cấp ít nhất hai verification check có thể quan sát.\n\n## Định dạng nộp bài\n\nNộp JSON với `concepts` là list string, `application` và `risk` là explanatory string, còn `verification` là list string.\n\n## Gợi ý\n\n- Dùng execution semantic thay vì chỉ nhìn hình thức sơ đồ.\n- Tách riêng evidence của Simulation Mode và Live Camunda 7.\n- Verification phải nêu observable state, không nêu cảm nhận cá nhân.\n\n## Tiêu chí hoàn thành\n\nConcept bao quát lab domain, application và risk đủ cụ thể, đồng thời có ít nhất hai check để học viên khác tái lập.\n"
+    },
+    "lab-03-02": {
+      "title": "Chẩn đoán Gateway Deadlock",
+      "markdown": "## Bối cảnh\n\nSmart Lab Purchase Approval cần một artifact có thể review cho học vực Gateway trước khi implementation tiếp tục.\n\n## Mục tiêu\n\nTìm cặp split/join không an toàn và nêu correction có thể kiểm chứng.\n\n## Trạng thái ban đầu\n\nProcess key là `smart-lab-purchase-approval`; requester, manager, finance, vendor integration, timeout và persistence behavior đã được xác định.\n\n## Các bước\n\n1. Nêu ít nhất bốn khái niệm Camunda 7 liên quan.\n2. Giải thích cách áp dụng chúng vào Smart Lab scenario.\n3. Xác định một semantic hoặc operational risk.\n4. Cung cấp ít nhất hai verification check có thể quan sát.\n\n## Định dạng nộp bài\n\nNộp JSON với `concepts` là list string, `application` và `risk` là explanatory string, còn `verification` là list string.\n\n## Gợi ý\n\n- Dùng execution semantic thay vì chỉ nhìn hình thức sơ đồ.\n- Tách riêng evidence của Simulation Mode và Live Camunda 7.\n- Verification phải nêu observable state, không nêu cảm nhận cá nhân.\n\n## Tiêu chí hoàn thành\n\nConcept bao quát lab domain, application và risk đủ cụ thể, đồng thời có ít nhất hai check để học viên khác tái lập.\n"
+    },
+    "lab-04-01": {
+      "title": "Thiết kế Variable Scope",
+      "markdown": "## Bối cảnh\n\nSmart Lab Purchase Approval cần một artifact có thể review cho học vực Variable và Expression trước khi implementation tiếp tục.\n\n## Mục tiêu\n\nPhân loại Process/Local Variable và định nghĩa mapping hẹp.\n\n## Trạng thái ban đầu\n\nProcess key là `smart-lab-purchase-approval`; requester, manager, finance, vendor integration, timeout và persistence behavior đã được xác định.\n\n## Các bước\n\n1. Nêu ít nhất bốn khái niệm Camunda 7 liên quan.\n2. Giải thích cách áp dụng chúng vào Smart Lab scenario.\n3. Xác định một semantic hoặc operational risk.\n4. Cung cấp ít nhất hai verification check có thể quan sát.\n\n## Định dạng nộp bài\n\nNộp JSON với `concepts` là list string, `application` và `risk` là explanatory string, còn `verification` là list string.\n\n## Gợi ý\n\n- Dùng execution semantic thay vì chỉ nhìn hình thức sơ đồ.\n- Tách riêng evidence của Simulation Mode và Live Camunda 7.\n- Verification phải nêu observable state, không nêu cảm nhận cá nhân.\n\n## Tiêu chí hoàn thành\n\nConcept bao quát lab domain, application và risk đủ cụ thể, đồng thời có ít nhất hai check để học viên khác tái lập.\n"
+    },
+    "lab-04-02": {
+      "title": "Phân tách JUEL khỏi FEEL",
+      "markdown": "## Bối cảnh\n\nSmart Lab Purchase Approval cần một artifact có thể review cho học vực Variable và Expression trước khi implementation tiếp tục.\n\n## Mục tiêu\n\nGán expression cho BPMN JUEL hoặc DMN FEEL và định nghĩa null handling.\n\n## Trạng thái ban đầu\n\nProcess key là `smart-lab-purchase-approval`; requester, manager, finance, vendor integration, timeout và persistence behavior đã được xác định.\n\n## Các bước\n\n1. Nêu ít nhất bốn khái niệm Camunda 7 liên quan.\n2. Giải thích cách áp dụng chúng vào Smart Lab scenario.\n3. Xác định một semantic hoặc operational risk.\n4. Cung cấp ít nhất hai verification check có thể quan sát.\n\n## Định dạng nộp bài\n\nNộp JSON với `concepts` là list string, `application` và `risk` là explanatory string, còn `verification` là list string.\n\n## Gợi ý\n\n- Dùng execution semantic thay vì chỉ nhìn hình thức sơ đồ.\n- Tách riêng evidence của Simulation Mode và Live Camunda 7.\n- Verification phải nêu observable state, không nêu cảm nhận cá nhân.\n\n## Tiêu chí hoàn thành\n\nConcept bao quát lab domain, application và risk đủ cụ thể, đồng thời có ít nhất hai check để học viên khác tái lập.\n"
+    },
+    "lab-05-01": {
+      "title": "Lập kế hoạch Task Assignment",
+      "markdown": "## Bối cảnh\n\nSmart Lab Purchase Approval cần một artifact có thể review cho học vực Human Task và Form trước khi implementation tiếp tục.\n\n## Mục tiêu\n\nXác định candidate, claim, delegation và authorization behavior.\n\n## Trạng thái ban đầu\n\nProcess key là `smart-lab-purchase-approval`; requester, manager, finance, vendor integration, timeout và persistence behavior đã được xác định.\n\n## Các bước\n\n1. Nêu ít nhất bốn khái niệm Camunda 7 liên quan.\n2. Giải thích cách áp dụng chúng vào Smart Lab scenario.\n3. Xác định một semantic hoặc operational risk.\n4. Cung cấp ít nhất hai verification check có thể quan sát.\n\n## Định dạng nộp bài\n\nNộp JSON với `concepts` là list string, `application` và `risk` là explanatory string, còn `verification` là list string.\n\n## Gợi ý\n\n- Dùng execution semantic thay vì chỉ nhìn hình thức sơ đồ.\n- Tách riêng evidence của Simulation Mode và Live Camunda 7.\n- Verification phải nêu observable state, không nêu cảm nhận cá nhân.\n\n## Tiêu chí hoàn thành\n\nConcept bao quát lab domain, application và risk đủ cụ thể, đồng thời có ít nhất hai check để học viên khác tái lập.\n"
+    },
+    "lab-05-02": {
+      "title": "Đặc tả Form Validation",
+      "markdown": "## Bối cảnh\n\nSmart Lab Purchase Approval cần một artifact có thể review cho học vực Human Task và Form trước khi implementation tiếp tục.\n\n## Mục tiêu\n\nTạo authoritative form rule và SLA escalation path.\n\n## Trạng thái ban đầu\n\nProcess key là `smart-lab-purchase-approval`; requester, manager, finance, vendor integration, timeout và persistence behavior đã được xác định.\n\n## Các bước\n\n1. Nêu ít nhất bốn khái niệm Camunda 7 liên quan.\n2. Giải thích cách áp dụng chúng vào Smart Lab scenario.\n3. Xác định một semantic hoặc operational risk.\n4. Cung cấp ít nhất hai verification check có thể quan sát.\n\n## Định dạng nộp bài\n\nNộp JSON với `concepts` là list string, `application` và `risk` là explanatory string, còn `verification` là list string.\n\n## Gợi ý\n\n- Dùng execution semantic thay vì chỉ nhìn hình thức sơ đồ.\n- Tách riêng evidence của Simulation Mode và Live Camunda 7.\n- Verification phải nêu observable state, không nêu cảm nhận cá nhân.\n\n## Tiêu chí hoàn thành\n\nConcept bao quát lab domain, application và risk đủ cụ thể, đồng thời có ít nhất hai check để học viên khác tái lập.\n"
+    },
+    "lab-06-01": {
+      "title": "Thiết kế External Worker",
+      "markdown": "## Bối cảnh\n\nSmart Lab Purchase Approval cần một artifact có thể review cho học vực Service Task và External Task trước khi implementation tiếp tục.\n\n## Mục tiêu\n\nĐặc tả topic, lock, completion, BPMN Error, failure, retry và idempotency.\n\n## Trạng thái ban đầu\n\nProcess key là `smart-lab-purchase-approval`; requester, manager, finance, vendor integration, timeout và persistence behavior đã được xác định.\n\n## Các bước\n\n1. Nêu ít nhất bốn khái niệm Camunda 7 liên quan.\n2. Giải thích cách áp dụng chúng vào Smart Lab scenario.\n3. Xác định một semantic hoặc operational risk.\n4. Cung cấp ít nhất hai verification check có thể quan sát.\n\n## Định dạng nộp bài\n\nNộp JSON với `concepts` là list string, `application` và `risk` là explanatory string, còn `verification` là list string.\n\n## Gợi ý\n\n- Dùng execution semantic thay vì chỉ nhìn hình thức sơ đồ.\n- Tách riêng evidence của Simulation Mode và Live Camunda 7.\n- Verification phải nêu observable state, không nêu cảm nhận cá nhân.\n\n## Tiêu chí hoàn thành\n\nConcept bao quát lab domain, application và risk đủ cụ thể, đồng thời có ít nhất hai check để học viên khác tái lập.\n"
+    },
+    "lab-07-01": {
+      "title": "Mô hình hóa Correlation và Timeout",
+      "markdown": "## Bối cảnh\n\nSmart Lab Purchase Approval cần một artifact có thể review cho học vực Event và Message trước khi implementation tiếp tục.\n\n## Mục tiêu\n\nXác định message name, correlation, timer, boundary behavior và timeout outcome.\n\n## Trạng thái ban đầu\n\nProcess key là `smart-lab-purchase-approval`; requester, manager, finance, vendor integration, timeout và persistence behavior đã được xác định.\n\n## Các bước\n\n1. Nêu ít nhất bốn khái niệm Camunda 7 liên quan.\n2. Giải thích cách áp dụng chúng vào Smart Lab scenario.\n3. Xác định một semantic hoặc operational risk.\n4. Cung cấp ít nhất hai verification check có thể quan sát.\n\n## Định dạng nộp bài\n\nNộp JSON với `concepts` là list string, `application` và `risk` là explanatory string, còn `verification` là list string.\n\n## Gợi ý\n\n- Dùng execution semantic thay vì chỉ nhìn hình thức sơ đồ.\n- Tách riêng evidence của Simulation Mode và Live Camunda 7.\n- Verification phải nêu observable state, không nêu cảm nhận cá nhân.\n\n## Tiêu chí hoàn thành\n\nConcept bao quát lab domain, application và risk đủ cụ thể, đồng thời có ít nhất hai check để học viên khác tái lập.\n"
+    },
+    "lab-08-01": {
+      "title": "Xây dựng Incident Runbook",
+      "markdown": "## Bối cảnh\n\nSmart Lab Purchase Approval cần một artifact có thể review cho học vực Job, Error và Incident trước khi implementation tiếp tục.\n\n## Mục tiêu\n\nPhân loại failure, đặt retry, xác định Cockpit recovery và kiểm chứng resolution.\n\n## Trạng thái ban đầu\n\nProcess key là `smart-lab-purchase-approval`; requester, manager, finance, vendor integration, timeout và persistence behavior đã được xác định.\n\n## Các bước\n\n1. Nêu ít nhất bốn khái niệm Camunda 7 liên quan.\n2. Giải thích cách áp dụng chúng vào Smart Lab scenario.\n3. Xác định một semantic hoặc operational risk.\n4. Cung cấp ít nhất hai verification check có thể quan sát.\n\n## Định dạng nộp bài\n\nNộp JSON với `concepts` là list string, `application` và `risk` là explanatory string, còn `verification` là list string.\n\n## Gợi ý\n\n- Dùng execution semantic thay vì chỉ nhìn hình thức sơ đồ.\n- Tách riêng evidence của Simulation Mode và Live Camunda 7.\n- Verification phải nêu observable state, không nêu cảm nhận cá nhân.\n\n## Tiêu chí hoàn thành\n\nConcept bao quát lab domain, application và risk đủ cụ thể, đồng thời có ít nhất hai check để học viên khác tái lập.\n"
+    },
+    "lab-09-01": {
+      "title": "Xây dựng Approval Decision",
+      "markdown": "## Bối cảnh\n\nSmart Lab Purchase Approval cần một artifact có thể review cho học vực DMN trước khi implementation tiếp tục.\n\n## Mục tiêu\n\nXác định input, FEEL test, Hit Policy, output và Business Rule Task mapping.\n\n## Trạng thái ban đầu\n\nProcess key là `smart-lab-purchase-approval`; requester, manager, finance, vendor integration, timeout và persistence behavior đã được xác định.\n\n## Các bước\n\n1. Nêu ít nhất bốn khái niệm Camunda 7 liên quan.\n2. Giải thích cách áp dụng chúng vào Smart Lab scenario.\n3. Xác định một semantic hoặc operational risk.\n4. Cung cấp ít nhất hai verification check có thể quan sát.\n\n## Định dạng nộp bài\n\nNộp JSON với `concepts` là list string, `application` và `risk` là explanatory string, còn `verification` là list string.\n\n## Gợi ý\n\n- Dùng execution semantic thay vì chỉ nhìn hình thức sơ đồ.\n- Tách riêng evidence của Simulation Mode và Live Camunda 7.\n- Verification phải nêu observable state, không nêu cảm nhận cá nhân.\n\n## Tiêu chí hoàn thành\n\nConcept bao quát lab domain, application và risk đủ cụ thể, đồng thời có ít nhất hai check để học viên khác tái lập.\n"
+    },
+    "lab-10-01": {
+      "title": "Map một REST Integration an toàn",
+      "markdown": "## Bối cảnh\n\nSmart Lab Purchase Approval cần một artifact có thể review cho học vực Integration trước khi implementation tiếp tục.\n\n## Mục tiêu\n\nMap fixed resource, typed variable, auth, timeout, redirect và error behavior.\n\n## Trạng thái ban đầu\n\nProcess key là `smart-lab-purchase-approval`; requester, manager, finance, vendor integration, timeout và persistence behavior đã được xác định.\n\n## Các bước\n\n1. Nêu ít nhất bốn khái niệm Camunda 7 liên quan.\n2. Giải thích cách áp dụng chúng vào Smart Lab scenario.\n3. Xác định một semantic hoặc operational risk.\n4. Cung cấp ít nhất hai verification check có thể quan sát.\n\n## Định dạng nộp bài\n\nNộp JSON với `concepts` là list string, `application` và `risk` là explanatory string, còn `verification` là list string.\n\n## Gợi ý\n\n- Dùng execution semantic thay vì chỉ nhìn hình thức sơ đồ.\n- Tách riêng evidence của Simulation Mode và Live Camunda 7.\n- Verification phải nêu observable state, không nêu cảm nhận cá nhân.\n\n## Tiêu chí hoàn thành\n\nConcept bao quát lab domain, application và risk đủ cụ thể, đồng thời có ít nhất hai check để học viên khác tái lập.\n"
+    },
+    "lab-11-01": {
+      "title": "Tạo Production Test Plan",
+      "markdown": "## Bối cảnh\n\nSmart Lab Purchase Approval cần một artifact có thể review cho học vực Testing và tư duy Production trước khi implementation tiếp tục.\n\n## Mục tiêu\n\nBao phủ path, evidence, versioning, migration, observability và recovery.\n\n## Trạng thái ban đầu\n\nProcess key là `smart-lab-purchase-approval`; requester, manager, finance, vendor integration, timeout và persistence behavior đã được xác định.\n\n## Các bước\n\n1. Nêu ít nhất bốn khái niệm Camunda 7 liên quan.\n2. Giải thích cách áp dụng chúng vào Smart Lab scenario.\n3. Xác định một semantic hoặc operational risk.\n4. Cung cấp ít nhất hai verification check có thể quan sát.\n\n## Định dạng nộp bài\n\nNộp JSON với `concepts` là list string, `application` và `risk` là explanatory string, còn `verification` là list string.\n\n## Gợi ý\n\n- Dùng execution semantic thay vì chỉ nhìn hình thức sơ đồ.\n- Tách riêng evidence của Simulation Mode và Live Camunda 7.\n- Verification phải nêu observable state, không nêu cảm nhận cá nhân.\n\n## Tiêu chí hoàn thành\n\nConcept bao quát lab domain, application và risk đủ cụ thể, đồng thời có ít nhất hai check để học viên khác tái lập.\n"
+    }
+  },
+  "glossary": {
+    "bpm": {
+      "term": "Quản lý quy trình nghiệp vụ",
+      "definition": "Kỷ luật khám phá, thiết kế, thực thi, đo lường và cải tiến quy trình nghiệp vụ."
+    },
+    "bpmn": {
+      "term": "BPMN",
+      "definition": "Business Process Model and Notation, ngôn ngữ trực quan tiêu chuẩn để mô tả ngữ nghĩa quy trình và collaboration."
+    },
+    "process-engine": {
+      "term": "Process Engine",
+      "definition": "Thành phần runtime của Camunda 7 thực thi process definition đã deployment và lưu trạng thái process instance."
+    },
+    "process-definition": {
+      "term": "Process Definition",
+      "definition": "Một phiên bản thực thi đã deployment của BPMN process model, được nhận diện bằng key và version."
+    },
+    "process-instance": {
+      "term": "Process Instance",
+      "definition": "Một lượt thực thi runtime của process definition với trạng thái, variable và business key riêng."
+    },
+    "tasklist": {
+      "term": "Tasklist",
+      "definition": "Ứng dụng web Camunda 7 để tìm, claim và hoàn thành human task."
+    },
+    "cockpit": {
+      "term": "Cockpit",
+      "definition": "Ứng dụng web vận hành Camunda 7 để kiểm tra definition, instance, failed job và incident."
+    },
+    "admin": {
+      "term": "Admin",
+      "definition": "Ứng dụng web Camunda 7 để quản trị identity, group, tenant và authorization."
+    },
+    "token": {
+      "term": "Token",
+      "definition": "Ẩn dụ học tập cho vị trí hoặc các vị trí thực thi hiện tại trong BPMN process."
+    },
+    "user-task": {
+      "term": "User Task",
+      "definition": "BPMN activity chờ một người claim hoặc hoàn thành công việc."
+    },
+    "service-task": {
+      "term": "Service Task",
+      "definition": "BPMN activity biểu diễn công việc tự động bằng delegation code, External Task, connector hoặc cơ chế được hỗ trợ khác."
+    },
+    "external-task": {
+      "term": "External Task",
+      "definition": "Work item Camunda 7 được worker ngoài process fetch và lock qua engine API."
+    },
+    "job-executor": {
+      "term": "Job Executor",
+      "definition": "Thành phần Camunda 7 lấy và chạy asynchronous job như timer và async continuation."
+    },
+    "incident": {
+      "term": "Incident",
+      "definition": "Lỗi thực thi process được ghi nhận và cần operator xử lý, thường sau khi retry giảm về 0."
+    },
+    "dmn": {
+      "term": "DMN",
+      "definition": "Decision Model and Notation, dùng để biểu diễn và đánh giá business decision như cấp phê duyệt."
+    }
+  }
+}

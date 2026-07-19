@@ -1,0 +1,15 @@
+id: module-02
+slug: bpmn-foundation
+title: BPMN Foundation
+order: 2
+description: Choose events, activities, flows, pools, lanes, and subprocesses by meaning.
+unlock:
+  type: module_completed
+  module_id: module-01
+total_xp: 120
+lessons:
+  - lessons/lesson-02-01.md
+quizzes:
+  - quizzes/quiz-02-01.json
+labs:
+  - labs/lab-02-01.md

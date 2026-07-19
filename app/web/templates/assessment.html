@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Final Assessment · {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="assessment" aria-labelledby="final-title">
+    <p class="eyebrow">Camunda 7 final assessment · Pass 80%</p>
+    <h1 id="final-title">Final assessment</h1>
+    <p>Backend chấm 10 câu. Đáp án đúng không xuất hiện trong payload trước khi nộp.</p>
+
+    {% if result %}
+      <aside class="result-panel" aria-live="polite">
+        <h2>Lần {{ result.attempt_number }} · {{ result.score }}% · {% if result.passed %}Đạt{% else %}Chưa đạt{% endif %}</h2>
+        <p>Điểm tốt nhất: {{ result.best_score }}%</p>
+        <ul class="feedback-list">
+          {% for item in result.feedback %}
+            <li class="{% if item.correct %}is-correct{% else %}is-wrong{% endif %}">
+              <strong>{{ item.question_id }} · {% if item.correct %}Đúng{% else %}Đáp án {{ item.correct_answer }}{% endif %}</strong>
+              <p>{{ item.explanation }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      </aside>
+    {% endif %}
+
+    <form method="post" action="/learners/{{ learner_id }}/assessment/submit">
+      {% for question in assessment.questions %}
+        <fieldset>
+          <legend>{{ loop.index }}. {{ question.prompt }}</legend>
+          {% for option in question.options %}
+            <label class="choice">
+              <input type="radio" name="answer__{{ question.id }}" value="{{ option.id }}" required>
+              <span>{{ option.id }}. {{ option.text }}</span>
+            </label>
+          {% endfor %}
+        </fieldset>
+      {% endfor %}
+      <button type="submit">Nộp final assessment</button>
+    </form>
+
+    <section class="eligibility" aria-labelledby="eligibility-title">
+      <h2 id="eligibility-title">Certificate eligibility · {{ assessment.final_score }}%</h2>
+      <ul class="requirement-list">
+        {% for requirement in assessment.requirements %}
+          <li class="{% if requirement.passed %}is-correct{% else %}is-wrong{% endif %}">
+            <strong>{{ requirement.label }}</strong>
+            <span>{{ requirement.actual }} / {{ requirement.required }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <h3>Weighted components</h3>
+      <ul>
+        {% for component in assessment.components %}
+          <li>{{ component.label }}: {{ component.raw_score }}% × {{ component.weight }}% = {{ component.weighted_points }} điểm</li>
+        {% endfor %}
+      </ul>
+      <form method="post" action="/learners/{{ learner_id }}/certificates">
+        <button type="submit" {% if not assessment.eligible %}aria-describedby="certificate-blocked"{% endif %}>Yêu cầu certificate</button>
+        {% if not assessment.eligible %}<p id="certificate-blocked">Backend sẽ từ chối cho tới khi mọi requirement đều đạt.</p>{% endif %}
+      </form>
+    </section>
+  </section>
+{% endblock %}

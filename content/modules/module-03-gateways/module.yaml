@@ -1,0 +1,20 @@
+id: module-03
+slug: gateways
+title: Gateways
+order: 3
+description: Control branching and joining with explicit BPMN gateway semantics.
+unlock:
+  type: module_completed
+  module_id: module-02
+total_xp: 300
+lessons:
+  - lessons/lesson-03-01.md
+  - lessons/lesson-03-02.md
+  - lessons/lesson-03-03.md
+  - lessons/lesson-03-04.md
+  - lessons/lesson-03-05.md
+quizzes:
+  - quizzes/quiz-03-01.json
+labs:
+  - labs/lab-03-01.md
+  - labs/lab-03-02.md

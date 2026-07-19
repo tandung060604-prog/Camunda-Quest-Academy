@@ -1,0 +1,19 @@
+id: module-08
+slug: jobs-errors-incidents
+title: Jobs, Errors, and Incidents
+order: 8
+description: Operate asynchronous work with clear business-error, technical-failure, retry, and incident semantics.
+unlock:
+  type: module_completed
+  module_id: module-07
+total_xp: 200
+lessons:
+  - lessons/lesson-08-01.md
+  - lessons/lesson-08-02.md
+  - lessons/lesson-08-03.md
+  - lessons/lesson-08-04.md
+  - lessons/lesson-08-05.md
+quizzes:
+  - quizzes/quiz-08-01.json
+labs:
+  - labs/lab-08-01.md

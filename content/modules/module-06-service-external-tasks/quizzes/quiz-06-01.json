@@ -1,0 +1,224 @@
+{
+  "id": "quiz-06-01",
+  "lesson_id": "lesson-06-05",
+  "title": "Service Tasks and External Tasks Check",
+  "passing_score": 80,
+  "questions": [
+    {
+      "id": "question-06-01-01",
+      "type": "single_choice",
+      "prompt": "Where does a Java Delegate execute?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inside the Camunda engine application context"
+        },
+        {
+          "id": "b",
+          "text": "Inside this academy simulator"
+        },
+        {
+          "id": "c",
+          "text": "Inside Tasklist browser JavaScript"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "A Java Delegate is engine-side Java code.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "A Java Delegate is engine-side Java code.",
+        "similar_example": "Apply the same distinction to Service Tasks and External Tasks in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-06-01-02",
+      "type": "single_choice",
+      "prompt": "What identifies external task work for workers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A certificate code"
+        },
+        {
+          "id": "b",
+          "text": "A lane color"
+        },
+        {
+          "id": "c",
+          "text": "A stable topic name"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Workers subscribe to external task topics.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Workers subscribe to external task topics.",
+        "similar_example": "Apply the same distinction to Service Tasks and External Tasks in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-06-01-03",
+      "type": "single_choice",
+      "prompt": "Why must complete use the same worker ID?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The process key changes"
+        },
+        {
+          "id": "b",
+          "text": "The lock belongs to that worker"
+        },
+        {
+          "id": "c",
+          "text": "Cockpit requires a display name"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Camunda validates the worker that owns the task lock.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Camunda validates the worker that owns the task lock.",
+        "similar_example": "Apply the same distinction to Service Tasks and External Tasks in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-06-01-04",
+      "type": "single_choice",
+      "prompt": "When should a worker report BPMN error?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For a modeled business error with a matching catcher"
+        },
+        {
+          "id": "b",
+          "text": "After every successful completion"
+        },
+        {
+          "id": "c",
+          "text": "For every network timeout"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "BPMN error is part of modeled business control flow.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "BPMN error is part of modeled business control flow.",
+        "similar_example": "Apply the same distinction to Service Tasks and External Tasks in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-06-01-05",
+      "type": "single_choice",
+      "prompt": "What does external-task failure communicate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A new deployment"
+        },
+        {
+          "id": "b",
+          "text": "A successful business rejection"
+        },
+        {
+          "id": "c",
+          "text": "A technical problem plus retry behavior"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Failure keeps technical retry and incident semantics separate from business errors.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Failure keeps technical retry and incident semantics separate from business errors.",
+        "similar_example": "Apply the same distinction to Service Tasks and External Tasks in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-06-01-06",
+      "type": "single_choice",
+      "prompt": "Why is idempotency necessary?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A worker can never see a task twice"
+        },
+        {
+          "id": "b",
+          "text": "A task may be delivered again after retry or lock expiry"
+        },
+        {
+          "id": "c",
+          "text": "It changes FEEL syntax"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "External work must tolerate at-least-once execution scenarios.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "External work must tolerate at-least-once execution scenarios.",
+        "similar_example": "Apply the same distinction to Service Tasks and External Tasks in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-06-01-07",
+      "type": "single_choice",
+      "prompt": "What should lock duration reflect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Expected processing time with recovery margin"
+        },
+        {
+          "id": "b",
+          "text": "The BPMN diagram width"
+        },
+        {
+          "id": "c",
+          "text": "The learner XP total"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "A too-short lock can expire during valid work; a too-long lock delays recovery.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "A too-short lock can expire during valid work; a too-long lock delays recovery.",
+        "similar_example": "Apply the same distinction to Service Tasks and External Tasks in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-06-01-08",
+      "type": "single_choice",
+      "prompt": "What happens when retries reach zero after failure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The process definition undeploys"
+        },
+        {
+          "id": "b",
+          "text": "The task is silently successful"
+        },
+        {
+          "id": "c",
+          "text": "An incident can be created for operator resolution"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Exhausted technical retries surface an incident.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Exhausted technical retries surface an incident.",
+        "similar_example": "Apply the same distinction to Service Tasks and External Tasks in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    }
+  ]
+}

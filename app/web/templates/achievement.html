@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Achievement · {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel achievement-panel" aria-labelledby="achievement-title" role="status">
+    <p class="eyebrow">Tiến độ đã được lưu</p>
+    <h1 id="achievement-title">Hoàn thành bài học</h1>
+    {% if result.xp_awarded %}
+      <p class="achievement-xp">+{{ result.xp_awarded }} XP</p>
+    {% else %}
+      <p>Bài học này đã hoàn thành trước đó; XP không bị cộng lặp.</p>
+    {% endif %}
+    <p>Tổng: {{ result.total_xp }} XP · Level {{ result.level.number }} — {{ result.level.name }}</p>
+    {% if result.newly_unlocked_badges %}
+      <h2>Badge mới</h2>
+      <ul>
+        {% for badge in result.newly_unlocked_badges %}
+          <li><strong>{{ badge.title }}</strong> — {{ badge.description }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <div class="hero-actions">
+      <a class="primary-link" href="/learners/{{ learner_id }}/dashboard?locale={{ content_locale }}">Về dashboard</a>
+      <a href="/map?learner_id={{ learner_id }}&amp;locale={{ content_locale }}">Tiếp tục trên bản đồ</a>
+    </div>
+  </section>
+{% endblock %}

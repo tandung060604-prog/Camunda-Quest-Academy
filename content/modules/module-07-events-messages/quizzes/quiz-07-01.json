@@ -1,0 +1,224 @@
+{
+  "id": "quiz-07-01",
+  "lesson_id": "lesson-07-05",
+  "title": "Events and Messages Check",
+  "passing_score": 80,
+  "questions": [
+    {
+      "id": "question-07-01-01",
+      "type": "single_choice",
+      "prompt": "Which timer form represents a relative wait?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A candidate group"
+        },
+        {
+          "id": "b",
+          "text": "A message name"
+        },
+        {
+          "id": "c",
+          "text": "A duration"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "A duration such as PT48H measures relative time.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "A duration such as PT48H measures relative time.",
+        "similar_example": "Apply the same distinction to Events and Messages in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-07-01-02",
+      "type": "single_choice",
+      "prompt": "What must match a catching message event?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The lane name"
+        },
+        {
+          "id": "b",
+          "text": "The message name"
+        },
+        {
+          "id": "c",
+          "text": "The quiz ID"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Message subscriptions are identified by their modeled message name.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Message subscriptions are identified by their modeled message name.",
+        "similar_example": "Apply the same distinction to Events and Messages in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-07-01-03",
+      "type": "single_choice",
+      "prompt": "What narrows correlation to one business instance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A business key or explicit correlation data"
+        },
+        {
+          "id": "b",
+          "text": "The deployment filename only"
+        },
+        {
+          "id": "c",
+          "text": "A random process label"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Stable correlation data selects the intended waiting instance.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Stable correlation data selects the intended waiting instance.",
+        "similar_example": "Apply the same distinction to Events and Messages in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-07-01-04",
+      "type": "single_choice",
+      "prompt": "What does an interrupting boundary event do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deploys another process"
+        },
+        {
+          "id": "b",
+          "text": "Leaves the activity running in every case"
+        },
+        {
+          "id": "c",
+          "text": "Cancels the attached activity when triggered"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Interrupting boundary semantics stop the attached scope.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Interrupting boundary semantics stop the attached scope.",
+        "similar_example": "Apply the same distinction to Events and Messages in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-07-01-05",
+      "type": "single_choice",
+      "prompt": "What does a non-interrupting reminder do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Completes the activity"
+        },
+        {
+          "id": "b",
+          "text": "Starts another path while the activity continues"
+        },
+        {
+          "id": "c",
+          "text": "Deletes the timer"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Non-interrupting boundary events preserve the attached activity.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Non-interrupting boundary events preserve the attached activity.",
+        "similar_example": "Apply the same distinction to Events and Messages in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-07-01-06",
+      "type": "single_choice",
+      "prompt": "When is timeout a business outcome?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When the process explicitly models expected silence or SLA expiry"
+        },
+        {
+          "id": "b",
+          "text": "Never"
+        },
+        {
+          "id": "c",
+          "text": "Only when Java crashes"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Expected timeout belongs in BPMN control flow rather than technical incident handling.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Expected timeout belongs in BPMN control flow rather than technical incident handling.",
+        "similar_example": "Apply the same distinction to Events and Messages in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-07-01-07",
+      "type": "single_choice",
+      "prompt": "When does a message catch subscription exist?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only after Cockpit opens"
+        },
+        {
+          "id": "b",
+          "text": "Before deployment forever"
+        },
+        {
+          "id": "c",
+          "text": "When execution reaches the modeled waiting point"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Correlation succeeds only when an appropriate subscription exists.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Correlation succeeds only when an appropriate subscription exists.",
+        "similar_example": "Apply the same distinction to Events and Messages in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-07-01-08",
+      "type": "single_choice",
+      "prompt": "What is unsafe correlation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Using a stable business key"
+        },
+        {
+          "id": "b",
+          "text": "Using a non-unique key that can match several subscriptions"
+        },
+        {
+          "id": "c",
+          "text": "Using typed variables"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Ambiguous correlation can fail or target unintended executions.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Ambiguous correlation can fail or target unintended executions.",
+        "similar_example": "Apply the same distinction to Events and Messages in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Simulation Playground · {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="playground" aria-labelledby="playground-title">
+    <p class="eyebrow" data-i18n="playground_eyebrow">Công cụ nghiên cứu Camunda 7</p>
+    <h1 id="playground-title" data-i18n="playground_title">Phòng thí nghiệm mô phỏng</h1>
+    <aside class="simulation-warning" role="note">
+      <strong data-i18n="playground_warning">Simulation Mode — không phải Camunda Process Engine.</strong>
+      <p data-i18n="playground_boundary">Không có kết nối, deployment hay process instance thật. Simulation vẫn dùng được hoàn toàn local.</p>
+    </aside>
+
+    <section class="simulator-card" aria-labelledby="live-camunda-title">
+      <p class="eyebrow">Optional adapter · {{ camunda_health.status | upper }}</p>
+      <h2 id="live-camunda-title">Live Camunda 7 REST</h2>
+      <p{% if camunda_health.status == "disabled" %} data-i18n="live_disabled"{% endif %}>{{ camunda_health.message }}</p>
+      {% if camunda_health.engine_names %}
+        <p><strong>Process engines:</strong> {{ camunda_health.engine_names | join(", ") }}</p>
+      {% endif %}
+      <p>Simulation luôn khả dụng. Trạng thái JSON: <a href="/api/camunda/health"><code>/api/camunda/health</code></a>. Hướng dẫn: <code>{{ camunda_health.setup_documentation }}</code>.</p>
+    </section>
+
+    <section aria-labelledby="bpmn-trainer-title">
+      <h2 id="bpmn-trainer-title" data-i18n="bpmn_trainer">Bộ luyện ký hiệu BPMN động</h2>
+      <p data-i18n="bpmn_trainer_scope">Bộ luyện nhận diện ngữ nghĩa; đây không phải trình thiết kế BPMN hay bộ kiểm tra XML thực thi.</p>
+      <ul class="element-grid">
+        {% for element in trainer.elements %}
+          <li data-bpmn-copy="{{ element.id }}">
+            <svg viewBox="0 0 140 90" role="img" aria-label="{{ element.name }}">
+              {% if "circle" in element.svg_shape %}
+                <circle cx="70" cy="45" r="28"></circle>
+                {% if "bold" in element.svg_shape or "double" in element.svg_shape %}<circle cx="70" cy="45" r="23"></circle>{% endif %}
+              {% elif "diamond" in element.svg_shape %}
+                <polygon points="70,10 110,45 70,80 30,45"></polygon>
+                <text x="70" y="53" text-anchor="middle">{% if "plus" in element.svg_shape %}+{% else %}×{% endif %}</text>
+              {% elif "arrow" in element.svg_shape %}
+                <line x1="20" y1="45" x2="115" y2="45"></line><polyline points="100,32 118,45 100,58"></polyline>
+              {% else %}
+                <rect x="20" y="18" width="100" height="54" rx="10"></rect>
+              {% endif %}
+            </svg>
+            <h3 data-bpmn-name>{{ element.name }}</h3>
+            <p data-bpmn-use>{{ element.semantic_use }}</p>
+            <p class="common-mistake"><strong data-i18n="common_mistake">Lỗi thường gặp:</strong> <span data-bpmn-mistake>{{ element.common_mistake }}</span></p>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="bpmn-workshop" data-bpmn-workshop aria-labelledby="bpmn-workshop-title">
+      <div class="workshop-heading">
+        <div>
+          <p class="eyebrow" data-i18n="workshop_eyebrow">Milestone 11 · Thực hành có hướng dẫn</p>
+          <h2 id="bpmn-workshop-title" data-i18n="workshop_title">BPMN Workshop: dựng blueprint quy trình</h2>
+          <p data-i18n="workshop_intro">Thêm node, tạo Sequence Flow rồi gửi mô hình tới backend để kiểm tra cấu trúc và ngữ nghĩa.</p>
+        </div>
+        <span class="workshop-mode">LOCAL · SIMULATION</span>
+      </div>
+      <p class="workshop-boundary" data-i18n="workshop_boundary">Phạm vi một process trong một pool. Workshop không thực thi BPMN XML và không deploy lên Camunda 7.</p>
+
+      <div class="workshop-toolbar">
+        <div>
+          <h3 data-i18n="workshop_palette">Bảng ký hiệu</h3>
+          <div class="workshop-palette" data-workshop-palette>
+            <button type="button" data-workshop-add="start-event">Start Event</button>
+            <button type="button" data-workshop-add="user-task">User Task</button>
+            <button type="button" data-workshop-add="service-task">Service Task</button>
+            <button type="button" data-workshop-add="exclusive-gateway">Exclusive Gateway</button>
+            <button type="button" data-workshop-add="parallel-gateway">Parallel Gateway</button>
+            <button type="button" data-workshop-add="message-event">Message Catch Event</button>
+            <button type="button" data-workshop-add="end-event">End Event</button>
+          </div>
+        </div>
+        <div class="workshop-actions">
+          <button type="button" class="secondary-button" data-workshop-example data-i18n="workshop_example">Nạp ví dụ duyệt mua hàng</button>
+          <button type="button" class="secondary-button" data-workshop-clear data-i18n="workshop_clear">Xóa bản nháp</button>
+          <button type="button" data-workshop-validate data-sound="advance" data-i18n="workshop_validate">Kiểm định blueprint</button>
+        </div>
+      </div>
+
+      <div class="workshop-layout">
+        <section class="workshop-board" aria-labelledby="workshop-nodes-title">
+          <div class="workshop-section-heading">
+            <h3 id="workshop-nodes-title" data-i18n="workshop_nodes">Node trong process</h3>
+            <span data-workshop-node-count></span>
+          </div>
+          <ol class="workshop-node-list" data-workshop-nodes></ol>
+        </section>
+
+        <section class="workshop-connections" aria-labelledby="workshop-flows-title">
+          <div class="workshop-section-heading">
+            <h3 id="workshop-flows-title" data-i18n="workshop_flows">Sequence Flow</h3>
+            <span data-workshop-flow-count></span>
+          </div>
+          <form data-workshop-flow-form>
+            <label><span data-i18n="workshop_from">Từ node</span><select name="source_id" required></select></label>
+            <label><span data-i18n="workshop_to">Đến node</span><select name="target_id" required></select></label>
+            <label><span data-i18n="workshop_condition">Condition (nếu có)</span><input name="condition" maxlength="160" placeholder="approved == true"></label>
+            <label class="workshop-checkbox"><input type="checkbox" name="is_default"><span data-i18n="workshop_default">Default Flow</span></label>
+            <button type="submit" class="secondary-button" data-i18n="workshop_add_flow">Thêm Sequence Flow</button>
+          </form>
+          <ol class="workshop-flow-list" data-workshop-flows></ol>
+        </section>
+      </div>
+
+      <section class="workshop-result" data-workshop-result hidden tabindex="-1" aria-live="polite"></section>
+    </section>
+
+    <div class="simulator-grid">
+      <section class="simulator-card" aria-labelledby="juel-title">
+        <h2 id="juel-title">Limited Unified EL/JUEL-style</h2>
+        <p>Boolean conditions only; không gọi bean, method, property hay code.</p>
+        <form class="simulator-form" data-kind="expression" data-endpoint="/api/simulation/expressions/juel">
+          <label>Expression <input name="expression" value="${amount > 1000 && approved == true}" required></label>
+          <label>Variables JSON <textarea name="variables" rows="5">{"amount": 1500, "approved": true}</textarea></label>
+          <button type="submit">Evaluate JUEL subset</button>
+          <pre class="simulation-result" tabindex="-1" aria-live="polite"></pre>
+        </form>
+      </section>
+
+      <section class="simulator-card" aria-labelledby="feel-title">
+        <h2 id="feel-title">Limited FEEL</h2>
+        <p>DMN-oriented scalar comparisons and boolean operators only.</p>
+        <form class="simulator-form" data-kind="expression" data-endpoint="/api/simulation/expressions/feel">
+          <label>Expression <input name="expression" value="amount > 1000 and risk = &quot;LOW&quot;" required></label>
+          <label>Variables JSON <textarea name="variables" rows="5">{"amount": 1500, "risk": "LOW"}</textarea></label>
+          <button type="submit">Evaluate FEEL subset</button>
+          <pre class="simulation-result" tabindex="-1" aria-live="polite"></pre>
+        </form>
+      </section>
+
+      <section class="simulator-card" aria-labelledby="dmn-title">
+        <h2 id="dmn-title">DMN decision table</h2>
+        <p>FIRST, UNIQUE và COLLECT với exact/comparison/range/wildcard unary tests.</p>
+        <form class="simulator-form" data-kind="dmn" data-endpoint="/api/simulation/dmn/evaluate">
+          <label>Inputs JSON <textarea name="inputs" rows="4">{"amount": 1500, "risk": "LOW"}</textarea></label>
+          <label>Rules JSON <textarea name="rules" rows="10">[{"id":"auto-approve","conditions":{"amount":"<= 1000","risk":"LOW"},"output":{"decision":"approve"}},{"id":"manager-review","conditions":{"amount":"> 1000","risk":"-"},"output":{"decision":"review"}}]</textarea></label>
+          <label>Hit policy <select name="hit_policy"><option>FIRST</option><option>UNIQUE</option><option>COLLECT</option></select></label>
+          <button type="submit">Evaluate decision table</button>
+          <pre class="simulation-result" tabindex="-1" aria-live="polite"></pre>
+        </form>
+      </section>
+
+      <section class="simulator-card workflow-stage-card" aria-labelledby="workflow-title" data-workflow-lab>
+        <div class="workflow-stage-heading">
+          <div>
+            <p class="eyebrow" data-i18n="workflow_stage_eyebrow">Milestone 14 · Diễn Pháp Đài</p>
+            <h2 id="workflow-title" data-i18n="workflow_stage_title">Sân khấu token Smart Lab</h2>
+            <p data-i18n="workflow_stage_intro">Chạy một path cố định do backend tính toán, sau đó quan sát từng điểm chờ, quyết định, kết thúc hoặc incident.</p>
+          </div>
+          <span class="workshop-mode">LOCAL · SIMULATION</span>
+        </div>
+        <p class="workshop-boundary" data-i18n="workflow_stage_boundary">Token chỉ trình bày trace của Simulation Mode; không có process instance hoặc deployment thật.</p>
+        <form class="simulator-form workflow-scenario-form" data-kind="workflow" data-endpoint="/api/simulation/workflow/run">
+          <div class="workflow-scenario-grid">
+            <label>Request ID <input name="request_id" value="REQ-001" required></label>
+            <label>Amount <input name="amount" type="number" min="0" value="1500" required></label>
+            <label>Finance threshold <input name="finance_threshold" type="number" min="0" value="1000" required></label>
+            <label>Manager decision <select name="manager_approved"><option value="true">Approve</option><option value="false">Reject</option></select></label>
+            <label>Finance decision <select name="finance_approved"><option value="true">Approve</option><option value="false">Reject</option></select></label>
+            <label>Vendor outcome <select name="vendor_outcome"><option value="message_received">Message received</option><option value="timeout">Timeout</option></select></label>
+            <label>Persistence <select name="persistence_outcome"><option value="success">Success</option><option value="technical_failure">Technical failure</option></select></label>
+          </div>
+          <button type="submit" data-workflow-run data-sound="advance"><span data-i18n="workflow_stage_run">Khởi động luồng token</span></button>
+          <section class="workflow-stage" data-workflow-stage hidden aria-labelledby="workflow-trace-title">
+            <div class="workflow-stage-toolbar">
+              <div>
+                <p class="eyebrow" data-i18n="workflow_trace_label">Trace đã được backend xác nhận</p>
+                <h3 id="workflow-trace-title" data-workflow-status></h3>
+              </div>
+              <div class="workflow-playback-controls" role="group" aria-label="Token playback">
+                <button type="button" class="secondary-button" data-workflow-step data-i18n="workflow_step">Bước tiếp</button>
+                <button type="button" class="secondary-button" data-workflow-play data-i18n="workflow_play">Tự chạy</button>
+                <button type="button" class="secondary-button" data-workflow-pause data-i18n="workflow_pause">Tạm dừng</button>
+                <button type="button" class="secondary-button" data-workflow-replay data-i18n="workflow_replay">Phát lại</button>
+              </div>
+            </div>
+            <div class="workflow-stage-viewport" tabindex="0" data-workflow-viewport>
+              <ol class="workflow-token-path" data-workflow-trace></ol>
+            </div>
+            <div class="workflow-step-detail" data-workflow-detail role="status" aria-live="polite"></div>
+            <p class="workflow-step-counter" data-workflow-counter></p>
+          </section>
+          <details class="workflow-raw-result">
+            <summary data-i18n="workflow_raw_result">Xem JSON trace</summary>
+            <pre class="simulation-result" tabindex="-1" aria-live="polite"></pre>
+          </details>
+        </form>
+      </section>
+
+      <section class="simulator-card" aria-labelledby="incident-title">
+        <h2 id="incident-title">Incident scenarios</h2>
+        <p>Phân biệt technical incident với modeled business outcome.</p>
+        <form class="simulator-form" data-kind="incident" data-endpoint="/api/simulation/incidents/run">
+          <label>Scenario <select name="scenario"><option value="failed_job">Failed job</option><option value="external_task_retries_exhausted">External task retries exhausted</option><option value="bpmn_error">BPMN error</option><option value="business_rejection">Business rejection</option></select></label>
+          <label>Action <select name="action"><option>inspect</option><option>retry</option><option>resolve</option></select></label>
+          <button type="submit">Run incident scenario</button>
+          <pre class="simulation-result" tabindex="-1" aria-live="polite"></pre>
+        </form>
+      </section>
+    </div>
+
+    <noscript><p class="form-error">JavaScript enhancement is disabled. The semantic BPMN trainer remains available; JSON tools can be called from <a href="/api/docs">API docs</a>.</p></noscript>
+  </section>
+  <script src="{{ url_for('static', path='/js/simulator.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,224 @@
+{
+  "id": "quiz-10-01",
+  "lesson_id": "lesson-10-04",
+  "title": "Integration Check",
+  "passing_score": 80,
+  "questions": [
+    {
+      "id": "question-10-01-01",
+      "type": "single_choice",
+      "prompt": "What URL should configuration contain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A deployment filename"
+        },
+        {
+          "id": "b",
+          "text": "A user-supplied arbitrary callback URL"
+        },
+        {
+          "id": "c",
+          "text": "The engine-rest base URL"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "The adapter appends fixed REST resource paths to the configured base.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "The adapter appends fixed REST resource paths to the configured base.",
+        "similar_example": "Apply the same distinction to Integration in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-10-01-02",
+      "type": "single_choice",
+      "prompt": "What does GET /engine verify?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A process was deployed"
+        },
+        {
+          "id": "b",
+          "text": "Available process engine names and REST reachability"
+        },
+        {
+          "id": "c",
+          "text": "A certificate is official"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Engine-list health proves a real REST response, not deployment success.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Engine-list health proves a real REST response, not deployment success.",
+        "similar_example": "Apply the same distinction to Integration in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-10-01-03",
+      "type": "single_choice",
+      "prompt": "How is deployment sent to Camunda 7 REST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As multipart form data with resources"
+        },
+        {
+          "id": "b",
+          "text": "As a SQLite row only"
+        },
+        {
+          "id": "c",
+          "text": "As a CSS file"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "The deployment/create resource consumes multipart deployment data.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "The deployment/create resource consumes multipart deployment data.",
+        "similar_example": "Apply the same distinction to Integration in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-10-01-04",
+      "type": "single_choice",
+      "prompt": "How should a process be started by stable key?",
+      "options": [
+        {
+          "id": "a",
+          "text": "POST /certificate"
+        },
+        {
+          "id": "b",
+          "text": "GET /tasklist/start"
+        },
+        {
+          "id": "c",
+          "text": "POST process-definition/key/{key}/start"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Camunda provides a start-by-definition-key REST resource.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Camunda provides a start-by-definition-key REST resource.",
+        "similar_example": "Apply the same distinction to Integration in Smart Lab Purchase Approval."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-10-01-05",
+      "type": "single_choice",
+      "prompt": "What identifies fetch-and-lock ownership?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The learner avatar"
+        },
+        {
+          "id": "b",
+          "text": "The worker ID"
+        },
+        {
+          "id": "c",
+          "text": "The message name only"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "The same worker ID owns and completes the task lock.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "The same worker ID owns and completes the task lock.",
+        "similar_example": "Apply the same distinction to Integration in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-10-01-06",
+      "type": "single_choice",
+      "prompt": "Where should a Basic password appear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only in protected configuration and the outbound Authorization header"
+        },
+        {
+          "id": "b",
+          "text": "In a template"
+        },
+        {
+          "id": "c",
+          "text": "In the URL"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Secrets must not be persisted, logged, or rendered.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Secrets must not be persisted, logged, or rendered.",
+        "similar_example": "Apply the same distinction to Integration in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-10-01-07",
+      "type": "single_choice",
+      "prompt": "Why reject redirects?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To change BPMN semantics"
+        },
+        {
+          "id": "b",
+          "text": "To improve quiz scoring"
+        },
+        {
+          "id": "c",
+          "text": "To keep credentials and operations on the configured endpoint"
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": "Following redirects could send authorization or mutations elsewhere.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Following redirects could send authorization or mutations elsewhere.",
+        "similar_example": "Apply the same distinction to Integration in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-10-01-08",
+      "type": "single_choice",
+      "prompt": "What must a connection error report?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A fake deployment ID"
+        },
+        {
+          "id": "b",
+          "text": "A real failure without simulated success"
+        },
+        {
+          "id": "c",
+          "text": "The configured password"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Live failures stay distinct while Simulation remains available.",
+      "feedback": {
+        "misconception": "That choice uses a different Camunda 7 semantic boundary.",
+        "conceptual_hint": "Live failures stay distinct while Simulation remains available.",
+        "similar_example": "Apply the same distinction to Integration in Smart Lab Purchase Approval."
+      },
+      "difficulty": "medium"
+    }
+  ]
+}

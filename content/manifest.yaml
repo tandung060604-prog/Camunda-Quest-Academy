@@ -1,0 +1,19 @@
+version: 1
+modules:
+  - modules/module-00-orientation
+  - modules/module-01-process-foundation
+  - modules/module-02-bpmn-foundation
+  - modules/module-03-gateways
+  - modules/module-04-variables-expressions
+  - modules/module-05-human-tasks-forms
+  - modules/module-06-service-external-tasks
+  - modules/module-07-events-messages
+  - modules/module-08-jobs-errors-incidents
+  - modules/module-09-dmn
+  - modules/module-10-integration
+  - modules/module-11-testing-production
+glossary: glossary/terms.json
+locales:
+  vi:
+    path: locales/vi.json
+    complete: true
