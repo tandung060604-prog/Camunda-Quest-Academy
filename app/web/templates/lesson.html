@@ -56,6 +56,7 @@
             <a href="/onboarding">{% if content_locale == "vi" %}Tạo hồ sơ{% else %}Create profile{% endif %}</a>
           {% endif %}
         </aside>
+        {% if region %}{% include "region_checklist.html" %}{% endif %}
       </div>
     </div>
   </article>

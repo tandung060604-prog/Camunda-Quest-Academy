@@ -84,6 +84,14 @@ class QuestRead(BaseModel):
     completed: bool
 
 
+class RegionTaskRead(BaseModel):
+    id: str
+    kind: str
+    title: str
+    completed: bool
+    action_url: str
+
+
 class LearnerModuleRead(BaseModel):
     id: str
     slug: str
@@ -94,9 +102,16 @@ class LearnerModuleRead(BaseModel):
     locked: bool
     lock_reason: str | None
     lesson_count: int
+    quiz_count: int
+    lab_count: int
     first_lesson_slug: str | None
+    completed_parts: int
+    total_parts: int
     progress_percent: int
     completed: bool
+    tasks: list[RegionTaskRead]
+    next_action_url: str | None = None
+    next_action_label: str | None = None
 
 
 class LearningMapOverviewRead(BaseModel):

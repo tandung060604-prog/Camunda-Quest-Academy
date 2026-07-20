@@ -25,6 +25,9 @@ def test_app(database: Database) -> Iterator[FastAPI]:
         with database.session_factory() as session:
             yield session
 
+    original_database = app.state.database
+    app.state.database = database
     app.dependency_overrides[get_session] = override_session
     yield app
     app.dependency_overrides.clear()
+    app.state.database = original_database

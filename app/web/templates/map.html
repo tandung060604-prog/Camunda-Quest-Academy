@@ -143,12 +143,16 @@
             </div>
             <h2 data-module-title="{{ module.id }}">{{ module.title }}</h2>
             <p>{{ module.description }}</p>
-            <p class="region-volume">{{ module.lesson_count }} {% if content_locale == "vi" %}bài{% else %}lessons{% endif %} · {{ module.total_xp }} XP</p>
+            <p class="region-volume">{{ module.lesson_count }} {% if content_locale == "vi" %}bài{% else %}lessons{% endif %} · {{ module.quiz_count }} quiz · {{ module.lab_count }} lab · {{ module.total_xp }} XP</p>
             {% if learner_id %}
               <div class="progress-track" role="progressbar" aria-label="{% if content_locale == 'vi' %}Tiến độ{% else %}Progress{% endif %} {{ module.title }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ module.progress_percent }}">
                 <span style="width: {{ module.progress_percent }}%"></span>
               </div>
               <p class="region-progress-copy">{{ module.progress_percent }}%{% if module.completed %} · {% if content_locale == "vi" %}Đã tinh thông{% else %}Mastered{% endif %}{% endif %}</p>
+              <details class="region-task-details"{% if is_map_current %} open{% endif %}>
+                <summary>{% if content_locale == "vi" %}Xem {{ module.total_parts }} việc cần làm{% else %}View {{ module.total_parts }} required tasks{% endif %}</summary>
+                {% with region=module %}{% include "region_checklist.html" %}{% endwith %}
+              </details>
             {% endif %}
             {% if module.locked %}
               <span class="lock-state">{{ module.lock_reason }}</span>

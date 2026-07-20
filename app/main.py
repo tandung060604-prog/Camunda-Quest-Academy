@@ -9,6 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 
 from app.api.routes.assessments import router as assessments_router
+from app.api.routes.admin import router as admin_router
 from app.api.routes.capstone import router as capstone_router
 from app.api.routes.camunda import router as camunda_router
 from app.api.routes.certificates import router as certificates_router
@@ -25,6 +26,8 @@ from app.core.errors import (
     request_validation_error_handler,
 )
 from app.web.routes.assessments import router as assessment_page_router
+from app.web.routes.admin import router as admin_page_router
+from app.web.routes.auth import router as auth_page_router
 from app.web.routes.capstone import router as capstone_page_router
 from app.web.routes.certificates import router as certificates_page_router
 from app.web.routes.curriculum import router as curriculum_page_router
@@ -32,6 +35,7 @@ from app.web.routes.gamification import router as gamification_page_router
 from app.web.routes.home import router as home_router
 from app.web.routes.learners import router as learners_router
 from app.web.routes.simulation import router as simulation_page_router
+from app.web.auth_context import LocalAuthenticationMiddleware
 
 
 def create_app() -> FastAPI:
@@ -54,6 +58,12 @@ def create_app() -> FastAPI:
         redoc_url=None,
         lifespan=lifespan,
     )
+    application.state.database = database
+    application.add_middleware(
+        LocalAuthenticationMiddleware,
+        database=database,
+        settings=settings,
+    )
     application.add_exception_handler(AppError, app_error_handler)
     application.add_exception_handler(
         RequestValidationError,
@@ -67,6 +77,8 @@ def create_app() -> FastAPI:
         name="static",
     )
     application.include_router(home_router)
+    application.include_router(auth_page_router)
+    application.include_router(admin_page_router)
     application.include_router(learners_router)
     application.include_router(curriculum_page_router)
     application.include_router(assessment_page_router)
@@ -75,6 +87,7 @@ def create_app() -> FastAPI:
     application.include_router(certificates_page_router)
     application.include_router(simulation_page_router)
     application.include_router(health_router)
+    application.include_router(admin_router)
     application.include_router(profiles_router)
     application.include_router(curriculum_router)
     application.include_router(assessments_router)

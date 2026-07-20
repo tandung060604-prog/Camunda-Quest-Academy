@@ -8,7 +8,7 @@
 
 ## In scope
 
-- Local learner profile without mandatory authentication.
+- Local learner profile with local username/password login and signed sessions.
 - Twelve learning regions.
 - Lessons, quizzes, labs, boss challenges, and a capstone.
 - XP, levels, badges, quests, streak, and skill tree.
@@ -21,12 +21,14 @@
 - Final assessment.
 - PDF course-completion certificate.
 - Local certificate verification.
+- Protected local administrator dashboard, private XP leaderboard, and learner
+  activity statistics.
 - Optional Camunda 7 `engine-rest` health check and adapter.
 
 ## Out of scope for MVP
 
 - Multiplayer.
-- Public leaderboard.
+- Public leaderboard; rankings remain visible only to a local administrator.
 - Cloud account.
 - Payment.
 - Social login.
@@ -49,7 +51,8 @@
 ## Core acceptance journey
 
 ```text
-Create profile
+Create account and profile
+→ Log in
 → Complete orientation
 → Pass BPMN quiz
 → Complete BPMN lab

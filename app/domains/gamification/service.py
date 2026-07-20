@@ -36,6 +36,7 @@ from app.domains.gamification.schemas import (
     LessonProgressRead,
     LevelRead,
     QuestRead,
+    RegionTaskRead,
 )
 from app.domains.profiles.errors import ProfileNotFoundError
 from app.domains.profiles.models import (
@@ -335,12 +336,53 @@ class GamificationService:
         self, learner_id: str, locale: str = "en"
     ) -> list[LearnerModuleRead]:
         self._require_learner(learner_id)
-        return [
+        modules = [
             self._module_read(learner_id, module, locale)
             for module in sorted(
                 self.curriculum.catalog.modules.values(), key=lambda item: item.order
             )
         ]
+        for index, module in enumerate(modules):
+            if not module.completed:
+                continue
+            next_region = next(
+                (
+                    candidate
+                    for candidate in modules[index + 1 :]
+                    if not candidate.locked and not candidate.completed
+                ),
+                None,
+            )
+            if next_region is not None:
+                module.next_action_url = next_region.next_action_url
+                module.next_action_label = (
+                    f"Mở ải tiếp theo: {next_region.title}"
+                    if locale == "vi"
+                    else f"Open the next region: {next_region.title}"
+                )
+            elif index == len(modules) - 1:
+                module.next_action_url = f"/learners/{learner_id}/capstone"
+                module.next_action_label = (
+                    "Bắt đầu capstone Smart Lab"
+                    if locale == "vi"
+                    else "Begin the Smart Lab capstone"
+                )
+        return modules
+
+    def region_for_lesson(
+        self,
+        learner_id: str,
+        lesson_id: str,
+        locale: str = "en",
+    ) -> LearnerModuleRead:
+        lesson = self.curriculum.catalog.lessons.get(lesson_id)
+        if lesson is None:
+            raise CurriculumNotFoundError("lesson", lesson_id)
+        return next(
+            module
+            for module in self.learning_map(learner_id, locale)
+            if module.id == lesson.metadata.module_id
+        )
 
     def learning_map_overview(
         self, learner_id: str, locale: str = "en"
@@ -471,6 +513,8 @@ class GamificationService:
         lesson = self.curriculum.catalog.lessons.get(lesson_id)
         if lesson is None:
             raise CurriculumNotFoundError("lesson", lesson_id)
+        if self.repository.is_admin_learner(learner_id):
+            return
         module = self.curriculum.catalog.modules[lesson.metadata.module_id]
         if module.unlock.type == "module_completed" and module.unlock.module_id:
             if not self.module_completed(learner_id, module.unlock.module_id):
@@ -501,22 +545,74 @@ class GamificationService:
         self, learner_id: str, module: ModuleDefinition, locale: str = "en"
     ) -> LearnerModuleRead:
         lesson_ids, quiz_ids, lab_ids = self._module_assessments(module.id)
-        completed_parts = sum(
-            (progress := self.repository.lesson_progress(learner_id, lesson_id))
-            is not None
-            and progress.status == "completed"
-            for lesson_id in lesson_ids
+        tasks: list[RegionTaskRead] = []
+        required_lessons = sorted(
+            (
+                lesson
+                for lesson in self.curriculum.catalog.lessons.values()
+                if lesson.metadata.id in lesson_ids
+            ),
+            key=lambda item: item.metadata.order,
         )
-        completed_parts += sum(
-            self.repository.has_passed_quiz(learner_id, item) for item in quiz_ids
-        )
-        completed_parts += sum(
-            self.repository.has_passed_lab(learner_id, item) for item in lab_ids
-        )
-        total_parts = len(lesson_ids) + len(quiz_ids) + len(lab_ids)
+        for lesson in required_lessons:
+            progress = self.repository.lesson_progress(
+                learner_id, lesson.metadata.id
+            )
+            tasks.append(
+                RegionTaskRead(
+                    id=lesson.metadata.id,
+                    kind="lesson",
+                    title=self.curriculum.lesson(lesson.metadata.slug, locale).title,
+                    completed=progress is not None and progress.status == "completed",
+                    action_url=(
+                        f"/lessons/{lesson.metadata.slug}?learner_id={learner_id}"
+                        f"&locale={locale}"
+                    ),
+                )
+            )
+            for quiz in self.curriculum.catalog.quizzes.values():
+                if quiz.id not in quiz_ids or quiz.lesson_id != lesson.metadata.id:
+                    continue
+                tasks.append(
+                    RegionTaskRead(
+                        id=quiz.id,
+                        kind="quiz",
+                        title=self.curriculum.quiz(quiz.id, locale).title,
+                        completed=self.repository.has_passed_quiz(
+                            learner_id, quiz.id
+                        ),
+                        action_url=(
+                            f"/learners/{learner_id}/quizzes/{quiz.id}"
+                            f"?locale={locale}"
+                        ),
+                    )
+                )
+            for lab in self.curriculum.catalog.labs.values():
+                if (
+                    lab.metadata.id not in lab_ids
+                    or lab.metadata.lesson_id != lesson.metadata.id
+                ):
+                    continue
+                tasks.append(
+                    RegionTaskRead(
+                        id=lab.metadata.id,
+                        kind="lab",
+                        title=self.curriculum.lab(lab.metadata.id, locale).title,
+                        completed=self.repository.has_passed_lab(
+                            learner_id, lab.metadata.id
+                        ),
+                        action_url=(
+                            f"/learners/{learner_id}/labs/{lab.metadata.id}"
+                            f"?locale={locale}"
+                        ),
+                    )
+                )
+        completed_parts = sum(task.completed for task in tasks)
+        total_parts = len(tasks)
         completed = total_parts > 0 and completed_parts == total_parts
         locked = (
-            module.unlock.type == "module_completed"
+            not self.repository.is_admin_learner(learner_id)
+            and module.unlock.type == "module_completed"
             and module.unlock.module_id is not None
             and not self.module_completed(learner_id, module.unlock.module_id)
         )
@@ -547,11 +643,37 @@ class GamificationService:
                 else None
             ),
             lesson_count=len(lesson_ids),
+            quiz_count=len(quiz_ids),
+            lab_count=len(lab_ids),
             first_lesson_slug=first_lesson.metadata.slug if first_lesson else None,
+            completed_parts=completed_parts,
+            total_parts=total_parts,
             progress_percent=round(completed_parts * 100 / total_parts)
             if total_parts
             else 0,
             completed=completed,
+            tasks=tasks,
+            next_action_url=(
+                next((task.action_url for task in tasks if not task.completed), None)
+                if not locked
+                else None
+            ),
+            next_action_label=(
+                next(
+                    (
+                        (
+                            f"Tiếp theo: {task.title}"
+                            if locale == "vi"
+                            else f"Next: {task.title}"
+                        )
+                        for task in tasks
+                        if not task.completed
+                    ),
+                    None,
+                )
+                if not locked
+                else None
+            ),
         )
 
     def _unlock_eligible_badges(self, learner_id: str) -> list[BadgeRead]:

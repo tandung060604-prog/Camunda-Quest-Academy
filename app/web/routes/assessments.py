@@ -53,6 +53,9 @@ def _quiz_context(
         {
             "quiz": quiz,
             "history": service.quiz_history(learner_id, quiz_id),
+            "region": GamificationService(
+                service.session, service.curriculum
+            ).region_for_lesson(learner_id, quiz.lesson_id, locale),
             "result": None,
             "error": None,
         }
@@ -76,6 +79,9 @@ def _lab_context(
         {
             "lab": lab,
             "history": service.lab_history(learner_id, lab_id),
+            "region": GamificationService(
+                service.session, service.curriculum
+            ).region_for_lesson(learner_id, lab.lesson_id, locale),
             "result": None,
             "hint": None,
             "submission_json": "{}",
@@ -131,6 +137,13 @@ async def submit_quiz_page(
             locale,
         )
         context["history"] = service.quiz_history(learner_id, quiz_id)
+        context["region"] = GamificationService(
+            session, curriculum
+        ).region_for_lesson(
+            learner_id,
+            curriculum.catalog.quizzes[quiz_id].lesson_id,
+            locale,
+        )
         status_code = 200
     except AssessmentValidationError as error:
         context["error"] = error.message
@@ -190,6 +203,13 @@ async def submit_lab_page(
             locale,
         )
         context["history"] = service.lab_history(learner_id, lab_id)
+        context["region"] = GamificationService(
+            session, curriculum
+        ).region_for_lesson(
+            learner_id,
+            curriculum.catalog.labs[lab_id].metadata.lesson_id,
+            locale,
+        )
         status_code = 200
     except (JSONDecodeError, ValueError):
         context["error"] = "Submission must be one valid JSON object."

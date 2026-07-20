@@ -4,6 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.domains.assessments.models import LabAttempt, QuizAttempt, XpAward
+from app.domains.auth.models import AuthAccount
 from app.domains.profiles.models import (
     ActivityEvent,
     Badge,
@@ -20,6 +21,17 @@ class GamificationRepository:
 
     def learner(self, learner_id: str) -> LearnerProfile | None:
         return self.session.get(LearnerProfile, learner_id)
+
+    def is_admin_learner(self, learner_id: str) -> bool:
+        return (
+            self.session.scalar(
+                select(AuthAccount.id).where(
+                    AuthAccount.learner_id == learner_id,
+                    AuthAccount.role == "admin",
+                )
+            )
+            is not None
+        )
 
     def stats(self, learner_id: str) -> LearnerStats | None:
         return self.session.get(LearnerStats, learner_id)

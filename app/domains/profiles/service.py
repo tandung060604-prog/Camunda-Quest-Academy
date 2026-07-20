@@ -77,6 +77,26 @@ class ProfileService:
         self.repository = ProfileRepository(session)
 
     def create(self, payload: LearnerProfileCreate) -> LearnerProfile:
+        try:
+            profile = self.create_pending(payload)
+            self.session.commit()
+        except IntegrityError as error:
+            self.session.rollback()
+            raise ProfileConflictError() from error
+        except SQLAlchemyError as error:
+            self.session.rollback()
+            raise ProfilePersistenceError() from error
+        except Exception:
+            self.session.rollback()
+            raise
+        return profile
+
+    def create_pending(self, payload: LearnerProfileCreate) -> LearnerProfile:
+        """Add a profile and its required child rows without committing.
+
+        Account registration uses this boundary so the profile, initial stats,
+        creation event, and login account share one transaction.
+        """
         profile = LearnerProfile(
             id=str(uuid4()),
             display_name=_normalize_display_name(payload.display_name),
@@ -89,21 +109,10 @@ class ProfileService:
             event_type="profile_created",
             payload_json=json.dumps({"avatar": profile.avatar}),
         )
-        try:
-            self.repository.add_profile(profile)
-            self.session.flush()
-            self.repository.add_stats(stats)
-            self.repository.add_activity(activity)
-            self.session.commit()
-        except IntegrityError as error:
-            self.session.rollback()
-            raise ProfileConflictError() from error
-        except SQLAlchemyError as error:
-            self.session.rollback()
-            raise ProfilePersistenceError() from error
-        except Exception:
-            self.session.rollback()
-            raise
+        self.repository.add_profile(profile)
+        self.session.flush()
+        self.repository.add_stats(stats)
+        self.repository.add_activity(activity)
         return profile
 
     def get(self, learner_id: str) -> LearnerProfile:

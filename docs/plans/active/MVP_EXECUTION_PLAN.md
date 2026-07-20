@@ -564,6 +564,7 @@ python -m app.scripts.smoke_test
 - [x] Milestone 15
 - [x] Milestone 16
 - [x] Milestone 17
+- [x] Milestone 18
 
 ---
 
@@ -682,8 +683,8 @@ full BPMN Modeler replacement and does not execute or deploy a process.
 - Milestone 15 — Academic scroll lesson experience.
 - Milestone 16 — Learner sanctuary and earned artifacts.
 - Milestone 17 — Contextual audio and performance controls.
-- Milestone 18 — Learner export/import, multi-profile administration, and local
-  instructor insights.
+- Milestone 18 — Local accounts, explicit region completion, and instructor
+  insights.
 - Milestone 19 — Guarded optional Live Camunda 7 practice bridge.
 
 ### Milestone 12 — Fully bilingual curriculum
@@ -984,3 +985,87 @@ Completed on 2026-07-19.
   fallback, reduced motion, and low-effects paths show them immediately.
 - Ruff, MyPy for 94 source files, 66 tests, complete bilingual content
   validation, and the full process-level smoke journey passed.
+
+## Milestone 18 — Local accounts, explicit region completion, and instructor insights
+
+### Status
+
+Completed on 2026-07-20.
+
+### Milestone dependency rationale
+
+No new package is required. Password derivation uses the standard-library
+`hashlib.scrypt`, session tokens use `secrets`, JSON, HMAC-SHA256, and bounded
+expiry timestamps, and the existing FastAPI response/cookie APIs provide the
+local login flow. SQLAlchemy, Jinja2, SQLite, and the existing curriculum and
+gamification services are sufficient for account persistence, administration,
+leaderboard projections, and learner statistics.
+
+### Implementation
+
+- Add local username/password accounts linked one-to-one with learner profiles.
+- Keep password hashes and signed HTTP-only session cookies server-owned; never
+  persist or return plaintext credentials.
+- Make onboarding create the learner profile, initial statistics, and learner
+  account atomically, then sign the learner in.
+- Add login/logout and retain the signed-in learner context across shared
+  navigation.
+- Show an authoritative checklist for every learning region: required lessons,
+  linked quizzes, and required labs, with pass/completion state and the next
+  incomplete action.
+- After a region becomes mastered, present the newly unlocked next region as
+  the primary continuation action.
+- Add a command for creating or updating a local administrator account. The
+  administrator has its own learner profile and may open all curriculum regions
+  while scores and completion evidence remain backend-calculated.
+- Add a protected admin dashboard with aggregate learner statistics and an
+  XP-ranked leaderboard derived from persisted records.
+
+### Acceptance criteria
+
+- A newly registered learner can log out, log in again, and recover the same
+  profile and learning progress.
+- Duplicate usernames, invalid credentials, expired/tampered cookies, and
+  non-admin access to administration use stable errors or safe redirects.
+- Every available region explains exactly which lessons, quizzes, and labs are
+  required and which item should be completed next.
+- Passing the final missing requirement immediately marks the region mastered
+  and offers the first action in the next unlocked region.
+- The local administrator can study every lesson without making locked content
+  available to ordinary learners.
+- The admin dashboard reports user counts, attempt/pass statistics, total XP,
+  completed regions, recent activity, and a deterministic leaderboard.
+- Existing Simulation Mode behavior remains the default and Live Camunda 7
+  remains optional and disabled unless configured.
+- Targeted auth, progression, admin, and page tests pass before the complete
+  repository validation and process smoke journey.
+
+### Completion evidence
+
+- New onboarding creates the learner profile, initial statistics, creation
+  activity, and scrypt-backed local account in one transaction, then sets a
+  bounded signed HTTP-only session cookie.
+- Logout/login restores the same learner ID and profile. A signed-in profile
+  editing page persists display name, email, and avatar changes to SQLite.
+- Tampered cookies are treated as signed out, duplicate usernames receive a
+  readable error, and learner accounts receive HTTP 403 from administrator
+  pages and JSON endpoints.
+- Every region exposes an ordered server-owned checklist of required lessons,
+  linked quizzes, and required labs. The next incomplete task is explicit; a
+  mastered region links directly to the next unlocked region.
+- The administrator account has its own learner profile and can open all twelve
+  regions without receiving synthetic completion, scores, XP, badges, or
+  mastery.
+- The protected admin dashboard reports profile/account totals, XP, completed
+  lessons and regions, quiz/lab attempt and pass rates, certificates, recent
+  activity, and a deterministic XP leaderboard.
+- In-app browser QA verified local admin login, all-region availability,
+  checklist presentation, responsive admin layout, compact account navigation,
+  and zero console errors.
+- `python -m ruff check .`: passed.
+- `python -m mypy app`: passed for 110 source files.
+- `python -m pytest`: 69 passed.
+- `python -m app.scripts.validate_content`: 12 modules, 45 lessons, 81 quiz
+  questions, 15 labs, and complete Vietnamese coverage passed.
+- `python -m app.scripts.smoke_test`: the complete local course-to-certificate
+  journey passed with the optional Live Camunda adapter disabled.

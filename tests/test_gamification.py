@@ -116,6 +116,13 @@ def test_completion_updates_level_badge_quests_and_unlocks(
     module_states = progress.json()["modules"]
     assert module_states[0]["completed"] is True
     assert module_states[0]["progress_percent"] == 100
+    assert module_states[0]["completed_parts"] == module_states[0]["total_parts"]
+    assert [task["kind"] for task in module_states[0]["tasks"]] == [
+        "lesson",
+        "quiz",
+        "lab",
+    ]
+    assert module_states[0]["next_action_label"].startswith("Open the next region")
     assert module_states[1]["locked"] is False
     assert module_states[2]["locked"] is True
 

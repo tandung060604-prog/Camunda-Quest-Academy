@@ -31,8 +31,22 @@
         <span><strong>{{ app_name }}</strong><small data-i18n="academy_subtitle">Đạo viện Điều phối Quy trình</small></span>
       </a>
       <nav class="main-nav" aria-label="Primary navigation">
-        <a href="/map" data-i18n="nav_map">Vân du Học đồ</a>
+        {% set principal = request.state.principal %}
+        <a href="/map{% if principal %}?learner_id={{ principal.learner_id }}{% endif %}" data-i18n="nav_map">Vân du Học đồ</a>
         <a href="/playground" data-i18n="nav_playground">Diễn Pháp Đài · BPMN</a>
+        {% if principal %}
+          <a href="/learners/{{ principal.learner_id }}/dashboard">Động phủ</a>
+          <details class="account-menu">
+            <summary>@{{ principal.username }}</summary>
+            <div>
+              <a href="/account/profile">Hồ sơ</a>
+              {% if principal.is_admin %}<a href="/admin">Quản trị</a>{% endif %}
+              <form class="nav-logout" method="post" action="/logout"><button type="submit">Đăng xuất</button></form>
+            </div>
+          </details>
+        {% else %}
+          <a href="/login">Đăng nhập</a>
+        {% endif %}
         <a href="/api/docs" data-i18n="nav_reference">Tàng Kinh Các API</a>
       </nav>
       <div class="experience-controls">

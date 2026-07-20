@@ -36,6 +36,9 @@ def complete_lesson_page(
     result = GamificationService(session, curriculum).complete_lesson(
         learner_id, lesson_id
     )
+    region = GamificationService(session, curriculum).region_for_lesson(
+        learner_id, lesson_id, locale
+    )
     return templates.TemplateResponse(
         request=request,
         name="achievement.html",
@@ -44,6 +47,7 @@ def complete_lesson_page(
             "operating_mode": settings.operating_mode,
             "learner_id": learner_id,
             "result": result,
+            "region": region,
             "content_locale": locale,
         },
     )

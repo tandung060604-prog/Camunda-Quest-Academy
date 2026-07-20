@@ -9,6 +9,7 @@ Browser
   │
   ├── Server-rendered HTML
   ├── Vanilla JavaScript requests
+  ├── Signed HTTP-only local session
   ▼
 FastAPI
   ├── Web routes
@@ -43,6 +44,7 @@ var/
 ## Data ownership
 
 - SQLite: profiles, attempts, progress, XP, badges, capstone, certificates.
+- SQLite: local accounts, password hashes, roles, and login timestamps.
 - Content files: lessons, quiz definitions, lab definitions, glossary.
 - Environment: optional integration configuration and certificate secret.
 
@@ -52,3 +54,6 @@ var/
 - Invalid content prevents seed/import and returns a readable report.
 - Certificate generation errors do not mark the certificate as issued.
 - Database writes use transactions.
+- Registration writes the account, learner profile, initial statistics, and
+  creation event atomically. Invalid or expired session cookies are treated as
+  signed-out state.

@@ -24,6 +24,33 @@
   15/15 glossary terms. Complete-pack validation rejects omissions, unknown IDs,
   and altered option IDs while canonical scoring remains unchanged.
 
+### ISSUE-003 — No self-service password recovery
+
+- Status: Open after Milestone 18.
+- Impact: A learner who forgets a local password cannot reset it from the login
+  page because the academy has no email service or cloud identity provider.
+- Reproduction: Open `/login` and inspect the available local account actions.
+- Workaround: From the repository root, activate `.venv` and run
+  `python -m app.scripts.reset_password --username <name>`. The command prompts
+  without terminal echo, preserves the linked profile, progress, and role, and
+  stores only a new scrypt hash.
+- Related plan: Milestone 18 — local accounts and instructor insights.
+- Resolution: Not planned for the local-only milestone.
+
+### ISSUE-004 — Pre-Milestone-18 profiles are not automatically claimable
+
+- Status: Open after Milestone 18.
+- Impact: Profiles created before local accounts existed have no username and
+  cannot be selected from the login page. Their data remains visible to the
+  local administrator as a `legacy` row and is not deleted.
+- Reproduction: Open `/admin` after upgrading an existing `var/app.db` that
+  already contained learner profiles.
+- Workaround: Create a new account through `/onboarding`. An explicit legacy
+  profile claiming workflow is deferred to the learner export/import milestone.
+- Related plan: Milestone 18 — local accounts and instructor insights.
+- Resolution: Deferred; automatic matching by display name or optional email
+  would be ambiguous and could attach the wrong progress history.
+
 ## Template
 
 ### ISSUE-XXX — Title

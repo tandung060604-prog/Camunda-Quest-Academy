@@ -1,6 +1,6 @@
 # Current State
 
-Last updated: 2026-07-19
+Last updated: 2026-07-20
 
 ## Working
 
@@ -17,6 +17,13 @@ Last updated: 2026-07-19
 - Targeted tests, Ruff lint, and the process-level smoke test pass.
 - SQLAlchemy initializes the SQLite schema under `var/app.db` with foreign keys enabled.
 - Learner profile create/get/patch APIs use stable errors and service-owned transactions.
+- Local learner registration now creates a username/password account, profile,
+  initial statistics, and creation activity atomically.
+- Passwords are stored only as salted standard-library scrypt hashes. Bounded
+  HMAC-signed HTTP-only cookies restore the same learner after logout/login,
+  and tampered cookies are rejected.
+- Signed-in learners can edit and persist display name, email, and avatar from
+  the account profile page; shared navigation retains their learner context.
 - Onboarding creates a local learner and redirects to a working learner dashboard.
 - Initial learner stats and profile activity are created atomically.
 - File-backed curriculum loading validates safe YAML/JSON paths, references, prerequisites, headings, XP totals, quiz options, locale-pack IDs, and declared translation completeness.
@@ -44,6 +51,10 @@ Last updated: 2026-07-19
 - Meaningful actions maintain a no-punishment daily streak.
 - Required lesson completion awards XP once and returns accessible achievement feedback.
 - Learner-aware map progress and content unlocks are enforced by backend completion rules.
+- Every learner-aware region now explains its complete gate with an ordered
+  checklist of required lessons, linked quizzes, and required labs. The next
+  incomplete task is explicit, and a mastered region links to the next newly
+  unlocked region.
 - Dashboard shows levels, next-level XP, quests, streak, badges, and sound-off/reduced-motion behavior.
 - Dashboard is now a responsive Động phủ with an ink-wash study vista,
   cultivation gate, jade-slip statistics, daily practice board, seal cabinet,
@@ -127,19 +138,23 @@ Last updated: 2026-07-19
 - Three private-answer boss challenges persist immutable attempts, award 300 XP once, and provide an authoritative 20% weighted score.
 - A perfect learner can now reach a 100 `Outstanding` final score; no missing component is auto-credited.
 - Page smoke checks cover the semantic shell, live regions, keyboard focus CSS, reduced motion, and broken routes.
+- A protected local admin dashboard presents aggregate user statistics, recent
+  activity, and a deterministic backend-derived XP leaderboard.
+- The admin account owns a normal learner profile and may open every curriculum
+  region, while its completion, XP, scores, and mastery remain evidence-based.
 
 ## Milestone status
 
-- Milestones 0–17 are complete.
-- Milestones 18–19 remain separately scoped local administration and guarded
-  Live Camunda practice candidates.
+- Milestones 0–18 are complete.
+- Milestone 19 remains a separately scoped guarded Live Camunda practice
+  candidate.
 
 ## Not implemented
 
 - No planned core MVP scope remains unimplemented.
-- Spaced-repetition review scheduling, learner export/import, multi-profile
-  administration, and instructor insights are not yet implemented; they remain
-  separately proposed post-MVP milestones.
+- Spaced-repetition review scheduling, learner export/import, self-service
+  password recovery, and advanced cohort filtering are not yet implemented;
+  they remain separate post-MVP candidates.
 
 ## Known blockers
 
@@ -147,19 +162,19 @@ None.
 
 ## Next verified milestone
 
-Milestone 18 — learner export/import, multi-profile administration, and local
-instructor insights.
+Milestone 19 — guarded optional Live Camunda 7 practice bridge.
 
 Acceptance:
 
 - Preserve Simulation Mode as the default.
-- Treat future work as a separately scoped post-MVP plan.
+- Require explicit configuration and keep every live action visibly separate
+  from the complete default Simulation Mode path.
 
 ## Latest validation
 
 - `python -m ruff check .`: passed.
-- `python -m mypy app`: passed for 94 source files.
-- `python -m pytest`: 66 passed.
+- `python -m mypy app`: passed for 110 source files.
+- `python -m pytest`: 69 passed.
 - `python -m app.scripts.validate_content`: canonical content and complete
   Vietnamese locale coverage passed.
 - `python -m app.scripts.smoke_test`: complete local course-to-certificate

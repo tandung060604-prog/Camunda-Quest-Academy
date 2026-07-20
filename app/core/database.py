@@ -46,11 +46,18 @@ class Database:
         """Create all registered tables after ensuring the runtime directory."""
         self.path.parent.mkdir(parents=True, exist_ok=True)
         from app.domains.assessments import models as assessment_models
+        from app.domains.auth import models as auth_models
         from app.domains.capstone import models as capstone_models
         from app.domains.certificates import models as certificate_models
         from app.domains.profiles import models as profile_models
 
-        _ = assessment_models, capstone_models, certificate_models, profile_models
+        _ = (
+            assessment_models,
+            auth_models,
+            capstone_models,
+            certificate_models,
+            profile_models,
+        )
         Base.metadata.create_all(self.engine)
         from app.domains.gamification.catalog import seed_badges
 

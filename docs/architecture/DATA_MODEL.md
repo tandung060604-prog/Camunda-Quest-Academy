@@ -11,6 +11,22 @@
 - `created_at`: UTC timestamp
 - `updated_at`: UTC timestamp
 
+### auth_accounts
+
+- `id`: UUID string primary key
+- `learner_id`: unique foreign key to `learner_profiles`, cascade delete
+- `username`: required normalized lowercase string, unique, 3–40 characters
+- `password_hash`: salted standard-library scrypt encoding; never plaintext
+- `role`: `learner` or `admin`
+- `created_at`: UTC timestamp
+- `updated_at`: UTC timestamp
+- `last_login_at`: nullable UTC timestamp
+
+An account is linked one-to-one with its learner profile. Historical profiles
+created before local login may remain temporarily unbound and appear as legacy
+rows in the administrator dashboard. New web onboarding creates the profile,
+initial learner statistics, creation activity, and account in one transaction.
+
 ### lesson_progress
 
 - `id`: integer primary key
@@ -193,6 +209,7 @@ fields. Revocation is an explicit status change and does not overwrite history.
 ## Constraints
 
 - Unique learner and lesson progress row.
+- Unique normalized account username and unique account-to-learner link.
 - Unique learner and badge row.
 - Unique attempt number per learner and assessment.
 - Unique staged lab hint per learner and lab.

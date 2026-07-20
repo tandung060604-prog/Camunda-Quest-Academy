@@ -21,10 +21,12 @@ async def _request(
     path: str,
     **kwargs: Any,
 ) -> httpx.Response:
+    cookies = kwargs.pop("cookies", None)
     transport = httpx.ASGITransport(app=application)
     async with httpx.AsyncClient(
         transport=transport,
         base_url="http://testserver",
+        cookies=cookies,
     ) as client:
         return await client.request(method, path, **kwargs)
 
@@ -80,13 +82,21 @@ def test_onboarding_redirects_to_learner_dashboard(test_app: FastAPI) -> None:
         test_app,
         "POST",
         "/onboarding",
-        content="display_name=Minh+Khoa&email=&avatar=bpmn-apprentice",
+        content=(
+            "username=minh.khoa&password=localpass123&display_name=Minh+Khoa"
+            "&email=&avatar=bpmn-apprentice"
+        ),
         headers={"content-type": "application/x-www-form-urlencoded"},
         follow_redirects=False,
     )
 
     assert response.status_code == 303
-    dashboard = request(test_app, "GET", response.headers["location"])
+    dashboard = request(
+        test_app,
+        "GET",
+        response.headers["location"],
+        cookies=response.cookies,
+    )
     assert dashboard.status_code == 200
     assert "Minh Khoa" in dashboard.text
     assert 'data-cultivation-realm="Khai Mạch"' in dashboard.text
@@ -110,11 +120,14 @@ def test_profile_errors_use_stable_contract(test_app: FastAPI) -> None:
         test_app,
         "POST",
         "/onboarding",
-        content=f"display_name={'x' * 81}&email=&avatar=process-explorer",
+        content=(
+            "username=invalid.form&password=localpass123&display_name="
+            f"{'x' * 81}&email=&avatar=process-explorer"
+        ),
         headers={"content-type": "application/x-www-form-urlencoded"},
     )
     assert invalid_form.status_code == 422
-    assert "Dữ liệu hồ sơ không hợp lệ" in invalid_form.text
+    assert "Dữ liệu hồ sơ hoặc tài khoản không hợp lệ" in invalid_form.text
 
 
 def test_profile_creation_rolls_back_when_stats_fail(

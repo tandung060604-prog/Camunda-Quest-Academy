@@ -32,6 +32,25 @@ python -m app.scripts.seed_vi_curriculum
 Always review the generated diff and run content validation before accepting
 it; the generator never changes canonical IDs or scoring data.
 
+## Create or rotate the local administrator
+
+Enter the password without terminal echo:
+
+```bash
+python -m app.scripts.create_admin --username admin --display-name "Camunda Quest Admin"
+```
+
+The command creates the administrator's linked learner profile when necessary.
+Running it again for the same username rotates the password and preserves that
+profile's learning progress.
+
+Rotate any existing learner or administrator password without changing its
+role:
+
+```bash
+python -m app.scripts.reset_password --username learner-name
+```
+
 ## Validate content
 
 ```bash

@@ -20,6 +20,7 @@
         {% endfor %}
       </ul>
     {% endif %}
+    {% include "region_checklist.html" %}
     <div class="hero-actions">
       <a class="primary-link" href="/learners/{{ learner_id }}/dashboard?locale={{ content_locale }}">Về dashboard</a>
       <a href="/map?learner_id={{ learner_id }}&amp;locale={{ content_locale }}">Tiếp tục trên bản đồ</a>

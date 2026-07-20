@@ -13,6 +13,7 @@ from app.domains.curriculum.errors import CurriculumNotFoundError
 from app.domains.curriculum.service import CurriculumService, get_curriculum_service
 from app.domains.gamification.errors import ContentLockedError
 from app.domains.gamification.service import GamificationService
+from app.web.auth_context import current_principal
 
 router = APIRouter(tags=["curriculum pages"])
 templates = Jinja2Templates(directory=PROJECT_ROOT / "app" / "web" / "templates")
@@ -38,6 +39,9 @@ def learning_map(
     learner_id: str | None = None,
     locale: Locale = "vi",
 ) -> HTMLResponse:
+    principal = current_principal(request)
+    if learner_id is None and principal is not None:
+        learner_id = principal.learner_id
     context = _base_context(settings)
     gamification = GamificationService(session, service) if learner_id else None
     map_overview = (
@@ -73,6 +77,9 @@ def lesson_page(
     learner_id: str | None = None,
     locale: Locale = "vi",
 ) -> HTMLResponse:
+    principal = current_principal(request)
+    if learner_id is None and principal is not None:
+        learner_id = principal.learner_id
     try:
         lesson = service.lesson(lesson_slug, locale)
         if learner_id:
@@ -97,6 +104,13 @@ def lesson_page(
     context["lesson"] = lesson
     context["learner_id"] = learner_id
     context["content_locale"] = locale
+    context["region"] = (
+        GamificationService(session, service).region_for_lesson(
+            learner_id, lesson.id, locale
+        )
+        if learner_id
+        else None
+    )
     return templates.TemplateResponse(
         request=request,
         name="lesson.html",

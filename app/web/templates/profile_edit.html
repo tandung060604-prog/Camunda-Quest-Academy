@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Hồ sơ của tôi · {{ app_name }}{% endblock %}
+
+{% block content %}
+  <section class="panel form-panel auth-panel" aria-labelledby="profile-edit-title">
+    <p class="eyebrow">Tài khoản @{{ account.username }}</p>
+    <h1 id="profile-edit-title">Hồ sơ của tôi</h1>
+    {% if saved %}<p class="success-message" role="status">Đã lưu hồ sơ.</p>{% endif %}
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    {% set form_values = values if values is defined else {} %}
+    <form method="post" action="/account/profile">
+      <label for="profile-display-name">Danh xưng hiển thị</label>
+      <input id="profile-display-name" name="display_name" value="{{ form_values.get('display_name', profile.display_name) }}" maxlength="80" autocomplete="name" required>
+      <label for="profile-email">Email (tùy chọn)</label>
+      <input id="profile-email" name="email" type="email" value="{{ form_values.get('email', profile.email or '') }}" maxlength="254" autocomplete="email">
+      <label for="profile-avatar">Học phái</label>
+      <select id="profile-avatar" name="avatar">
+        {% for avatar in avatars %}
+          {% set selected_avatar = form_values.get('avatar', profile.avatar) %}
+          <option value="{{ avatar }}"{% if selected_avatar == avatar %} selected{% endif %}>{{ avatar | replace('-', ' ') | title }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Lưu hồ sơ</button>
+    </form>
+    <a href="/learners/{{ account.learner_id }}/dashboard">Về dashboard học tập</a>
+  </section>
+{% endblock %}

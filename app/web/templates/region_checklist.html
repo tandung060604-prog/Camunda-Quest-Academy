@@ -1,0 +1,30 @@
+<section class="region-checklist" aria-label="{% if content_locale == 'vi' %}Điều kiện qua ải{% else %}Region completion requirements{% endif %}">
+  <div class="region-checklist-heading">
+    <div>
+      <p class="eyebrow">{% if content_locale == "vi" %}Điều kiện qua ải{% else %}Region requirements{% endif %}</p>
+      <h3>{{ region.title }}</h3>
+    </div>
+    <strong>{{ region.completed_parts }}/{{ region.total_parts }}</strong>
+  </div>
+  <p class="region-rule-copy">
+    {% if content_locale == "vi" %}
+      Hoàn thành mọi bài bắt buộc, đạt tất cả quiz và vượt mọi lab bắt buộc.
+    {% else %}
+      Complete every required lesson, pass every quiz, and pass every required lab.
+    {% endif %}
+  </p>
+  <ul>
+    {% for task in region.tasks %}
+      <li class="{% if task.completed %}is-complete{% endif %}">
+        <span aria-hidden="true">{% if task.completed %}✓{% else %}○{% endif %}</span>
+        <div>
+          <small>{% if task.kind == "lesson" %}{% if content_locale == "vi" %}Bài học{% else %}Lesson{% endif %}{% elif task.kind == "quiz" %}Quiz{% else %}Lab{% endif %}</small>
+          <strong>{{ task.title }}</strong>
+        </div>
+        {% if not task.completed and not region.locked %}<a href="{{ task.action_url }}">{% if content_locale == "vi" %}Làm ngay{% else %}Open{% endif %}</a>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  {% if region.completed %}<p class="region-mastered" role="status">{% if content_locale == "vi" %}✓ Đã qua ải này.{% else %}✓ Region mastered.{% endif %}</p>{% endif %}
+  {% if region.next_action_url %}<a class="primary-link region-next-action" href="{{ region.next_action_url }}">{{ region.next_action_label }}</a>{% endif %}
+</section>

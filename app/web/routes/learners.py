@@ -11,6 +11,9 @@ from sqlalchemy.orm import Session
 
 from app.core.config import PROJECT_ROOT, Settings, get_settings
 from app.core.database import get_session
+from app.domains.auth.errors import InvalidRegistrationError, UsernameConflictError
+from app.domains.auth.schemas import AccountRegistration
+from app.domains.auth.service import AuthService
 from app.domains.curriculum.service import CurriculumService, get_curriculum_service
 from app.domains.gamification.service import GamificationService
 from app.domains.profiles.errors import (
@@ -20,6 +23,7 @@ from app.domains.profiles.errors import (
 )
 from app.domains.profiles.schemas import LearnerProfileCreate
 from app.domains.profiles.service import ALLOWED_AVATARS, ProfileService
+from app.web.auth_context import set_session_cookie
 
 router = APIRouter(tags=["learner pages"])
 templates = Jinja2Templates(directory=PROJECT_ROOT / "app" / "web" / "templates")
@@ -56,22 +60,30 @@ async def submit_onboarding(
     form = parse_qs((await request.body()).decode("utf-8"), keep_blank_values=True)
     values = {key: items[0] for key, items in form.items() if items}
     try:
-        profile = ProfileService(session).create(
-            LearnerProfileCreate(
-                display_name=values.get("display_name", ""),
-                email=values.get("email") or None,
-                avatar=values.get("avatar", "process-explorer"),
+        account, token = AuthService(session, settings).register(
+            AccountRegistration(
+                username=values.get("username", ""),
+                password=values.get("password", ""),
+                profile=LearnerProfileCreate(
+                    display_name=values.get("display_name", ""),
+                    email=values.get("email") or None,
+                    avatar=values.get("avatar", "process-explorer"),
+                ),
             )
         )
-    except ProfileValidationError as error:
+    except (ProfileValidationError, InvalidRegistrationError) as error:
         error_message = error.message
+    except UsernameConflictError:
+        error_message = "Tên đăng nhập đã được sử dụng."
     except ValidationError:
-        error_message = "Dữ liệu hồ sơ không hợp lệ."
+        error_message = "Dữ liệu hồ sơ hoặc tài khoản không hợp lệ."
     else:
-        return RedirectResponse(
-            url=f"/learners/{profile.id}/dashboard",
+        response = RedirectResponse(
+            url=f"/learners/{account.learner_id}/dashboard",
             status_code=303,
         )
+        set_session_cookie(response, token, settings)
+        return response
 
     context = _page_context(settings)
     context.update(

@@ -14,6 +14,7 @@ No JavaScript package manager or build step.
 
 - Base layout
 - Navigation
+- Login, logout, registration, and profile editing
 - Main content
 - Accessible status region
 - Footer disclaimer
@@ -71,6 +72,14 @@ Backend scoring, XP, unlocks, and validation never move into browser code.
 ## Interaction principles
 
 - Server rendering provides initial usable content.
+- Signed-in navigation retains the learner identity across the map, lesson,
+  quiz, lab, and dashboard routes.
+- Every learner-aware region exposes a server-rendered checklist of required
+  lessons, linked quizzes, and required labs plus the next incomplete action.
+- A mastered region links directly to the next newly available region.
+- The administrator dashboard renders aggregate statistics, a horizontally
+  scrollable leaderboard table, and recent activity without client-side score
+  calculation.
 - JavaScript enhances quiz, simulator, and progress behavior.
 - Native buttons and form controls.
 - A bilingual guided tour appears once per device and remains replayable from

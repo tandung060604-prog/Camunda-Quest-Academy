@@ -33,6 +33,15 @@ Use only the files a domain actually needs.
 - Models do not contain unrelated domain logic.
 - Scoring and certificate eligibility are pure, testable functions where possible.
 - Database transactions must protect multi-step updates.
+- Passwords use standard-library `hashlib.scrypt` with a unique random salt;
+  plaintext passwords are never persisted or returned.
+- Browser sessions are bounded, HMAC-signed, HTTP-only cookies. Account role is
+  reloaded from SQLite for each authenticated request.
+- Administrator access is role-gated on the backend. The admin curriculum
+  bypass affects content availability only; it never fabricates completion,
+  scores, XP, badges, or certificate eligibility.
+- Administrator statistics and ranking are read-only projections of persisted
+  learner records. The browser never submits leaderboard totals.
 
 ## Content loading
 

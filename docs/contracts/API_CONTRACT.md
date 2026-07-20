@@ -24,6 +24,34 @@ The response always reports whether a connection was made, confirms that
 Simulation remains available, and points to `docs/operations/LOCAL_SETUP.md`.
 Disabled and connection-error states never claim a deployment or engine success.
 
+## Local authentication
+
+The server-rendered local account routes are:
+
+- GET/POST `/login`
+- POST `/logout`
+- GET/POST `/account/profile`
+- GET/POST `/onboarding` for atomic learner-account registration
+
+Passwords are accepted only for registration, login, and the local
+administrator maintenance command. They are never returned by HTML or JSON
+responses. Successful registration and login set a bounded, HMAC-signed,
+HTTP-only, SameSite=Lax cookie. Tampered or expired cookies are treated as
+signed out. Account-bound learner pages require the matching learner session;
+an administrator may inspect other local learner pages.
+
+## Administration
+
+- GET `/api/admin/overview`
+- GET `/admin`
+
+Both require an authenticated `admin` role. The overview returns aggregate
+profile/account counts, XP, completed lessons and modules, quiz/lab attempts
+and pass rates, issued certificate count, recent activity, and a deterministic
+XP leaderboard. Ranking order is total XP descending, mastered regions
+descending, normalized display name, then learner ID. Non-admin requests return
+`admin_required`; signed-out JSON requests return `authentication_required`.
+
 ## Profiles
 
 ### POST `/profiles`
@@ -68,6 +96,13 @@ Progress includes every seeded lesson plus learner-aware module completion,
 percentage, lock reason, and next accessible lesson. Lesson completion is
 idempotent and returns newly awarded XP, total XP, current level, and newly
 unlocked badges. Locked content returns `content_locked` with HTTP 409.
+
+Each module progress item also includes ordered `tasks` for every required
+lesson, linked quiz, and required lab. Each task has a backend-derived completed
+flag and action URL. `completed_parts`, `total_parts`, `quiz_count`, `lab_count`,
+`next_action_url`, and `next_action_label` make the complete gate and the next
+newly available region explicit. Administrator-linked learners receive unlocked
+content availability but no synthetic task completion.
 
 ## Quizzes
 

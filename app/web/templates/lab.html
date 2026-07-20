@@ -45,5 +45,6 @@
         <ol>{% for item in history %}<li>{% if content_locale == "vi" %}Lần{% else %}Attempt{% endif %} {{ item.attempt_number }} · {% if item.passed %}{% if content_locale == "vi" %}Đạt{% else %}Passed{% endif %}{% else %}{% if content_locale == "vi" %}Chưa đạt{% else %}Not passed{% endif %}{% endif %} · {{ item.xp_awarded }} {% if content_locale == "vi" %}XP mới{% else %}new XP{% endif %}</li>{% endfor %}</ol>
       {% else %}<p>{% if content_locale == "vi" %}Chưa có attempt.{% else %}No attempts yet.{% endif %}</p>{% endif %}
     </section>
+    {% include "region_checklist.html" %}
   </article>
 {% endblock %}

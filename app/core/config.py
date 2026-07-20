@@ -66,6 +66,19 @@ def _read_float(name: str, default: float) -> float:
     return value
 
 
+def _read_positive_int(name: str, default: int) -> int:
+    raw_value = getenv(name)
+    if raw_value is None:
+        return default
+    try:
+        value = int(raw_value)
+    except ValueError as error:
+        raise ValueError(f"{name} must be an integer") from error
+    if value <= 0:
+        raise ValueError(f"{name} must be positive")
+    return value
+
+
 @dataclass(frozen=True, slots=True)
 class Settings:
     """Validated local application settings."""
@@ -77,6 +90,8 @@ class Settings:
     certificate_secret: str
     certificate_base_url: str
     certificate_dir: Path
+    auth_secret: str
+    auth_session_hours: int
     camunda_7_enabled: bool
     camunda_7_rest_url: str
     camunda_7_auth_mode: str
@@ -109,6 +124,13 @@ def get_settings() -> Settings:
         ).rstrip("/"),
         certificate_dir=_read_project_path(
             "CAMUNDA_QUEST_CERTIFICATE_DIR", "var/certificates"
+        ),
+        auth_secret=getenv(
+            "CAMUNDA_QUEST_AUTH_SECRET",
+            "local-auth-development-only-change-this-secret",
+        ),
+        auth_session_hours=_read_positive_int(
+            "CAMUNDA_QUEST_AUTH_SESSION_HOURS", 24
         ),
         camunda_7_enabled=_read_bool("CAMUNDA_QUEST_CAMUNDA_7_ENABLED", False),
         camunda_7_rest_url=getenv("CAMUNDA_QUEST_CAMUNDA_7_REST_URL", "").rstrip("/"),

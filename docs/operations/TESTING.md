@@ -19,10 +19,14 @@ Cover pure rules:
 Cover:
 
 - profile creation;
+- learner registration, logout/login continuity, and profile editing;
+- tampered session rejection and role-gated administrator access;
 - lesson completion;
 - quiz submission;
 - lab submission;
 - progress aggregation;
+- per-region requirement checklists and next-region continuation;
+- administrator statistics and deterministic leaderboard ordering;
 - capstone milestone update;
 - certificate issue transaction;
 - certificate verification;

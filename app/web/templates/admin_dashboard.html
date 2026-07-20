@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard · {{ app_name }}{% endblock %}
+{% block body_attrs %}class="admin-page"{% endblock %}
+
+{% block content %}
+  <section class="admin-dashboard" aria-labelledby="admin-title">
+    <header class="admin-heading">
+      <div>
+        <p class="eyebrow">Local instructor insights</p>
+        <h1 id="admin-title">Admin Dashboard</h1>
+        <p>Dữ liệu được tổng hợp trực tiếp từ SQLite; không có điểm hay thứ hạng do trình duyệt tự gửi.</p>
+      </div>
+      <a class="primary-link" href="/learners/{{ admin.learner_id }}/dashboard">Vào khu học của admin</a>
+    </header>
+
+    <section class="admin-stat-grid" aria-label="Thống kê tổng quan">
+      <article><span>Hồ sơ</span><strong>{{ data.summary.total_profiles }}</strong><small>{{ data.summary.total_accounts }} có tài khoản · {{ data.summary.admin_accounts }} admin</small></article>
+      <article><span>Tổng XP</span><strong>{{ data.summary.total_xp }}</strong><small>Trung bình {{ data.summary.average_xp }} XP/người</small></article>
+      <article><span>Bài đã hoàn thành</span><strong>{{ data.summary.completed_lessons }}</strong><small>{{ data.summary.mastered_regions }} ải đã qua</small></article>
+      <article><span>Quiz</span><strong>{{ data.summary.quiz_pass_rate }}%</strong><small>{{ data.summary.quiz_attempts }} lượt làm</small></article>
+      <article><span>Lab</span><strong>{{ data.summary.lab_pass_rate }}%</strong><small>{{ data.summary.lab_attempts }} lượt làm</small></article>
+      <article><span>Chứng nhận</span><strong>{{ data.summary.certificates_issued }}</strong><small>Đã phát hành local</small></article>
+    </section>
+
+    <section class="admin-table-panel" aria-labelledby="leaderboard-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Xếp hạng backend</p><h2 id="leaderboard-title">Bảng xếp hạng XP</h2></div>
+      </div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead><tr><th>Hạng</th><th>Người học</th><th>Vai trò</th><th>XP</th><th>Level</th><th>Ải</th><th>Bài</th><th>Quiz đạt/lượt</th><th>Lab đạt/lượt</th><th>Hoạt động cuối</th></tr></thead>
+          <tbody>
+            {% for item in data.leaderboard %}
+              <tr>
+                <td><strong>#{{ item.rank }}</strong></td>
+                <td>{{ item.display_name }}<small>{% if item.username %}@{{ item.username }}{% else %}Hồ sơ cũ chưa gắn login{% endif %}</small></td>
+                <td>{{ item.role }}</td>
+                <td>{{ item.total_xp }}</td>
+                <td>{{ item.level_number }} · {{ item.level_name }}</td>
+                <td>{{ item.mastered_regions }}/12</td>
+                <td>{{ item.completed_lessons }}/45</td>
+                <td>{{ item.quizzes_passed }}/{{ item.quiz_attempts }}</td>
+                <td>{{ item.labs_passed }}/{{ item.lab_attempts }}</td>
+                <td>{% if item.last_activity_at %}{{ item.last_activity_at.strftime('%Y-%m-%d %H:%M') }} UTC{% else %}—{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-activity-panel" aria-labelledby="activity-title">
+      <h2 id="activity-title">Hoạt động gần đây</h2>
+      {% if data.recent_activity %}
+        <ol>
+          {% for event in data.recent_activity %}
+            <li><strong>{{ event.display_name }}</strong>{% if event.username %} <small>@{{ event.username }}</small>{% endif %}<span>{{ event.event_type | replace('_', ' ') }}</span><time datetime="{{ event.created_at.isoformat() }}">{{ event.created_at.strftime('%Y-%m-%d %H:%M') }} UTC</time></li>
+          {% endfor %}
+        </ol>
+      {% else %}<p>Chưa có hoạt động.</p>{% endif %}
+    </section>
+  </section>
+{% endblock %}
