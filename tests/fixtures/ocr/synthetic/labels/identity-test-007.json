@@ -1,0 +1,24 @@
+{
+  "sampleId": "identity-test-007",
+  "image": "../images/identity-test-007-gaussian-blur.png",
+  "sourceSampleId": "identity-test-001",
+  "synthetic": true,
+  "officialDocument": false,
+  "warning": "DỮ LIỆU GIẢ LẬP — KHÔNG CÓ GIÁ TRỊ",
+  "qualityVariant": "gaussian_blur_radius_2_5",
+  "transform": {
+    "gaussianBlurRadius": 2.5
+  },
+  "expectedFields": {
+    "identityTestId": "TEST-0001",
+    "fullName": "NGUYỄN AN THỬ NGHIỆM",
+    "dateOfBirth": "2000-01-15",
+    "expiryDate": "2040-01-15"
+  },
+  "expectedOutcome": "MANUAL_REVIEW",
+  "imageMetadata": {
+    "width": 1614,
+    "height": 974,
+    "sha256": "0B06CB671B004A44805951B2C692909B3C140411A42E3CECE996E9B1ABF74589"
+  }
+}

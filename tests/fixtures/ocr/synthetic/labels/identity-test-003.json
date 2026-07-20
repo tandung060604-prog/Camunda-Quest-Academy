@@ -1,0 +1,27 @@
+{
+  "sampleId": "identity-test-003",
+  "image": "../images/identity-test-003-rotate-plus-3.png",
+  "sourceSampleId": "identity-test-001",
+  "synthetic": true,
+  "officialDocument": false,
+  "warning": "DỮ LIỆU GIẢ LẬP — KHÔNG CÓ GIÁ TRỊ",
+  "qualityVariant": "rotate_plus_3_degrees",
+  "transform": {
+    "rotationDegrees": 3,
+    "expand": true,
+    "fillColor": "#FFFFFF",
+    "resampling": "bicubic"
+  },
+  "expectedFields": {
+    "identityTestId": "TEST-0001",
+    "fullName": "NGUYỄN AN THỬ NGHIỆM",
+    "dateOfBirth": "2000-01-15",
+    "expiryDate": "2040-01-15"
+  },
+  "expectedOutcome": "AUTO_CONTINUE",
+  "imageMetadata": {
+    "width": 1664,
+    "height": 1058,
+    "sha256": "1913A9C3914A93DEA43474E1DAAE1D02A44E0F378EFD852A2B155C15D5B1EB11"
+  }
+}

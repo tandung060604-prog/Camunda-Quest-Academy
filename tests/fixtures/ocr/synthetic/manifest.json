@@ -1,0 +1,44 @@
+{
+  "dataset": "synthetic-identity-ocr-demo",
+  "synthetic": true,
+  "officialDocument": false,
+  "warning": "DỮ LIỆU GIẢ LẬP — KHÔNG CÓ GIÁ TRỊ",
+  "source": "Image-generated fictional base plus deterministic Pillow transforms",
+  "samples": [
+    {
+      "sampleId": "identity-test-001",
+      "image": "images/identity-test-001.png",
+      "label": "labels/identity-test-001.json",
+      "qualityVariant": "clean_with_watermark",
+      "expectedOutcome": "AUTO_CONTINUE"
+    },
+    {
+      "sampleId": "identity-test-003",
+      "image": "images/identity-test-003-rotate-plus-3.png",
+      "label": "labels/identity-test-003.json",
+      "qualityVariant": "rotate_plus_3_degrees",
+      "expectedOutcome": "AUTO_CONTINUE"
+    },
+    {
+      "sampleId": "identity-test-005",
+      "image": "images/identity-test-005-dark.png",
+      "label": "labels/identity-test-005.json",
+      "qualityVariant": "dark_brightness_0_55",
+      "expectedOutcome": "MANUAL_REVIEW"
+    },
+    {
+      "sampleId": "identity-test-007",
+      "image": "images/identity-test-007-gaussian-blur.png",
+      "label": "labels/identity-test-007.json",
+      "qualityVariant": "gaussian_blur_radius_2_5",
+      "expectedOutcome": "MANUAL_REVIEW"
+    },
+    {
+      "sampleId": "identity-test-009",
+      "image": "images/identity-test-009-occluded-dob.png",
+      "label": "labels/identity-test-009.json",
+      "qualityVariant": "partial_date_of_birth_occlusion",
+      "expectedOutcome": "MANUAL_REVIEW"
+    }
+  ]
+}

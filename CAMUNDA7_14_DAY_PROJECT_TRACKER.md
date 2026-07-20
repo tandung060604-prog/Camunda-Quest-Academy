@@ -178,6 +178,9 @@ Log chạy Camunda
 
 ## Day 2 — Variables, User Task và Forms
 
+**Trạng thái:** `DONE` — đã xác minh BPMN, Generated Task Form, deployment và
+REST history của ba process instance.
+
 ### Kiến thức
 
 - Process variable.
@@ -205,14 +208,14 @@ End
 
 ### TODO
 
-- [ ] Tạo biến `employeeName`.
-- [ ] Tạo biến `numberOfDays`.
-- [ ] Tạo biến `reason`.
-- [ ] Tạo biến `approved`.
-- [ ] Gán task cho một user hoặc group.
-- [ ] Claim và complete task.
-- [ ] Kiểm tra variables trong Cockpit.
-- [ ] Tạo ít nhất 3 process instance với dữ liệu khác nhau.
+- [x] Tạo biến `employeeName`.
+- [x] Tạo biến `numberOfDays`.
+- [x] Tạo biến `reason`.
+- [x] Tạo biến `approved`.
+- [x] Gán task cho một user hoặc group.
+- [x] Claim và complete task.
+- [x] Kiểm tra variables trong Cockpit/REST history.
+- [x] Tạo ít nhất 3 process instance với dữ liệu khác nhau.
 
 ---
 

@@ -1,0 +1,20 @@
+{
+  "sampleId": "identity-test-001",
+  "image": "../images/identity-test-001.png",
+  "synthetic": true,
+  "officialDocument": false,
+  "warning": "DỮ LIỆU GIẢ LẬP — KHÔNG CÓ GIÁ TRỊ",
+  "qualityVariant": "clean_with_watermark",
+  "expectedFields": {
+    "identityTestId": "TEST-0001",
+    "fullName": "NGUYỄN AN THỬ NGHIỆM",
+    "dateOfBirth": "2000-01-15",
+    "expiryDate": "2040-01-15"
+  },
+  "expectedOutcome": "AUTO_CONTINUE",
+  "imageMetadata": {
+    "width": 1614,
+    "height": 974,
+    "sha256": "DF9D363D31001BAC0E26341237A3072635FE6DCB0D9523AED52CB9F5A50DC7DD"
+  }
+}
