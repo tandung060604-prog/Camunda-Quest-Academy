@@ -23,6 +23,7 @@ Read this file after the root `AGENTS.md`.
 | Tests | `docs/operations/TESTING.md` |
 | Current progress | `docs/status/CURRENT_STATE.md` |
 | Active implementation | `docs/plans/active/MVP_EXECUTION_PLAN.md` |
+| 14-day practice, quiz/lab redesign, project showcase | `docs/plans/active/PRACTICE_TRACK_QUIZ_PROJECT_SHOWCASE_PLAN.md` |
 
 ## Repository responsibilities
 

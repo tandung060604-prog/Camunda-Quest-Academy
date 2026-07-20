@@ -152,6 +152,10 @@ Last updated: 2026-07-20
 ## Not implemented
 
 - No planned core MVP scope remains unimplemented.
+- The proposed 14-day practice track, 120-question quiz expansion, required-lab
+  transition, assessment v2, and content-only OCR project showcase are not
+  implemented. Their bounded design is documented in
+  `docs/plans/active/PRACTICE_TRACK_QUIZ_PROJECT_SHOWCASE_PLAN.md`.
 - Spaced-repetition review scheduling, learner export/import, self-service
   password recovery, and advanced cohort filtering are not yet implemented;
   they remain separate post-MVP candidates.

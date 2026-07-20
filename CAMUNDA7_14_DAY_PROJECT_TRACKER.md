@@ -221,6 +221,11 @@ End
 
 ## Day 3 — Gateway và điều kiện nghiệp vụ
 
+**Trạng thái:** `TODO`.
+
+**Execution plan:**
+[`docs/plans/active/DAY_03_GATEWAYS_CONDITIONS_PLAN.md`](docs/plans/active/DAY_03_GATEWAYS_CONDITIONS_PLAN.md)
+
 ### Kiến thức
 
 - Exclusive Gateway.
