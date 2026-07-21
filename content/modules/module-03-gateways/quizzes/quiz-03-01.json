@@ -219,6 +219,60 @@
         "similar_example": "Apply the same distinction to Gateways in Smart Lab Purchase Approval."
       },
       "difficulty": "medium"
+    },
+    {
+      "id": "question-03-01-09",
+      "type": "single_choice",
+      "prompt": "An XOR split sends the token to one branch, but the branches rejoin at a parallel gateway. Why can the process wait forever?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The parallel join waits for tokens from branches the XOR never activated."
+        },
+        {
+          "id": "b",
+          "text": "An XOR split always creates two tokens."
+        },
+        {
+          "id": "c",
+          "text": "Parallel gateways cannot have incoming flows."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "A parallel join expects all active incoming paths, which is incompatible with a mutually exclusive split.",
+      "feedback": {
+        "misconception": "Join behavior must match the way branches were created.",
+        "conceptual_hint": "Count how many tokens the split can produce and how many the join expects.",
+        "similar_example": "Sending one train onto one track cannot satisfy a gate waiting for trains from both tracks."
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "question-03-01-10",
+      "type": "single_choice",
+      "prompt": "No condition matches at an exclusive gateway. What prevents an unexpected runtime failure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A clearly modeled default Sequence Flow"
+        },
+        {
+          "id": "b",
+          "text": "An extra parallel join"
+        },
+        {
+          "id": "c",
+          "text": "Removing all condition expressions"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "A default flow provides an explicit fallback when no conditional outgoing flow matches.",
+      "feedback": {
+        "misconception": "Conditions are not guaranteed to cover every future value.",
+        "conceptual_hint": "Model the else path and give it a meaningful outcome.",
+        "similar_example": "An unknown risk band can route to manual review instead of causing a failure."
+      },
+      "difficulty": "hard"
     }
-  ]
+]
 }

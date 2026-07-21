@@ -219,6 +219,60 @@
         "similar_example": "Apply the same distinction to Events and Messages in Smart Lab Purchase Approval."
       },
       "difficulty": "medium"
+    },
+    {
+      "id": "question-07-01-09",
+      "type": "single_choice",
+      "prompt": "Two active orders share a customer ID. Which correlation value best targets one payment message?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A unique order business key"
+        },
+        {
+          "id": "b",
+          "text": "Only the shared customer ID"
+        },
+        {
+          "id": "c",
+          "text": "The message event's screen position"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Correlation should use a stable value unique enough to select the intended waiting instance.",
+      "feedback": {
+        "misconception": "A familiar identifier can still be ambiguous.",
+        "conceptual_hint": "Choose the narrowest stable business identifier available.",
+        "similar_example": "Order number distinguishes two simultaneous purchases by the same customer."
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "question-07-01-10",
+      "type": "single_choice",
+      "prompt": "An interrupting timer boundary event fires on a User Task. What happens to the task?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The task is cancelled and execution follows the timer path."
+        },
+        {
+          "id": "b",
+          "text": "The task continues alongside the timer path."
+        },
+        {
+          "id": "c",
+          "text": "The entire process definition is deleted."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "An interrupting boundary event cancels the attached activity before taking its outgoing path.",
+      "feedback": {
+        "misconception": "Interrupting and non-interrupting boundary markers have different token behavior.",
+        "conceptual_hint": "Look at whether the boundary event has a solid or dashed outline.",
+        "similar_example": "An approval timeout can cancel the pending approval and escalate it."
+      },
+      "difficulty": "medium"
     }
-  ]
+]
 }

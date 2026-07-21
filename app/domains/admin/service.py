@@ -68,6 +68,12 @@ class AdminService:
         total_labs_passed = sum(item.labs_passed for item in leaderboard)
         total_xp = sum(item.total_xp for item in leaderboard)
         total_accounts, admin_accounts = self.repository.account_counts()
+        (
+            practice_submitted,
+            practice_changes_requested,
+            practice_passed,
+            practice_average_score,
+        ) = self.repository.practice_summary()
         summary = AdminSummaryRead(
             total_profiles=len(leaderboard),
             total_accounts=total_accounts,
@@ -88,6 +94,10 @@ class AdminService:
                 if total_lab_attempts
                 else 0
             ),
+            practice_submitted=practice_submitted,
+            practice_changes_requested=practice_changes_requested,
+            practice_passed=practice_passed,
+            practice_average_score=practice_average_score,
             certificates_issued=self.repository.certificate_count(),
         )
         recent_activity = []

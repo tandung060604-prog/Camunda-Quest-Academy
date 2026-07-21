@@ -35,13 +35,29 @@ def create_learner(application: FastAPI, name: str = "Assessment Learner") -> st
 
 
 def quiz_payload(learner_id: str, answer: str) -> dict[str, object]:
+    correct_answers = {
+        "question-00-01-01": "b",
+        "question-00-01-02": "b",
+        "question-00-01-03": "b",
+        "question-00-01-04": "a",
+        "question-00-01-05": "b",
+        "question-00-01-06": "a",
+        "question-00-01-07": "b",
+        "question-00-01-08": "a",
+        "question-00-01-09": "b",
+        "question-00-01-10": "b",
+    }
+    selected_answers = (
+        correct_answers
+        if answer == "b"
+        else {
+            question_id: "a" if correct_answer == "b" else "b"
+            for question_id, correct_answer in correct_answers.items()
+        }
+    )
     return {
         "learner_id": learner_id,
-        "answers": {
-            "question-00-01-01": answer,
-            "question-00-01-02": answer,
-            "question-00-01-03": answer,
-        },
+        "answers": selected_answers,
     }
 
 
@@ -98,7 +114,7 @@ def test_quiz_feedback_progresses_and_xp_is_idempotent(
     assert first_correct.status_code == 201
     assert first_correct.json()["score"] == 100
     assert first_correct.json()["passed"] is True
-    assert first_correct.json()["xp_awarded"] == 30
+    assert first_correct.json()["xp_awarded"] == 140
     assert first_correct.json()["best_score"] == 100
 
     repeated = request(
@@ -109,7 +125,7 @@ def test_quiz_feedback_progresses_and_xp_is_idempotent(
     )
     assert repeated.status_code == 201
     assert repeated.json()["xp_awarded"] == 0
-    assert _stats(database, learner_id).total_xp == 30
+    assert _stats(database, learner_id).total_xp == 140
 
     history = request(
         test_app,
@@ -248,19 +264,20 @@ def test_quiz_and_lab_pages_render_real_workflows(test_app: FastAPI) -> None:
     assert "Quiz chấm bởi backend" in quiz_page.text
     assert "question-00-01-01" in quiz_page.text
 
+    correct_answers = quiz_payload(learner_id, "b")["answers"]
+    assert isinstance(correct_answers, dict)
     submitted = request(
         test_app,
         "POST",
         f"/learners/{learner_id}/quizzes/quiz-00-01/submit",
         data={
-            "answer__question-00-01-01": "b",
-            "answer__question-00-01-02": "b",
-            "answer__question-00-01-03": "b",
+            f"answer__{question_id}": answer
+            for question_id, answer in correct_answers.items()
         },
     )
     assert submitted.status_code == 200
     assert "100%" in submitted.text
-    assert "30 XP" in submitted.text
+    assert "140 XP" in submitted.text
 
     lab_page = request(test_app, "GET", f"/learners/{learner_id}/labs/lab-00-01")
     assert lab_page.status_code == 200

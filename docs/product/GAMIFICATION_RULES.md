@@ -4,8 +4,11 @@
 
 - Complete required lesson: 20 XP
 - Correct quiz answer: 10 XP
+- First passing attempt for a quiz: bonus 40 XP
 - Complete lab: 100 XP
 - Complete lab without hints: bonus 30 XP
+- Administrator verifies a practice stage: 100 XP
+- Complete all fourteen verified practice stages: bonus 300 XP
 - Complete boss challenge: 300 XP
 - Complete capstone: 1000 XP
 
@@ -50,10 +53,11 @@ both the next XP threshold and these mastery gates are satisfied:
 | Nguyên Anh | 1000 | Modules 5–8 |
 | Hóa Thần | 1600 | Modules 9–11 |
 
-Module mastery means every required lesson is completed, every linked quiz is
-passed, and every required linked lab is passed. A breakthrough records only a
-realm event; it never awards XP and never alters assessment history. Ascension
-has no payment, urgency, loss, random reward, or client-submitted progress.
+Module mastery means every required lesson is completed and every linked quiz
+is passed. Practice-track completion is an independent certificate gate. A
+breakthrough records only a realm event; it never awards XP and never alters
+assessment history. Ascension has no payment, urgency, loss, random reward, or
+client-submitted progress.
 
 ## Badges
 
@@ -88,7 +92,7 @@ records for the current UTC+7 learning day:
 
 - submit one quiz attempt;
 - answer three quiz questions correctly;
-- submit one lab attempt;
+- submit or advance one practice stage;
 - earn 50 XP;
 - complete two meaningful actions.
 
@@ -110,7 +114,7 @@ A learning day counts when the learner completes at least one meaningful action:
 
 - required lesson;
 - quiz attempt;
-- lab attempt;
+- practice-stage submission or verified pass;
 - capstone milestone.
 
 Opening the website alone does not count.

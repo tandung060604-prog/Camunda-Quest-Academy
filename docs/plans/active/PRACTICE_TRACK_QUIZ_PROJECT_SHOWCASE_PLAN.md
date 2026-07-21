@@ -2,7 +2,7 @@
 
 ## Trạng thái
 
-`PROPOSED` — chưa triển khai source code, schema hoặc thay đổi scoring.
+`COMPLETE` — implemented and fully validated on 2026-07-21.
 
 ## Mục tiêu
 
@@ -337,7 +337,7 @@ Schema tối thiểu:
 
 Files:
 
-- `docs/decisions/ADR-XXX-practice-replaces-required-labs.md`;
+- `docs/decisions/ADR-0004-practice-track-and-project-showcase.md`;
 - `docs/product/PRODUCT_SCOPE.md`;
 - `docs/product/CURRICULUM_MAP.md`;
 - `docs/product/ASSESSMENT_RULES.md`;
@@ -470,29 +470,23 @@ Acceptance:
 
 ## Definition of Done
 
-- [ ] 120 quiz questions và Vietnamese feedback coverage pass validation.
-- [ ] 14-day content có đủ 14 day, stable IDs và prerequisites.
-- [ ] Learner submit, admin review và practice XP hoạt động idempotent.
-- [ ] Dashboard, map, quests, streak và admin statistics dùng practice state.
-- [ ] Required lab gate được bỏ mà không xóa history hoặc XP.
-- [ ] Assessment v2 đúng 100% và certificate journey pass.
-- [ ] Smart Lab vẫn là capstone nội bộ được chấm.
-- [ ] OCR chỉ xuất hiện như project showcase và external link boundary.
-- [ ] Simulation Mode vẫn là default; Live Camunda vẫn optional.
-- [ ] Full Ruff, MyPy, pytest, content validation và smoke test pass.
+- [x] 120 quiz questions và Vietnamese feedback coverage pass validation.
+- [x] 14-day content có đủ 14 day, stable IDs và prerequisites.
+- [x] Learner submit, admin review và practice XP hoạt động idempotent.
+- [x] Dashboard, map, quests, streak và admin statistics dùng practice state.
+- [x] Required lab gate được bỏ mà không xóa history hoặc XP.
+- [x] Assessment v2 đúng 100% và certificate journey pass.
+- [x] Smart Lab vẫn là capstone nội bộ được chấm.
+- [x] OCR chỉ xuất hiện như project showcase và external link boundary.
+- [x] Simulation Mode vẫn là default; Live Camunda vẫn optional.
+- [x] Full Ruff, MyPy, pytest, content validation và smoke test pass.
 
-## Các thay đổi chưa được thực hiện trong tài liệu này
+## Tiến độ triển khai
 
-Tài liệu này chỉ là kế hoạch. Các source of truth sau chưa được sửa cho tới khi
-Phase 0 bắt đầu:
-
-- Product scope;
-- Curriculum map;
-- Assessment rules;
-- Gamification rules;
-- Data model;
-- API contract;
-- Content schema;
-- Certificate rules;
-- Current state, ngoài pointer cho biết kế hoạch này tồn tại nhưng chưa được
-  triển khai.
+- [x] Phase 0: ADR và source-of-truth đã chốt ngày 2026-07-20.
+- [x] Phase 1: Quiz expansion.
+- [x] Phase 2: Practice content và persistence.
+- [x] Phase 3: Practice UI và admin review.
+- [x] Phase 4: Assessment v2 và lab transition.
+- [x] Phase 5: OCR project showcase.
+- [x] Phase 6: Full validation và release.

@@ -117,12 +117,27 @@ changing progression or assessment authority.
 
 Smart Lab Purchase Approval.
 
+## Parallel 14-stage practice track
+
+The evidence-based Camunda 7 practice track is a separate ordered journey that
+maps real Modeler, Camunda Run, Tasklist, Cockpit, REST, worker, DMN, testing,
+and external-project evidence back to modules 0–11. A stage is not tied to a
+calendar deadline. Days 12–14 design, implement, and verify the OCR project in
+an external repository; the academy stores only bounded summaries and evidence
+references reviewed by a local administrator.
+
+Labs remain available as optional practice and preserve their historical IDs,
+attempts, hints, and XP. They are not required for module mastery or certificate
+eligibility under assessment policy v2.
+
 ## Minimum content target
 
 - 45 lessons
-- 80 quiz questions
-- 15 labs
+- 120 quiz questions: exactly 10 in each module 0–11
+- 15 optional legacy labs
+- 14 reviewed practice stages
 - 10 badges
 - 5 daily quests
 - 1 final assessment
 - 1 capstone
+- 1 content-only external project showcase

@@ -34,8 +34,10 @@
         {% set principal = request.state.principal %}
         <a href="/map{% if principal %}?learner_id={{ principal.learner_id }}{% endif %}" data-i18n="nav_map">Vân du Học đồ</a>
         <a href="/playground" data-i18n="nav_playground">Diễn Pháp Đài · BPMN</a>
+        <a href="/projects/ocr-bank-card-opening">Dự án OCR</a>
         {% if principal %}
           <a href="/learners/{{ principal.learner_id }}/dashboard">Động phủ</a>
+          <a href="/learners/{{ principal.learner_id }}/practice/14-day">14 chặng</a>
           <details class="account-menu">
             <summary>@{{ principal.username }}</summary>
             <div>

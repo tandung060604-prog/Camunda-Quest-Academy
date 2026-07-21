@@ -57,6 +57,195 @@
         "similar_example": "Notify support after four hours is measurable; improve response time is not."
       },
       "difficulty": "medium"
+    },
+    {
+      "id": "question-01-01-04",
+      "type": "single_choice",
+      "prompt": "Which item belongs in a process scope statement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A clear trigger and a clear end outcome"
+        },
+        {
+          "id": "b",
+          "text": "Every possible future feature"
+        },
+        {
+          "id": "c",
+          "text": "Only the BPMN file name"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "A useful boundary states where the process starts, where it ends, and what is outside it.",
+      "feedback": {
+        "misconception": "Scope is a business boundary, not a feature wish list.",
+        "conceptual_hint": "Identify the first accepted event and the final business result.",
+        "similar_example": "Order fulfillment may start at payment confirmation and end at delivery confirmation."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-01-01-05",
+      "type": "single_choice",
+      "prompt": "What is an actor in process discovery?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A person, role, or system that performs or receives work"
+        },
+        {
+          "id": "b",
+          "text": "Only a named employee"
+        },
+        {
+          "id": "c",
+          "text": "Any BPMN shape with an ID"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Actors include organizational roles and participating systems, not only individuals.",
+      "feedback": {
+        "misconception": "A role remains meaningful when the person changes.",
+        "conceptual_hint": "Ask who or what owns each handoff.",
+        "similar_example": "The Approver role and an ERP system can both participate in one process."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-01-01-06",
+      "type": "single_choice",
+      "prompt": "Which discovery question best exposes a painful handoff?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Where does work wait, bounce back, or require re-entry?"
+        },
+        {
+          "id": "b",
+          "text": "Which diagram color is preferred?"
+        },
+        {
+          "id": "c",
+          "text": "How many icons fit on one screen?"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Waiting, rework, and duplicate entry reveal coordination problems worth modeling.",
+      "feedback": {
+        "misconception": "Visual preferences do not explain process delay.",
+        "conceptual_hint": "Follow the work between actors and systems.",
+        "similar_example": "Copying a request from email into ERP often reveals a risky handoff."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-01-01-07",
+      "type": "single_choice",
+      "prompt": "Which metric makes a To-Be approval goal testable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Approvals should feel faster."
+        },
+        {
+          "id": "b",
+          "text": "Ninety percent of requests finish within four business hours."
+        },
+        {
+          "id": "c",
+          "text": "Use more automation where possible."
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "A percentage, population, and time limit create an observable target.",
+      "feedback": {
+        "misconception": "An aspiration without a measure cannot be accepted or rejected.",
+        "conceptual_hint": "Include a threshold and the cases it applies to.",
+        "similar_example": "A service desk can verify whether 95% of tickets receive a first response in one hour."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-01-01-08",
+      "type": "single_choice",
+      "prompt": "When should an exception path be included during discovery?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When it is a real, repeatable business outcome"
+        },
+        {
+          "id": "b",
+          "text": "Only after production fails"
+        },
+        {
+          "id": "c",
+          "text": "Whenever a diagram needs more shapes"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Known repeatable outcomes should be modeled before implementation.",
+      "feedback": {
+        "misconception": "Exceptions are not decorations or surprises by definition.",
+        "conceptual_hint": "Ask what staff do today when the normal condition is not met.",
+        "similar_example": "A missing document repeatedly causes a request-for-information path."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-01-01-09",
+      "type": "single_choice",
+      "prompt": "A workshop keeps adding unrelated departments to one process. What should the analyst do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Restate the agreed trigger, outcome, and out-of-scope list."
+        },
+        {
+          "id": "b",
+          "text": "Add every department to avoid disagreement."
+        },
+        {
+          "id": "c",
+          "text": "Delete the current As-Is evidence."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Returning to an agreed boundary controls scope creep without hiding dependencies.",
+      "feedback": {
+        "misconception": "More participants do not automatically make the process more complete.",
+        "conceptual_hint": "Use the boundary as a decision rule for new requests.",
+        "similar_example": "Payroll can be referenced as an external dependency without entering an onboarding MVP."
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "question-01-01-10",
+      "type": "single_choice",
+      "prompt": "A To-Be model removes a manual check but no policy owner approved the change. What is the main risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model may optimize away a required control."
+        },
+        {
+          "id": "b",
+          "text": "The BPMN IDs will become too short."
+        },
+        {
+          "id": "c",
+          "text": "Tasklist will change language automatically."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Process improvement must preserve required controls unless accountable owners change them.",
+      "feedback": {
+        "misconception": "Faster is not correct if compliance is silently removed.",
+        "conceptual_hint": "Trace each control to an owner and business rule.",
+        "similar_example": "Removing a four-eyes payment review may reduce time while increasing fraud risk."
+      },
+      "difficulty": "hard"
     }
-  ]
+]
 }

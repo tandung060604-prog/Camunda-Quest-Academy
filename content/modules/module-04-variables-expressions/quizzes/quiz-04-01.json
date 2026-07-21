@@ -219,6 +219,60 @@
         "similar_example": "Apply the same distinction to Variables and Expressions in Smart Lab Purchase Approval."
       },
       "difficulty": "medium"
+    },
+    {
+      "id": "question-04-01-09",
+      "type": "single_choice",
+      "prompt": "A gateway compares amount > 1000, but amount arrived as the string '1500'. What should be fixed first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Normalize and validate the variable type at the input boundary."
+        },
+        {
+          "id": "b",
+          "text": "Add more outgoing gateway arrows."
+        },
+        {
+          "id": "c",
+          "text": "Rename the process definition."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Typed numeric data should be established before an expression performs numeric comparison.",
+      "feedback": {
+        "misconception": "A value that looks numeric is not necessarily a numeric variable.",
+        "conceptual_hint": "Inspect the REST variable type and mapping before changing the condition.",
+        "similar_example": "Sorting text '10' and '2' differs from sorting numbers 10 and 2."
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "question-04-01-10",
+      "type": "single_choice",
+      "prompt": "A service receives the full customer object but needs only customerId. What is the safer mapping?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Map only customerId into the task and map back only required outputs."
+        },
+        {
+          "id": "b",
+          "text": "Expose every process variable to the service."
+        },
+        {
+          "id": "c",
+          "text": "Store the object in every local scope."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Narrow input/output mapping reduces coupling and accidental data exposure.",
+      "feedback": {
+        "misconception": "Convenient broad access creates hidden dependencies.",
+        "conceptual_hint": "List the minimum fields required by the task contract.",
+        "similar_example": "A shipping service needs an address, not the applicant's entire financial record."
+      },
+      "difficulty": "medium"
     }
-  ]
+]
 }

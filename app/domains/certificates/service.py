@@ -45,6 +45,8 @@ SKILLS = [
     "Message correlation",
     "Error handling and testing",
 ]
+ASSESSMENT_POLICY_VERSION = "v2-practice-2026-07-20"
+LEGACY_ASSESSMENT_POLICY_VERSION = "v1-legacy-lab"
 
 
 def _timestamp(value: datetime) -> str:
@@ -65,6 +67,8 @@ def _hash_payload(certificate: Certificate) -> bytes:
         "project_name": certificate.project_name,
         "skills": json.loads(certificate.skills_json),
     }
+    if certificate.assessment_policy_version != LEGACY_ASSESSMENT_POLICY_VERSION:
+        payload["assessment_policy_version"] = certificate.assessment_policy_version
     return json.dumps(
         payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True
     ).encode("utf-8")
@@ -115,6 +119,7 @@ class CertificateService:
             classification=eligibility.classification,
             skills_json=json.dumps(SKILLS, ensure_ascii=False),
             project_name=PROJECT_NAME,
+            assessment_policy_version=ASSESSMENT_POLICY_VERSION,
             issued_at=issued_at,
             verification_hash="",
             status="valid",
@@ -197,6 +202,7 @@ class CertificateService:
             final_score=certificate.final_score,
             classification=certificate.classification,
             project_name=certificate.project_name,
+            assessment_policy_version=certificate.assessment_policy_version,
             issued_at=certificate.issued_at,
             disclaimer=DISCLAIMER,
         )
@@ -226,6 +232,7 @@ class CertificateService:
             classification=certificate.classification,
             skills=json.loads(certificate.skills_json),
             project_name=certificate.project_name,
+            assessment_policy_version=certificate.assessment_policy_version,
             issued_at=certificate.issued_at,
             status=certificate.status,  # type: ignore[arg-type]
             verification_url=self._verification_url(certificate.certificate_code),

@@ -1,0 +1,126 @@
+id: ocr-bank-card-opening
+title: Mở thẻ ngân hàng có OCR hỗ trợ
+status: design
+summary: Dự án nhóm dùng Camunda 7 điều phối quy trình mở thẻ; Python OCR Worker trích xuất dữ liệu từ ảnh thẻ thử nghiệm, trả process variables và để BPMN quyết định tiếp tục tự động, chuyển người duyệt hoặc yêu cầu tải lại.
+problem: Nhập tay dữ liệu định danh làm chậm onboarding và dễ sai. MVP chứng minh workflow engine có thể tách điều phối, human-in-the-loop và error handling khỏi pipeline OCR; toàn bộ code, model và dữ liệu ảnh nằm trong repository dự án độc lập.
+business_value:
+  - Rút ngắn thao tác nhập lại dữ liệu từ ảnh.
+  - Giữ Manual Review cho trường hợp confidence thấp.
+  - Theo dõi retry, incident và outcome trong Camunda 7.
+  - Tạo bằng chứng đo được thay vì chỉ demo OCR riêng lẻ.
+workflow_steps:
+  - id: upload
+    title: Nhận ảnh thử nghiệm
+    owner: Ứng dụng dự án bên ngoài
+    description: Khách hàng tải ảnh thẻ giả lập; Academy không nhận hoặc lưu file này.
+    output: image_reference và application_id
+  - id: orchestrate
+    title: Camunda tạo External Task
+    owner: Camunda 7
+    description: Process tới topic extract-id-card và khóa task cho worker đủ thời gian.
+    output: External Task contract có typed variables
+  - id: extract
+    title: Tiền xử lý và OCR
+    owner: Python OCR Worker
+    description: Chuẩn hóa góc, độ sáng, contrast rồi trích xuất các trường cần thiết.
+    output: normalized fields và field confidence
+  - id: route
+    title: Đánh giá chất lượng
+    owner: Camunda 7 + DMN/BPMN
+    description: Kết hợp completeness và confidence để chọn một trong ba outcome.
+    output: Auto Continue, Manual Review hoặc Request Reupload
+  - id: continue
+    title: Tiếp tục onboarding
+    owner: Camunda 7
+    description: Human Review chỉ xuất hiện khi dữ liệu chưa đủ chắc chắn; technical failure dùng retry/incident.
+    output: outcome có log và bằng chứng
+architecture_boundary:
+  - component: Camunda Quest Academy
+    responsibility: Chỉ giới thiệu workflow, scope, milestone, acceptance và reference tiến độ.
+    location: academy
+  - component: Camunda 7 Process Engine
+    responsibility: Điều phối BPMN, External Task, Human Review, retry và incident.
+    location: external_project
+  - component: Python OCR Worker
+    responsibility: Tiền xử lý ảnh, OCR, normalize, confidence và hoàn thành External Task.
+    location: external_project
+  - component: Synthetic ID fixtures
+    responsibility: Cung cấp dữ liệu test không phải giấy tờ thật, có nhãn điều kiện và expected outcome.
+    location: external_project
+scope:
+  - Một BPMN mở thẻ với ba routing outcome.
+  - Một Python External Task Worker cho topic extract-id-card.
+  - OCR các trường ID thử nghiệm, họ tên, ngày sinh và ngày hết hạn.
+  - Confidence/completeness rules và Human-in-the-Loop.
+  - Ít nhất 10 ảnh thẻ giả lập có biến thể chất lượng.
+  - Retry, BPMN Error, incident, logging đã che dữ liệu và báo cáo test.
+out_of_scope:
+  - Xác minh danh tính pháp lý hoặc eKYC production.
+  - Lưu ảnh CCCD thật trong Academy.
+  - Huấn luyện model OCR hoặc object detection mới.
+  - Nhúng worker, OCR dependency hay background polling vào Academy.
+  - Cam kết độ chính xác production hoặc tuân thủ ngân hàng thực tế.
+milestones:
+  - id: design
+    title: Workflow và architecture contract
+    status: in_progress
+    acceptance: BPMN v1, variable contract, privacy boundary và ba outcome được mentor chấp nhận.
+  - id: implementation
+    title: External OCR Worker
+    status: planned
+    acceptance: Worker xử lý fixture giả lập và trả normalized variables end-to-end.
+  - id: validation
+    title: Test matrix và failure recovery
+    status: planned
+    acceptance: Ít nhất 10 case cùng retry/incident có expected/actual và proof.
+  - id: demo
+    title: Report và demo 3–5 phút
+    status: planned
+    acceptance: Demo tái lập được, báo cáo nêu kết quả thật, limitation và hướng cải tiến.
+acceptance_criteria:
+  - BPMN executable chạy trên Camunda 7 và không giả là Simulation Mode.
+  - Worker fetch/lock/complete đúng topic, worker ID và idempotency boundary.
+  - Mọi case trả đúng một trong ba outcome đã định nghĩa.
+  - Technical failure dùng retry/incident; confidence thấp không bị coi là technical error.
+  - Không dùng ảnh giấy tờ thật trong repository, proof hoặc demo công khai.
+  - README, setup, architecture và test report cho phép mentor kiểm tra lại.
+test_matrix:
+  - id: "001"
+    condition: Ảnh sạch, font lớn
+    expected_outcome: Auto Continue
+  - id: "002"
+    condition: Ảnh sạch, tên dài
+    expected_outcome: Auto Continue
+  - id: "003"
+    condition: Xoay +3 độ
+    expected_outcome: Auto Continue
+  - id: "004"
+    condition: Xoay -5 độ
+    expected_outcome: Manual Review
+  - id: "005"
+    condition: Ánh sáng tối
+    expected_outcome: Manual Review
+  - id: "006"
+    condition: Contrast thấp
+    expected_outcome: Manual Review
+  - id: "007"
+    condition: Gaussian blur
+    expected_outcome: Manual Review
+  - id: "008"
+    condition: Biến dạng phối cảnh
+    expected_outcome: Manual Review
+  - id: "009"
+    condition: Che một phần ngày sinh
+    expected_outcome: Manual Review
+  - id: "010"
+    condition: Thiếu ID thử nghiệm
+    expected_outcome: Request Reupload
+deliverables:
+  - BPMN và DMN source trong repository độc lập.
+  - Python OCR Worker và dependency lock nhỏ gọn.
+  - 10+ synthetic fixtures cùng nhãn expected outcome.
+  - Unit/integration/end-to-end test results.
+  - README, setup guide, architecture và final report.
+  - Demo 3–5 phút và link release khi sẵn sàng.
+repository_url: null
+demo_url: null

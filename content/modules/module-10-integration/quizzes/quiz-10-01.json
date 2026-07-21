@@ -219,6 +219,60 @@
         "similar_example": "Apply the same distinction to Integration in Smart Lab Purchase Approval."
       },
       "difficulty": "medium"
+    },
+    {
+      "id": "question-10-01-09",
+      "type": "single_choice",
+      "prompt": "An upstream Camunda REST error body includes server details. What should the academy return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A stable local error without credentials, configured URL, or raw upstream body"
+        },
+        {
+          "id": "b",
+          "text": "The full upstream response and Authorization header"
+        },
+        {
+          "id": "c",
+          "text": "A fake successful deployment"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "The adapter should preserve a stable error boundary and avoid leaking connection details.",
+      "feedback": {
+        "misconception": "Debug information can contain secrets or deployment topology.",
+        "conceptual_hint": "Log and return only bounded, intentionally selected fields.",
+        "similar_example": "A payment proxy reports payment_unavailable without returning the provider API key."
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "question-10-01-10",
+      "type": "single_choice",
+      "prompt": "Why use enable-duplicate-filtering when deploying an unchanged BPMN resource?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To avoid creating unnecessary duplicate deployment versions"
+        },
+        {
+          "id": "b",
+          "text": "To delete all running instances"
+        },
+        {
+          "id": "c",
+          "text": "To bypass BPMN XML validation"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Duplicate filtering can prevent a new deployment when the submitted resources are unchanged.",
+      "feedback": {
+        "misconception": "Deployment versioning and instance deletion are separate concerns.",
+        "conceptual_hint": "Compare resource content, not only the deployment name.",
+        "similar_example": "A CI retry should not create another identical process version."
+      },
+      "difficulty": "medium"
     }
-  ]
+]
 }

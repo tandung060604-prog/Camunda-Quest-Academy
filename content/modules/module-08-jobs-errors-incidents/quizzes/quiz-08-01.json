@@ -219,6 +219,60 @@
         "similar_example": "Apply the same distinction to Jobs, Errors, and Incidents in Smart Lab Purchase Approval."
       },
       "difficulty": "medium"
+    },
+    {
+      "id": "question-08-01-09",
+      "type": "single_choice",
+      "prompt": "A failed job has zero retries. What operational state should you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An incident requiring investigation or retry correction"
+        },
+        {
+          "id": "b",
+          "text": "Automatic successful completion"
+        },
+        {
+          "id": "c",
+          "text": "A new process definition version"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Exhausted retries normally create an incident that remains until the cause and retry state are addressed.",
+      "feedback": {
+        "misconception": "Retry exhaustion does not turn failure into success.",
+        "conceptual_hint": "Inspect the exception, variables, and failed activity before increasing retries.",
+        "similar_example": "Fixing a missing endpoint and resetting retries can resume the same instance."
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "question-08-01-10",
+      "type": "single_choice",
+      "prompt": "Why can placing async-before before a risky Service Task improve recoverability?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It creates a transaction boundary and a retryable job before the task."
+        },
+        {
+          "id": "b",
+          "text": "It converts every error into a business approval."
+        },
+        {
+          "id": "c",
+          "text": "It removes all persisted process state."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "The job executor can retry from the asynchronous continuation without repeating the previous transaction.",
+      "feedback": {
+        "misconception": "Asynchronous continuation changes transaction boundaries, not business meaning.",
+        "conceptual_hint": "Identify what should commit before the risky call begins.",
+        "similar_example": "Persisting an accepted order before calling shipping avoids repeating order intake."
+      },
+      "difficulty": "hard"
     }
-  ]
+]
 }

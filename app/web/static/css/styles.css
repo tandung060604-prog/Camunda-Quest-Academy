@@ -2061,3 +2061,127 @@ body.admin-page main { width: min(104rem, calc(100% - 2rem)); }
   .region-checklist li { grid-template-columns: auto minmax(0, 1fr); }
   .region-checklist li a { grid-column: 2; }
 }
+/* Reviewed 14-stage practice track */
+.project-showcase {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 2rem auto 5rem;
+}
+
+.project-hero,
+.project-problem,
+.project-scope-grid,
+.project-acceptance-grid,
+.project-showcase-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.project-hero,
+.project-infographic,
+.project-problem,
+.project-boundary,
+.project-scope-grid > section,
+.project-acceptance-grid > section,
+.project-privacy-note,
+.project-showcase-preview {
+  margin: 1.2rem 0;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 1.2rem;
+  background: color-mix(in srgb, var(--surface) 93%, transparent);
+}
+
+.project-hero { align-items: end; grid-template-columns: minmax(0, 2fr) minmax(220px, .7fr); }
+.project-links { display: grid; gap: .7rem; }
+.project-links > span { padding: .7rem; border: 1px dashed var(--border); border-radius: .6rem; }
+.project-status { display: flex; flex-wrap: wrap; gap: .6rem; align-items: baseline; margin-top: 1rem; }
+.project-status strong { text-transform: uppercase; color: var(--accent); }
+.project-status small { flex-basis: 100%; }
+.project-infographic img { width: 100%; height: auto; border-radius: .8rem; border: 1px solid var(--border); }
+.project-step-grid, .project-milestones { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+.project-step-grid li, .project-milestones li { padding: 1.1rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); }
+.project-step-grid li > span { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; color: var(--surface); background: var(--accent); font-weight: 800; }
+.project-milestones li > span { text-transform: uppercase; font-size: .78rem; color: var(--accent); }
+.outcome { display: inline-flex; padding: .25rem .55rem; border-radius: 99px; font-weight: 700; }
+.outcome-auto-continue { background: color-mix(in srgb, #35a36d 24%, var(--surface)); }
+.outcome-manual-review { background: color-mix(in srgb, #d98b2b 24%, var(--surface)); }
+.outcome-request-reupload { background: color-mix(in srgb, #d64b4b 22%, var(--surface)); }
+.project-privacy-note { border-left: 4px solid var(--accent-warm); }
+.project-showcase-preview { align-items: center; }
+
+.practice-track-shell,
+.practice-day-shell {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 2rem auto 5rem;
+}
+
+.practice-track-hero,
+.practice-day-hero,
+.practice-track-preview,
+.practice-review-card {
+  border: 1px solid var(--border);
+  border-radius: 1.4rem;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+
+.practice-track-hero,
+.practice-day-hero,
+.practice-track-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+.practice-score-card { min-width: min(100%, 260px); }
+.practice-score-card > strong { display: block; font-size: 2.7rem; }
+.practice-progress { height: .65rem; overflow: hidden; border-radius: 99px; background: var(--surface-strong); margin: .7rem 0; }
+.practice-progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-warm)); }
+.practice-policy { border-left: 3px solid var(--accent); padding-left: 1rem; }
+
+.practice-day-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; padding: 0; margin: 2rem 0; list-style: none; }
+.practice-day-card { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1.2rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); }
+.practice-day-card > a, .practice-day-card > span:last-child { grid-column: 1 / -1; }
+.practice-day-card.is-locked { opacity: .62; }
+.practice-day-number { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; color: var(--surface); background: var(--accent); font-weight: 800; }
+.practice-status { display: inline-flex; width: fit-content; padding: .25rem .65rem; border-radius: 99px; background: var(--surface-strong); font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+.status-passed .practice-status, .practice-status.status-passed { background: color-mix(in srgb, #35a36d 24%, var(--surface)); }
+.status-changes_requested .practice-status, .practice-status.status-changes_requested { background: color-mix(in srgb, #d88045 25%, var(--surface)); }
+.status-submitted .practice-status, .practice-status.status-submitted { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+
+.practice-day-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, .8fr); gap: 1.5rem; margin: 1.5rem 0; }
+.practice-copy,
+.practice-requirements,
+.practice-feedback,
+.practice-submission-summary,
+.practice-submit-panel { padding: 1.4rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); }
+.practice-requirements { align-self: start; }
+.practice-submit-form, .practice-review-form { display: grid; gap: 1rem; }
+.practice-submit-form label, .practice-review-form label { display: grid; gap: .4rem; }
+.practice-submit-form fieldset { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; border: 1px solid var(--border); border-radius: .8rem; }
+.practice-submit-form textarea, .practice-review-form textarea { resize: vertical; }
+.practice-footer-actions { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+.practice-waiting { padding: 1rem; border: 1px dashed var(--border); border-radius: .8rem; }
+.practice-track-preview { width: 100%; margin: 1.5rem 0; }
+
+.practice-review-list { display: grid; gap: 1rem; }
+.practice-review-card { padding: 1.3rem; }
+.practice-review-card > header { display: flex; justify-content: space-between; gap: 1rem; }
+.practice-review-form { grid-template-columns: minmax(140px, .5fr) minmax(100px, .3fr) minmax(260px, 2fr) auto; align-items: end; }
+
+@media (max-width: 780px) {
+  .project-hero,
+  .project-problem,
+  .project-scope-grid,
+  .project-acceptance-grid,
+  .project-showcase-preview,
+  .practice-track-hero,
+  .practice-day-hero,
+  .practice-track-preview,
+  .practice-day-layout { display: grid; grid-template-columns: 1fr; }
+  .practice-submit-form fieldset,
+  .practice-review-form { grid-template-columns: 1fr; }
+}

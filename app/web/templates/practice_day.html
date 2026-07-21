@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}{{ day.id }} · {{ day.title }} · {{ app_name }}{% endblock %}
+{% block body_attrs %}class="practice-page"{% endblock %}
+
+{% block content %}
+  <article class="practice-day-shell" aria-labelledby="day-title">
+    <header class="practice-day-hero">
+      <div class="practice-day-number">{{ '%02d' | format(day.order) }}</div>
+      <div>
+        <p class="eyebrow">Thực chiến Camunda · {{ day.estimated_minutes }} phút</p>
+        <h1 id="day-title">{{ day.title }}</h1>
+        <p>{{ day.xp_reward }} XP chỉ được cấp sau khi mentor/admin duyệt đạt.</p>
+      </div>
+      <span class="practice-status status-{{ day.status }}">
+        {% if day.status == 'passed' %}Đã duyệt {{ day.score }}/100{% elif day.status == 'submitted' %}Đang chờ duyệt{% elif day.status == 'changes_requested' %}Cần chỉnh sửa · {{ day.score }}/100{% else %}Chưa nộp{% endif %}
+      </span>
+    </header>
+
+    <div class="practice-day-layout">
+      <section class="lesson-content practice-copy">{{ day.content_html | safe }}</section>
+      <aside class="practice-requirements">
+        <h2>Checklist</h2>
+        <ul>{% for item in day.checklist %}<li>{{ item }}</li>{% endfor %}</ul>
+        <h2>Bằng chứng bắt buộc</h2>
+        <ul>{% for item in day.required_evidence %}<li>{{ item }}</li>{% endfor %}</ul>
+        <h2>Rubric review</h2>
+        <ul>{% for item in day.review_rubric %}<li>{{ item }}</li>{% endfor %}</ul>
+      </aside>
+    </div>
+
+    {% if day.review_feedback %}
+      <section class="practice-feedback" aria-labelledby="review-feedback-title">
+        <h2 id="review-feedback-title">Feedback của mentor</h2>
+        <p>{{ day.review_feedback }}</p>
+      </section>
+    {% endif %}
+
+    {% if day.summary %}
+      <section class="practice-submission-summary" aria-labelledby="submitted-title">
+        <h2 id="submitted-title">Bài đã nộp</h2>
+        <p>{{ day.summary }}</p>
+        <ul>{% for reference in day.evidence_references %}<li><a href="{{ reference.url }}" target="_blank" rel="noopener noreferrer">{{ reference.label }}</a></li>{% endfor %}</ul>
+      </section>
+    {% endif %}
+
+    {% if day.available and day.status != 'passed' and day.status != 'submitted' %}
+      <section class="practice-submit-panel" aria-labelledby="submit-title">
+        <h2 id="submit-title">{% if day.status == 'changes_requested' %}Nộp lại sau chỉnh sửa{% else %}Nộp bằng chứng{% endif %}</h2>
+        <p>Chỉ dùng link HTTPS tới commit, GitHub file hoặc proof bên ngoài. Không upload ảnh CCCD hoặc dữ liệu định danh thật vào Academy.</p>
+        {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+        <form method="post" action="/learners/{{ learner_id }}/practice/14-day/{{ day.id }}/submit" class="practice-submit-form">
+          <label>Tóm tắt đã nghiên cứu và hoàn thành
+            <textarea name="summary" minlength="20" maxlength="2000" rows="6" required>{{ values.get('summary', '') }}</textarea>
+          </label>
+          {% for index in range(1, 4) %}
+            <fieldset>
+              <legend>Bằng chứng {{ index }}{% if index > 1 %} (tùy chọn){% endif %}</legend>
+              <label>Nhãn<input name="evidence_label_{{ index }}" maxlength="80" value="{{ values.get('evidence_label_' ~ index, '') }}"{% if index == 1 %} required{% endif %}></label>
+              <label>HTTPS URL<input name="evidence_url_{{ index }}" type="url" maxlength="500" value="{{ values.get('evidence_url_' ~ index, '') }}"{% if index == 1 %} required{% endif %}></label>
+            </fieldset>
+          {% endfor %}
+          <button type="submit">Gửi mentor duyệt</button>
+        </form>
+      </section>
+    {% elif day.status == 'submitted' %}
+      <p class="practice-waiting">Bài đã khóa chỉnh sửa trong lúc chờ mentor review.</p>
+    {% elif not day.available %}
+      <p class="practice-waiting">Chặng này mở khi {{ day.prerequisite_day }} được duyệt đạt.</p>
+    {% endif %}
+
+    <nav class="practice-footer-actions"><a class="health-link" href="/learners/{{ learner_id }}/practice/14-day">Về lộ trình 14 chặng</a></nav>
+  </article>
+{% endblock %}

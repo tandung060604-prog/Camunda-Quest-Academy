@@ -219,6 +219,60 @@
         "similar_example": "Apply the same distinction to Testing and Production Thinking in Smart Lab Purchase Approval."
       },
       "difficulty": "medium"
+    },
+    {
+      "id": "question-11-01-09",
+      "type": "single_choice",
+      "prompt": "A new process version removes an activity that running instances currently wait at. What is required before migration?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A valid mapping from the old activity to an appropriate target in the new definition"
+        },
+        {
+          "id": "b",
+          "text": "Only a new diagram color"
+        },
+        {
+          "id": "c",
+          "text": "Deleting the old deployment immediately"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Migration must map active execution positions to compatible activities in the target definition.",
+      "feedback": {
+        "misconception": "Deploying a version does not automatically relocate running tokens.",
+        "conceptual_hint": "Inventory active states and variables before planning mappings.",
+        "similar_example": "An approval token may map to a renamed approval task with compatible semantics."
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "question-11-01-10",
+      "type": "single_choice",
+      "prompt": "Which evidence best proves an incident recovery test succeeded?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The root cause was fixed, retries resumed, the incident cleared, and the instance reached the expected state."
+        },
+        {
+          "id": "b",
+          "text": "The error message was hidden from the UI."
+        },
+        {
+          "id": "c",
+          "text": "A new empty process instance was started."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Recovery evidence must connect the fix to the original affected instance and its resulting state.",
+      "feedback": {
+        "misconception": "Removing visibility is not the same as restoring execution.",
+        "conceptual_hint": "Track the same process instance before and after remediation.",
+        "similar_example": "After restoring an endpoint, the failed order job completes and the order reaches shipment."
+      },
+      "difficulty": "hard"
     }
-  ]
+]
 }

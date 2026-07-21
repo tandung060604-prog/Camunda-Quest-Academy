@@ -73,7 +73,7 @@ def test_completion_updates_level_badge_quests_and_unlocks(
         "/api/quizzes/quiz-00-01/attempts",
         json=quiz_payload(learner_id, "b"),
     )
-    assert quiz.json()["xp_awarded"] == 30
+    assert quiz.json()["xp_awarded"] == 140
     lab = request(
         test_app,
         "POST",
@@ -81,16 +81,28 @@ def test_completion_updates_level_badge_quests_and_unlocks(
         json={"learner_id": learner_id, "submission": valid_orientation_submission()},
     )
     assert lab.json()["xp_awarded"] == 130
+    practice = request(
+        test_app,
+        "POST",
+        f"/api/learners/{learner_id}/practice-tracks/camunda-7-14-day/days/day-01/submit",
+        json={
+            "summary": "Completed the first Camunda practice stage with traceable proof.",
+            "evidence_references": [
+                {"label": "Proof", "url": "https://github.com/example/proof"}
+            ],
+        },
+    )
+    assert practice.status_code == 201
 
     gamification = request(test_app, "GET", f"/api/learners/{learner_id}/gamification")
     assert gamification.status_code == 200
     state = gamification.json()
-    assert state["total_xp"] == 180
+    assert state["total_xp"] == 290
     assert state["level"]["number"] == 2
     assert state["level"]["name"] == "BPMN Apprentice"
     assert state["level"]["realm_vi"] == "Luyện Khí"
     assert state["level"]["realm_en"] == "Qi Refining"
-    assert state["level"]["progress_percent"] == 33
+    assert state["level"]["progress_percent"] == 94
     assert state["cultivation"]["realm_number"] == 1
     assert state["cultivation"]["realm_vi"] == "Khai Mạch"
     assert state["cultivation"]["xp_ready"] is True
@@ -120,7 +132,6 @@ def test_completion_updates_level_badge_quests_and_unlocks(
     assert [task["kind"] for task in module_states[0]["tasks"]] == [
         "lesson",
         "quiz",
-        "lab",
     ]
     assert module_states[0]["next_action_label"].startswith("Open the next region")
     assert module_states[1]["locked"] is False
@@ -133,7 +144,7 @@ def test_completion_updates_level_badge_quests_and_unlocks(
     )
     assert repeat_lesson.json()["xp_awarded"] == 0
     refreshed = request(test_app, "GET", f"/api/learners/{learner_id}/gamification")
-    assert refreshed.json()["total_xp"] == 180
+    assert refreshed.json()["total_xp"] == 290
 
     breakthrough = request(
         test_app,

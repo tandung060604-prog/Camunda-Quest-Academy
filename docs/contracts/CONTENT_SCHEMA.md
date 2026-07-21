@@ -136,6 +136,10 @@ region. Locale paths are relative to the content root and must remain inside it.
 `complete: true` means content validation requires an entry for every canonical
 module, lesson, quiz, quiz question, lab, and glossary term.
 
+Every module 0–11 canonical quiz contains exactly ten questions. The complete
+course bank therefore contains exactly 120 questions, and every complete locale
+pack contains presentation fields for all 120.
+
 ## Locale pack JSON
 
 The canonical English files own IDs, order, prerequisites, timing, XP, passing
@@ -191,3 +195,39 @@ quiz explanations and staged feedback remain private in every locale.
 
 Lesson and lab bodies support headings, paragraphs, ordered and unordered lists,
 bold text, emphasis, inline code, and fenced code blocks. Raw HTML is escaped.
+
+## Practice track
+
+`content/practice/track.yaml` defines one ordered track:
+
+```yaml
+id: camunda-7-14-day
+title: 14-Day Camunda 7 Practice
+description: Ordered practice stages without calendar deadlines.
+days:
+  - days/day-01.md
+```
+
+Each day Markdown file has required front matter fields `id`, `order`, `title`,
+`objectives`, `prerequisite_day`, `estimated_minutes`, `checklist`,
+`required_evidence`, `expected_artifacts`, `review_rubric`, `xp_reward`, and
+optional `module_ids`. Day IDs are `day-01` through `day-14`; order is contiguous;
+the first prerequisite is null and every later day references the preceding day.
+Each day body uses the headings `Overview`, `Tasks`, `Evidence`, `Review`, and
+`Summary`. Practice content is Vietnamese-first and does not inherit quiz scoring
+or private answer fields.
+
+## Project showcase
+
+`content/projects/ocr-bank-card-opening.yaml` contains presentation-only data:
+
+- `id`, `title`, `status`, `summary`, `problem`, and `business_value`;
+- ordered `workflow_steps` and `architecture_boundary` items;
+- `scope`, `out_of_scope`, `milestones`, `acceptance_criteria`, and `deliverables`;
+- a bounded `test_matrix` of named condition/expected-outcome rows;
+- optional HTTPS `repository_url` and `demo_url`.
+
+The project loader rejects unknown keys, non-HTTPS external URLs, and missing
+required sections. Project content cannot define executable commands,
+dependencies, uploads, worker settings, XP, assessment progress, or runtime
+health claims.

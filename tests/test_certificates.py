@@ -1,6 +1,7 @@
 """Final assessment, weighted eligibility, PDF, and verification tests."""
 
 from dataclasses import replace
+import json
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -12,6 +13,8 @@ from app.domains.assessments.validators import valid_structured_submission
 from app.domains.certificates.catalog import BOSS_CHALLENGES, QUESTIONS
 from app.domains.certificates.models import Certificate
 from app.domains.curriculum.service import get_curriculum_service
+from app.domains.practice.models import PracticeDayProgress
+from app.domains.profiles.models import utc_now
 from tests.test_assessments import (
     create_learner,
     request,
@@ -60,6 +63,7 @@ def _lab(
 
 
 def _complete_seeded_curriculum(test_app: FastAPI, learner_id: str) -> None:
+    catalog = get_curriculum_service().catalog
     request(
         test_app, "POST", f"/api/learners/{learner_id}/lessons/lesson-00-01/complete"
     )
@@ -67,7 +71,10 @@ def _complete_seeded_curriculum(test_app: FastAPI, learner_id: str) -> None:
         test_app,
         learner_id,
         "quiz-00-01",
-        {"question-00-01-01": "b", "question-00-01-02": "b", "question-00-01-03": "b"},
+        {
+            item.id: item.correct_answer
+            for item in catalog.quizzes["quiz-00-01"].questions
+        },
     )
     _lab(test_app, learner_id, "lab-00-01", valid_orientation_submission())
 
@@ -78,7 +85,10 @@ def _complete_seeded_curriculum(test_app: FastAPI, learner_id: str) -> None:
         test_app,
         learner_id,
         "quiz-01-01",
-        {"question-01-01-01": "b", "question-01-01-02": "b", "question-01-01-03": "c"},
+        {
+            item.id: item.correct_answer
+            for item in catalog.quizzes["quiz-01-01"].questions
+        },
     )
     _lab(
         test_app,
@@ -109,7 +119,10 @@ def _complete_seeded_curriculum(test_app: FastAPI, learner_id: str) -> None:
         test_app,
         learner_id,
         "quiz-02-01",
-        {"question-02-01-01": "b", "question-02-01-02": "b", "question-02-01-03": "b"},
+        {
+            item.id: item.correct_answer
+            for item in catalog.quizzes["quiz-02-01"].questions
+        },
     )
     _lab(
         test_app,
@@ -131,7 +144,6 @@ def _complete_seeded_curriculum(test_app: FastAPI, learner_id: str) -> None:
         },
     )
 
-    catalog = get_curriculum_service().catalog
     for module in sorted(catalog.modules.values(), key=lambda item: item.order):
         if module.order < 3:
             continue
@@ -171,6 +183,39 @@ def _complete_seeded_curriculum(test_app: FastAPI, learner_id: str) -> None:
                 )
 
 
+def _complete_practice(test_app: FastAPI, learner_id: str) -> None:
+    database = test_app.state.database
+    now = utc_now()
+    with database.session_factory() as session:
+        for day_number in range(1, 15):
+            session.add(
+                PracticeDayProgress(
+                    learner_id=learner_id,
+                    track_id="camunda-7-14-day",
+                    day_id=f"day-{day_number:02d}",
+                    status="passed",
+                    score=100,
+                    submission_payload=json.dumps(
+                        {
+                            "summary": "Completed practice evidence for eligibility.",
+                            "evidence_references": [
+                                {
+                                    "label": "Proof",
+                                    "url": "https://github.com/example/proof",
+                                }
+                            ],
+                        }
+                    ),
+                    review_feedback="Passed by test mentor.",
+                    submitted_at=now,
+                    reviewed_at=now,
+                    passed_at=now,
+                    updated_at=now,
+                )
+            )
+        session.commit()
+
+
 def _complete_capstone(test_app: FastAPI, learner_id: str) -> None:
     for milestone in MILESTONES:
         response = request(
@@ -203,6 +248,7 @@ def _pass_final_assessment(test_app: FastAPI, learner_id: str) -> None:
 def _eligible_learner(test_app: FastAPI) -> str:
     learner_id = create_learner(test_app, "Nguyễn Lan Anh")
     _complete_seeded_curriculum(test_app, learner_id)
+    _complete_practice(test_app, learner_id)
     _complete_capstone(test_app, learner_id)
     _pass_final_assessment(test_app, learner_id)
     return learner_id
@@ -286,8 +332,8 @@ def test_weighted_eligibility_and_pdf_certificate_are_idempotent(
         test_app, "GET", f"/api/learners/{learner_id}/assessment"
     ).json()
     assert eligibility["eligible"] is True
-    assert eligibility["final_score"] == 80
-    assert eligibility["classification"] == "Completed"
+    assert eligibility["final_score"] == 85
+    assert eligibility["classification"] == "Proficient"
     assert (
         next(
             item

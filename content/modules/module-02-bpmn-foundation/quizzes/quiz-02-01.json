@@ -57,6 +57,195 @@
         "similar_example": "task_persist_decision can remain stable while its visible label is translated."
       },
       "difficulty": "medium"
+    },
+    {
+      "id": "question-02-01-04",
+      "type": "single_choice",
+      "prompt": "Which flow connects activities inside the same BPMN process?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sequence Flow"
+        },
+        {
+          "id": "b",
+          "text": "Message Flow"
+        },
+        {
+          "id": "c",
+          "text": "Association"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Sequence Flow defines execution order inside one process or pool.",
+      "feedback": {
+        "misconception": "Message Flow represents communication between separate participants.",
+        "conceptual_hint": "First ask whether both elements belong to one process.",
+        "similar_example": "A User Task followed by a Service Task in one pool uses Sequence Flow."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-02-01-05",
+      "type": "single_choice",
+      "prompt": "What does a none Start Event communicate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The process starts without a specifically modeled trigger type."
+        },
+        {
+          "id": "b",
+          "text": "The process waits for every incoming message."
+        },
+        {
+          "id": "c",
+          "text": "The process has already ended."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "A none Start Event marks entry without declaring a message, timer, or other typed trigger.",
+      "feedback": {
+        "misconception": "An untyped start is not a catch-all message subscription.",
+        "conceptual_hint": "Compare the empty start symbol with typed event markers.",
+        "similar_example": "A manually started internal checklist may use a none Start Event."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-02-01-06",
+      "type": "single_choice",
+      "prompt": "What should an End Event describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A meaningful completion outcome for that path"
+        },
+        {
+          "id": "b",
+          "text": "The next user's password"
+        },
+        {
+          "id": "c",
+          "text": "A connection to another lane"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Named end outcomes make successful, rejected, and cancelled paths understandable.",
+      "feedback": {
+        "misconception": "An End Event is more than a decorative stop marker.",
+        "conceptual_hint": "Name what became true when the path finished.",
+        "similar_example": "Order Fulfilled and Order Cancelled are distinct business outcomes."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-02-01-07",
+      "type": "single_choice",
+      "prompt": "Which task type best represents a clerk making a judgment in Tasklist?",
+      "options": [
+        {
+          "id": "a",
+          "text": "User Task"
+        },
+        {
+          "id": "b",
+          "text": "Service Task"
+        },
+        {
+          "id": "c",
+          "text": "Script Task"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "A User Task creates work for a human participant.",
+      "feedback": {
+        "misconception": "Automation task types do not represent a human decision queue.",
+        "conceptual_hint": "Ask whether a person must claim or complete the work.",
+        "similar_example": "A loan officer reviewing documents is modeled with a User Task."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-02-01-08",
+      "type": "single_choice",
+      "prompt": "A process calls an automated credit API. Which BPMN activity is the clearest choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Manual Task"
+        },
+        {
+          "id": "b",
+          "text": "Service Task"
+        },
+        {
+          "id": "c",
+          "text": "User Task"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "A Service Task represents automated service work such as an API call.",
+      "feedback": {
+        "misconception": "The presence of business data does not make an activity a human task.",
+        "conceptual_hint": "Classify the performer: person or software service.",
+        "similar_example": "An address-validation API is modeled as a Service Task."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-02-01-09",
+      "type": "single_choice",
+      "prompt": "When should two organizations normally be shown as separate pools?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When they are independent participants that exchange messages"
+        },
+        {
+          "id": "b",
+          "text": "Whenever they use different lane colors"
+        },
+        {
+          "id": "c",
+          "text": "Only when both run the same database"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Separate pools preserve participant boundaries and use Message Flow for communication.",
+      "feedback": {
+        "misconception": "A lane partitions responsibility inside one participant.",
+        "conceptual_hint": "Ask whether one participant controls the other's internal sequence.",
+        "similar_example": "A buyer and an external courier are usually separate pools."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-02-01-10",
+      "type": "single_choice",
+      "prompt": "A model uses Sequence Flow between two separate pools. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sequence Flow cannot cross participant pool boundaries."
+        },
+        {
+          "id": "b",
+          "text": "Sequence Flow must always point upward."
+        },
+        {
+          "id": "c",
+          "text": "Every cross-pool line must be an association."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Communication across independent pools is modeled with Message Flow.",
+      "feedback": {
+        "misconception": "Execution control does not pass directly into another participant's private process.",
+        "conceptual_hint": "Check the connector against the participant boundary.",
+        "similar_example": "A customer sends an application to a bank using Message Flow."
+      },
+      "difficulty": "hard"
     }
-  ]
+]
 }

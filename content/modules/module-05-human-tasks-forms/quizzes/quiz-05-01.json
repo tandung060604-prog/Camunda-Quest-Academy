@@ -219,6 +219,60 @@
         "similar_example": "Apply the same distinction to Human Tasks and Forms in Smart Lab Purchase Approval."
       },
       "difficulty": "medium"
+    },
+    {
+      "id": "question-05-01-09",
+      "type": "single_choice",
+      "prompt": "What is the difference between an assignee and a candidate group?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An assignee owns the task; a candidate group contains users who may claim it."
+        },
+        {
+          "id": "b",
+          "text": "They are always identical."
+        },
+        {
+          "id": "c",
+          "text": "A candidate group automatically completes the task."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Candidate membership makes work available, while claiming or assignment establishes an owner.",
+      "feedback": {
+        "misconception": "Eligibility to work is not the same as current ownership.",
+        "conceptual_hint": "Separate who can claim from who has claimed.",
+        "similar_example": "All finance reviewers may see a task, but only Lan claims and owns it."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-05-01-10",
+      "type": "single_choice",
+      "prompt": "A required rejection reason is enforced only by browser JavaScript. What is the weakness?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A direct API request can bypass the client-side rule."
+        },
+        {
+          "id": "b",
+          "text": "The form will always create an incident."
+        },
+        {
+          "id": "c",
+          "text": "Tasklist cannot display text fields."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Authoritative validation must run server-side because clients are not trusted.",
+      "feedback": {
+        "misconception": "Client validation improves feedback but is not a security boundary.",
+        "conceptual_hint": "Try submitting the completion request without the browser.",
+        "similar_example": "A disabled HTML button does not stop a crafted HTTP request."
+      },
+      "difficulty": "hard"
     }
-  ]
+]
 }

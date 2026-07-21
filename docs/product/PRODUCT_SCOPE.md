@@ -10,7 +10,8 @@
 
 - Local learner profile with local username/password login and signed sessions.
 - Twelve learning regions.
-- Lessons, quizzes, labs, boss challenges, and a capstone.
+- Lessons, expanded quizzes, optional labs, boss challenges, a fourteen-stage
+  evidence-based practice track, and a capstone.
 - XP, levels, badges, quests, streak, and skill tree.
 - BPMN element trainer.
 - Lightweight workflow simulator.
@@ -18,6 +19,9 @@
 - Limited FEEL practice for DMN decision tables.
 - DMN decision-table simulator.
 - Capstone milestone submission and rubric.
+- Local administrator review of bounded practice evidence references.
+- A content-only external project showcase with workflow, acceptance criteria,
+  and optional repository/demo links.
 - Final assessment.
 - PDF course-completion certificate.
 - Local certificate verification.
@@ -40,6 +44,8 @@
 - Automatic Camunda installation.
 - Bundled Java runtime, process engine, or Java build toolchain.
 - Production Kubernetes deployment.
+- Running OCR workers, AI models, or external project code inside the academy.
+- Uploading or storing identity documents for the OCR project showcase.
 
 ## Primary users
 
@@ -55,7 +61,8 @@ Create account and profile
 → Log in
 → Complete orientation
 → Pass BPMN quiz
-→ Complete BPMN lab
+→ Complete lesson and quiz regions
+→ Submit and pass fourteen reviewed practice stages
 → Earn badge
 → Progress through modules
 → Complete capstone

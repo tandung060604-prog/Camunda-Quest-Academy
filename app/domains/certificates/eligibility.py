@@ -15,9 +15,9 @@ from app.domains.curriculum.service import CurriculumService
 from app.domains.profiles.errors import ProfileNotFoundError
 
 WEIGHTS = {
-    "quizzes": 20,
-    "labs": 30,
-    "boss_challenges": 20,
+    "quizzes": 30,
+    "practice": 25,
+    "boss_challenges": 15,
     "final_assessment": 10,
     "capstone": 20,
 }
@@ -53,11 +53,6 @@ class EligibilityService:
             if item.metadata.required
         ]
         quiz_ids = list(self.curriculum.catalog.quizzes)
-        lab_ids = [
-            item.metadata.id
-            for item in self.curriculum.catalog.labs.values()
-            if item.metadata.required
-        ]
         completed_lessons = sum(
             self.repository.lesson_completed(learner_id, item) for item in lesson_ids
         )
@@ -65,10 +60,11 @@ class EligibilityService:
             self.repository.quiz_best_score(learner_id, item) for item in quiz_ids
         ]
         quiz_score = round(sum(quiz_scores) / len(quiz_scores)) if quiz_scores else 0
-        passed_labs = sum(
-            self.repository.lab_passed(learner_id, item) for item in lab_ids
+        practice_rows = self.repository.practice_progress(learner_id)
+        passed_practice = [item for item in practice_rows if item.status == "passed"]
+        practice_score = round(
+            sum(item.score or 0 for item in passed_practice) / 14
         )
-        lab_score = round(passed_labs * 100 / len(lab_ids)) if lab_ids else 0
         attempts = self.repository.final_attempts(learner_id)
         final_score = max((attempt.score for attempt in attempts), default=0)
         boss_attempts = self.repository.boss_attempts(learner_id)
@@ -91,14 +87,14 @@ class EligibilityService:
         )
         raw_scores = {
             "quizzes": quiz_score,
-            "labs": lab_score,
+            "practice": practice_score,
             "boss_challenges": boss_score,
             "final_assessment": final_score,
             "capstone": capstone.total_score,
         }
         labels = {
             "quizzes": "Quiz average",
-            "labs": "Required labs",
+            "practice": "14-day reviewed practice",
             "boss_challenges": "Boss challenges",
             "final_assessment": "Final assessment",
             "capstone": "Capstone",
@@ -133,11 +129,11 @@ class EligibilityService:
                 required=">= 80%",
             ),
             EligibilityRequirementRead(
-                id="required-labs",
-                label="Required labs",
-                passed=passed_labs == len(lab_ids) and bool(lab_ids),
-                actual=f"{passed_labs}/{len(lab_ids)}",
-                required=f"{len(lab_ids)}/{len(lab_ids)}",
+                id="practice-track",
+                label="14-day reviewed practice",
+                passed=len(passed_practice) == 14 and practice_score >= 80,
+                actual=f"{len(passed_practice)}/14 · {practice_score}%",
+                required="14/14 and >= 80%",
             ),
             EligibilityRequirementRead(
                 id="final-assessment",

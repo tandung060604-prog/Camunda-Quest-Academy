@@ -10,6 +10,7 @@ from app.domains.certificates.models import (
     FinalAssessmentAttempt,
 )
 from app.domains.profiles.models import LearnerProfile, LessonProgress
+from app.domains.practice.models import PracticeDayProgress
 
 
 class CertificateRepository:
@@ -93,6 +94,18 @@ class CertificateRepository:
                 )
             )
             is not None
+        )
+
+    def practice_progress(self, learner_id: str) -> list[PracticeDayProgress]:
+        return list(
+            self.session.scalars(
+                select(PracticeDayProgress)
+                .where(
+                    PracticeDayProgress.learner_id == learner_id,
+                    PracticeDayProgress.track_id == "camunda-7-14-day",
+                )
+                .order_by(PracticeDayProgress.day_id)
+            )
         )
 
     def certificate_for_learner(self, learner_id: str) -> Certificate | None:

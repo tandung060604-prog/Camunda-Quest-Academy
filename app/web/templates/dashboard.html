@@ -85,6 +85,25 @@
       </ul>
     </section>
 
+    <section class="practice-track-preview" aria-labelledby="practice-track-preview-title" data-sanctuary-reveal>
+      <div>
+        <p class="eyebrow">Thực chiến có mentor review</p>
+        <h2 id="practice-track-preview-title">14 chặng Camunda 7</h2>
+        <p>{{ practice.passed_days }}/{{ practice.total_days }} chặng đã duyệt · Điểm trung bình {{ practice.average_score }}/100</p>
+        <div class="practice-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ practice.progress_percent }}"><span style="width: {{ practice.progress_percent }}%"></span></div>
+      </div>
+      <a class="primary-link" href="/learners/{{ dashboard.profile.id }}/practice/14-day">{% if practice.next_day_id %}Tiếp tục {{ practice.next_day_id }}{% else %}Xem lộ trình đã hoàn thành{% endif %}</a>
+    </section>
+
+    <section class="project-showcase-preview" aria-labelledby="project-preview-title" data-sanctuary-reveal>
+      <div>
+        <p class="eyebrow">Dự án mở rộng · Chưa nhúng runtime</p>
+        <h2 id="project-preview-title">Mở thẻ ngân hàng có OCR hỗ trợ</h2>
+        <p>Xem workflow, kiến trúc Camunda ↔ Python Worker, scope, tiêu chí nghiệm thu và test matrix. Repository/demo ngoài sẽ được gắn link khi sẵn sàng.</p>
+      </div>
+      <a class="health-link" href="/projects/ocr-bank-card-opening">Xem hồ sơ dự án</a>
+    </section>
+
     <div class="sanctuary-practice-grid">
       <section class="practice-board" aria-labelledby="quests-title" data-sanctuary-reveal>
         <div class="sanctuary-section-heading">
@@ -128,6 +147,8 @@
       <a class="primary-link" href="/map?learner_id={{ dashboard.profile.id }}&amp;locale={{ content_locale }}" data-i18n="dashboard_map">Vân du học đồ</a>
       <a class="health-link" href="/playground" data-i18n="nav_playground">Diễn Pháp Đài · BPMN</a>
       <a class="health-link" href="/learners/{{ dashboard.profile.id }}/capstone" data-i18n="dashboard_capstone">Mở capstone Smart Lab</a>
+      <a class="health-link" href="/learners/{{ dashboard.profile.id }}/practice/14-day">Thực chiến 14 chặng</a>
+      <a class="health-link" href="/projects/ocr-bank-card-opening">Dự án OCR mở rộng</a>
       <a class="health-link" href="/learners/{{ dashboard.profile.id }}/boss-challenges" data-i18n="dashboard_boss">Thử thách cao cấp</a>
       <a class="health-link" href="/learners/{{ dashboard.profile.id }}/assessment" data-i18n="dashboard_assessment">Đánh giá cuối khóa</a>
     </nav>

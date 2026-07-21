@@ -11,7 +11,7 @@
         <h1 id="admin-title">Admin Dashboard</h1>
         <p>Dữ liệu được tổng hợp trực tiếp từ SQLite; không có điểm hay thứ hạng do trình duyệt tự gửi.</p>
       </div>
-      <a class="primary-link" href="/learners/{{ admin.learner_id }}/dashboard">Vào khu học của admin</a>
+      <div class="practice-footer-actions"><a class="primary-link" href="/admin/practice-submissions">Duyệt Practice Track</a><a class="health-link" href="/learners/{{ admin.learner_id }}/dashboard">Vào khu học của admin</a></div>
     </header>
 
     <section class="admin-stat-grid" aria-label="Thống kê tổng quan">
@@ -19,7 +19,8 @@
       <article><span>Tổng XP</span><strong>{{ data.summary.total_xp }}</strong><small>Trung bình {{ data.summary.average_xp }} XP/người</small></article>
       <article><span>Bài đã hoàn thành</span><strong>{{ data.summary.completed_lessons }}</strong><small>{{ data.summary.mastered_regions }} ải đã qua</small></article>
       <article><span>Quiz</span><strong>{{ data.summary.quiz_pass_rate }}%</strong><small>{{ data.summary.quiz_attempts }} lượt làm</small></article>
-      <article><span>Lab</span><strong>{{ data.summary.lab_pass_rate }}%</strong><small>{{ data.summary.lab_attempts }} lượt làm</small></article>
+      <article><span>Lab tùy chọn</span><strong>{{ data.summary.lab_pass_rate }}%</strong><small>{{ data.summary.lab_attempts }} lượt luyện tập</small></article>
+      <article><span>Practice Track</span><strong>{{ data.summary.practice_passed }}</strong><small>{{ data.summary.practice_submitted }} chờ · {{ data.summary.practice_changes_requested }} cần sửa · TB {{ data.summary.practice_average_score }}</small></article>
       <article><span>Chứng nhận</span><strong>{{ data.summary.certificates_issued }}</strong><small>Đã phát hành local</small></article>
     </section>
 

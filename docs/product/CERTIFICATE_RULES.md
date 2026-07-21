@@ -22,6 +22,7 @@ The backend issues a certificate only after all rules in `ASSESSMENT_RULES.md` p
 - Capstone name
 - Issue timestamp
 - Status
+- Assessment policy version
 
 ## Status
 

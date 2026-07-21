@@ -57,6 +57,195 @@
         "similar_example": "A purchase request can wait overnight for approval even after every user closes their browser."
       },
       "difficulty": "medium"
+    },
+    {
+      "id": "question-00-01-04",
+      "type": "single_choice",
+      "prompt": "What is the relationship between a BPMN model and a running process instance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model is a definition; an instance is one execution of it."
+        },
+        {
+          "id": "b",
+          "text": "They are two names for the same database row."
+        },
+        {
+          "id": "c",
+          "text": "An instance exists only while a browser tab is open."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "One deployed process definition can create many durable process instances.",
+      "feedback": {
+        "misconception": "A diagram definition should not be confused with each business case that follows it.",
+        "conceptual_hint": "Separate the reusable recipe from one run of that recipe.",
+        "similar_example": "One purchase-process model can handle hundreds of individual purchase requests."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-00-01-05",
+      "type": "single_choice",
+      "prompt": "Which Camunda 7 web application is intended for people completing assigned user tasks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cockpit"
+        },
+        {
+          "id": "b",
+          "text": "Tasklist"
+        },
+        {
+          "id": "c",
+          "text": "Admin"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Tasklist is the human work queue for claiming and completing user tasks.",
+      "feedback": {
+        "misconception": "Operational inspection and human work queues serve different users.",
+        "conceptual_hint": "Look for the application used by a clerk or approver.",
+        "similar_example": "An approver opens Tasklist while an operator investigates failures in Cockpit."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-00-01-06",
+      "type": "single_choice",
+      "prompt": "What is Camunda 7 Admin primarily used to manage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Users, groups, and authorizations"
+        },
+        {
+          "id": "b",
+          "text": "BPMN token animation"
+        },
+        {
+          "id": "c",
+          "text": "External-task business logic"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Admin manages identity and authorization data for the Camunda web applications.",
+      "feedback": {
+        "misconception": "Admin is not the process-operations or worker-code application.",
+        "conceptual_hint": "Think identity, membership, and permissions.",
+        "similar_example": "A local administrator adds an approver to a group before Tasklist assignment."
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "question-00-01-07",
+      "type": "single_choice",
+      "prompt": "A simulated workflow returns an engine_instance_id of null. What should the UI claim?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A real Camunda instance was deployed."
+        },
+        {
+          "id": "b",
+          "text": "The scenario ran in Simulation Mode only."
+        },
+        {
+          "id": "c",
+          "text": "The Process Engine is temporarily hidden."
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "A null engine identifier is consistent with local simulation, not live execution.",
+      "feedback": {
+        "misconception": "A successful local response is not evidence of a live engine.",
+        "conceptual_hint": "Check the response mode and engine identifier together.",
+        "similar_example": "A mock payment result can be useful without claiming a bank transaction occurred."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-00-01-08",
+      "type": "single_choice",
+      "prompt": "What should happen when Live Camunda integration is not configured?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Learning and Simulation Mode should remain available."
+        },
+        {
+          "id": "b",
+          "text": "The whole academy must stop."
+        },
+        {
+          "id": "c",
+          "text": "The app should silently pretend deployment succeeded."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Live integration is optional; a disabled state must be explicit without blocking local learning.",
+      "feedback": {
+        "misconception": "Optional infrastructure must not become a hidden core dependency.",
+        "conceptual_hint": "Distinguish a disabled integration from an application failure.",
+        "similar_example": "An email preview can work locally even when the real mail provider is disabled."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-00-01-09",
+      "type": "single_choice",
+      "prompt": "A customer is ineligible under a known policy rule. Which category best describes that outcome?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A technical infrastructure failure"
+        },
+        {
+          "id": "b",
+          "text": "A modeled business outcome"
+        },
+        {
+          "id": "c",
+          "text": "A database corruption incident"
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Expected policy rejection belongs in the process model as a business outcome.",
+      "feedback": {
+        "misconception": "Not every negative result is a technical failure.",
+        "conceptual_hint": "Ask whether the system behaved correctly according to a known rule.",
+        "similar_example": "A declined loan can be valid business behavior even when every service is healthy."
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "question-00-01-10",
+      "type": "single_choice",
+      "prompt": "A learner sees animated tokens but no Camunda URL is configured. What is the safest conclusion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The animation is proof of engine execution."
+        },
+        {
+          "id": "b",
+          "text": "The tokens are a local visualization until live evidence says otherwise."
+        },
+        {
+          "id": "c",
+          "text": "Cockpit automatically started in the background."
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": "Visual behavior must not be used to imply a live Camunda connection.",
+      "feedback": {
+        "misconception": "Animation and authoritative engine state are different evidence.",
+        "conceptual_hint": "Look for explicit configuration and a bounded health result.",
+        "similar_example": "A dashboard mock can animate orders without contacting a warehouse system."
+      },
+      "difficulty": "hard"
     }
-  ]
+]
 }

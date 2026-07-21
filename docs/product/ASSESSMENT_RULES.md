@@ -2,9 +2,9 @@
 
 ## Weighting
 
-- Quizzes: 20%
-- Labs: 30%
-- Boss challenges: 20%
+- Quizzes: 30%
+- Fourteen-stage practice track: 25%
+- Boss challenges: 15%
 - Final assessment: 10%
 - Capstone: 20%
 
@@ -12,7 +12,7 @@
 
 - 100% required lessons completed
 - Average quiz score at least 80%
-- All required labs passed
+- All fourteen practice stages reviewed and passed at 80% or higher
 - Final assessment at least 80%
 - Capstone at least 80%
 - Final weighted score at least 80%
@@ -31,6 +31,9 @@
 - Best-score and attempt history are separate concepts.
 - Hints may reduce bonus XP but do not block completion.
 - A learner cannot obtain a certificate by navigating pages only.
+- Practice stage pass state and score are administrator-owned; the learner
+  browser can only submit bounded evidence summaries and references.
+- Optional labs do not contribute assessment weight or certificate eligibility.
 
 ## Capstone rubric
 

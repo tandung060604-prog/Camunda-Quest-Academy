@@ -17,6 +17,10 @@ class AdminSummaryRead(BaseModel):
     quiz_pass_rate: int
     lab_attempts: int
     lab_pass_rate: int
+    practice_submitted: int
+    practice_changes_requested: int
+    practice_passed: int
+    practice_average_score: int
     certificates_issued: int
 
 

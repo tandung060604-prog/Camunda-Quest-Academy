@@ -461,8 +461,106 @@
             "conceptual_hint": "Hãy xét dữ liệu engine cần sau khi restart để tiếp tục tại Timer hoặc Message Catch Event.",
             "similar_example": "Yêu cầu mua hàng có thể chờ phê duyệt qua đêm dù mọi người đã đóng browser."
           }
+        },
+      "question-00-01-04": {
+        "prompt": "BPMN model và process instance đang chạy liên hệ với nhau như thế nào?",
+        "options": {
+          "a": "Model là định nghĩa; instance là một lần thực thi định nghĩa đó.",
+          "b": "Đó là hai tên gọi của cùng một database row.",
+          "c": "Instance chỉ tồn tại khi browser tab còn mở."
+        },
+        "explanation": "Một process definition đã deploy có thể tạo nhiều process instance bền vững.",
+        "feedback": {
+          "misconception": "Không nên nhầm định nghĩa sơ đồ với từng hồ sơ nghiệp vụ chạy theo sơ đồ.",
+          "conceptual_hint": "Hãy tách công thức dùng lại khỏi một lần thực hiện công thức.",
+          "similar_example": "Một model mua hàng có thể xử lý hàng trăm yêu cầu mua hàng riêng."
+        }
+      },
+      "question-00-01-05": {
+        "prompt": "Ứng dụng web Camunda 7 nào dành cho người xử lý User Task được giao?",
+        "options": {
+          "a": "Cockpit",
+          "b": "Tasklist",
+          "c": "Admin"
+        },
+        "explanation": "Tasklist là hàng đợi công việc để claim và hoàn thành User Task.",
+        "feedback": {
+          "misconception": "Điều tra vận hành và hàng đợi việc của con người phục vụ hai nhóm khác nhau.",
+          "conceptual_hint": "Hãy tìm ứng dụng mà nhân viên hoặc người phê duyệt sử dụng.",
+          "similar_example": "Người duyệt mở Tasklist, còn operator điều tra lỗi trong Cockpit."
+        }
+      },
+      "question-00-01-06": {
+        "prompt": "Camunda 7 Admin chủ yếu dùng để quản lý gì?",
+        "options": {
+          "a": "User, group và authorization",
+          "b": "Hiệu ứng token trên BPMN",
+          "c": "Business logic của External Task"
+        },
+        "explanation": "Admin quản lý danh tính và quyền truy cập cho các ứng dụng web Camunda.",
+        "feedback": {
+          "misconception": "Admin không phải công cụ vận hành process hoặc nơi viết worker.",
+          "conceptual_hint": "Hãy nghĩ tới identity, membership và permission.",
+          "similar_example": "Administrator thêm người duyệt vào group trước khi Tasklist phân công."
+        }
+      },
+      "question-00-01-07": {
+        "prompt": "Workflow mô phỏng trả engine_instance_id bằng null. UI nên thông báo gì?",
+        "options": {
+          "a": "Một Camunda instance thật đã được deploy.",
+          "b": "Kịch bản chỉ chạy trong Simulation Mode.",
+          "c": "Process Engine đang tạm thời bị ẩn."
+        },
+        "explanation": "Engine identifier null phù hợp với mô phỏng cục bộ, không phải thực thi live.",
+        "feedback": {
+          "misconception": "Response cục bộ thành công không chứng minh có engine thật.",
+          "conceptual_hint": "Hãy kiểm tra đồng thời mode và engine identifier.",
+          "similar_example": "Kết quả mock thanh toán hữu ích nhưng không có nghĩa giao dịch ngân hàng đã xảy ra."
+        }
+      },
+      "question-00-01-08": {
+        "prompt": "Điều gì nên xảy ra khi chưa cấu hình Live Camunda integration?",
+        "options": {
+          "a": "Việc học và Simulation Mode vẫn phải dùng được.",
+          "b": "Toàn bộ Academy phải dừng.",
+          "c": "App âm thầm giả vờ deployment thành công."
+        },
+        "explanation": "Live integration là tùy chọn; trạng thái disabled phải rõ ràng và không chặn học cục bộ.",
+        "feedback": {
+          "misconception": "Hạ tầng tùy chọn không được trở thành dependency lõi ẩn.",
+          "conceptual_hint": "Hãy phân biệt integration bị tắt với app bị lỗi.",
+          "similar_example": "Email preview có thể chạy cục bộ dù nhà cung cấp email thật đang tắt."
+        }
+      },
+      "question-00-01-09": {
+        "prompt": "Khách hàng không đủ điều kiện theo một policy đã biết. Kết quả đó thuộc loại nào?",
+        "options": {
+          "a": "Lỗi hạ tầng kỹ thuật",
+          "b": "Kết quả nghiệp vụ đã được mô hình hóa",
+          "c": "Incident do database hỏng"
+        },
+        "explanation": "Từ chối theo policy dự kiến nên nằm trong process model như một kết quả nghiệp vụ.",
+        "feedback": {
+          "misconception": "Không phải mọi kết quả âm đều là lỗi kỹ thuật.",
+          "conceptual_hint": "Hãy hỏi hệ thống có vận hành đúng theo rule đã biết hay không.",
+          "similar_example": "Khoản vay bị từ chối có thể đúng nghiệp vụ dù mọi service đều khỏe."
+        }
+      },
+      "question-00-01-10": {
+        "prompt": "Learner thấy token chuyển động nhưng chưa cấu hình Camunda URL. Kết luận an toàn nhất là gì?",
+        "options": {
+          "a": "Animation chứng minh engine đã thực thi.",
+          "b": "Token chỉ là trực quan hóa cục bộ cho tới khi có bằng chứng live.",
+          "c": "Cockpit đã tự khởi động ngầm."
+        },
+        "explanation": "Hành vi trực quan không được dùng để ám chỉ có kết nối Camunda thật.",
+        "feedback": {
+          "misconception": "Animation và trạng thái engine có thẩm quyền là hai loại bằng chứng khác nhau.",
+          "conceptual_hint": "Hãy tìm cấu hình rõ ràng và kết quả health check có giới hạn.",
+          "similar_example": "Dashboard mock có thể làm đơn hàng chuyển động mà không gọi hệ thống kho."
         }
       }
+}
     },
     "quiz-01-01": {
       "title": "Kiểm tra khám phá quy trình",
@@ -508,8 +606,106 @@
             "conceptual_hint": "Chọn phát biểu có threshold và action quan sát được.",
             "similar_example": "Thông báo support sau bốn giờ là đo được; cải thiện response time thì không."
           }
+        },
+      "question-01-01-04": {
+        "prompt": "Nội dung nào thuộc một process scope statement?",
+        "options": {
+          "a": "Trigger rõ ràng và kết quả kết thúc rõ ràng",
+          "b": "Mọi tính năng có thể làm trong tương lai",
+          "c": "Chỉ tên file BPMN"
+        },
+        "explanation": "Boundary hữu ích nêu process bắt đầu, kết thúc ở đâu và phần nào nằm ngoài phạm vi.",
+        "feedback": {
+          "misconception": "Scope là ranh giới nghiệp vụ, không phải danh sách mong muốn tính năng.",
+          "conceptual_hint": "Hãy xác định event đầu tiên được nhận và kết quả nghiệp vụ cuối.",
+          "similar_example": "Order fulfillment có thể bắt đầu khi xác nhận thanh toán và kết thúc khi xác nhận giao."
+        }
+      },
+      "question-01-01-05": {
+        "prompt": "Actor trong process discovery là gì?",
+        "options": {
+          "a": "Người, vai trò hoặc hệ thống thực hiện hay nhận công việc",
+          "b": "Chỉ một nhân viên có tên cụ thể",
+          "c": "Bất kỳ BPMN shape nào có ID"
+        },
+        "explanation": "Actor gồm vai trò tổ chức và hệ thống tham gia, không chỉ cá nhân.",
+        "feedback": {
+          "misconception": "Vai trò vẫn có ý nghĩa khi người đảm nhiệm thay đổi.",
+          "conceptual_hint": "Hãy hỏi ai hoặc hệ thống nào sở hữu từng handoff.",
+          "similar_example": "Vai trò Approver và hệ thống ERP đều có thể tham gia cùng process."
+        }
+      },
+      "question-01-01-06": {
+        "prompt": "Câu hỏi discovery nào làm lộ rõ một handoff có vấn đề?",
+        "options": {
+          "a": "Công việc chờ, bị trả lại hoặc phải nhập lại ở đâu?",
+          "b": "Mọi người thích màu sơ đồ nào?",
+          "c": "Một màn hình chứa được bao nhiêu icon?"
+        },
+        "explanation": "Thời gian chờ, rework và nhập trùng cho thấy vấn đề phối hợp đáng mô hình hóa.",
+        "feedback": {
+          "misconception": "Sở thích hiển thị không giải thích được độ trễ process.",
+          "conceptual_hint": "Hãy lần theo công việc khi chuyển giữa actor và system.",
+          "similar_example": "Chép yêu cầu từ email vào ERP thường cho thấy một handoff rủi ro."
+        }
+      },
+      "question-01-01-07": {
+        "prompt": "Metric nào làm mục tiêu To-Be của quy trình duyệt có thể kiểm thử?",
+        "options": {
+          "a": "Việc duyệt nên có cảm giác nhanh hơn.",
+          "b": "90% yêu cầu hoàn thành trong bốn giờ làm việc.",
+          "c": "Tự động hóa nhiều hơn khi có thể."
+        },
+        "explanation": "Tỷ lệ, tập hồ sơ và giới hạn thời gian tạo thành mục tiêu quan sát được.",
+        "feedback": {
+          "misconception": "Một mong muốn không có thước đo thì không thể nghiệm thu.",
+          "conceptual_hint": "Hãy gồm threshold và nhóm trường hợp áp dụng.",
+          "similar_example": "Service desk có thể kiểm tra 95% ticket được phản hồi đầu trong một giờ."
+        }
+      },
+      "question-01-01-08": {
+        "prompt": "Khi nào nên đưa exception path vào process discovery?",
+        "options": {
+          "a": "Khi đó là kết quả nghiệp vụ có thật và lặp lại",
+          "b": "Chỉ sau khi production gặp lỗi",
+          "c": "Bất cứ khi nào sơ đồ cần thêm shape"
+        },
+        "explanation": "Kết quả đã biết và lặp lại nên được mô hình hóa trước khi implement.",
+        "feedback": {
+          "misconception": "Exception không phải đồ trang trí và cũng không nhất thiết là bất ngờ.",
+          "conceptual_hint": "Hãy hỏi nhân viên hiện làm gì khi điều kiện bình thường không đạt.",
+          "similar_example": "Thiếu tài liệu thường xuyên tạo ra nhánh yêu cầu bổ sung thông tin."
+        }
+      },
+      "question-01-01-09": {
+        "prompt": "Workshop liên tục thêm các phòng ban không liên quan vào cùng process. Analyst nên làm gì trước?",
+        "options": {
+          "a": "Nhắc lại trigger, outcome và danh sách ngoài phạm vi đã thống nhất.",
+          "b": "Thêm mọi phòng ban để tránh bất đồng.",
+          "c": "Xóa bằng chứng As-Is hiện tại."
+        },
+        "explanation": "Quay lại boundary đã thống nhất giúp kiểm soát scope creep mà không che dependency.",
+        "feedback": {
+          "misconception": "Nhiều participant hơn không tự động làm process đầy đủ hơn.",
+          "conceptual_hint": "Dùng boundary như quy tắc quyết định cho yêu cầu mới.",
+          "similar_example": "Payroll có thể là dependency ngoài mà không cần nằm trong MVP onboarding."
+        }
+      },
+      "question-01-01-10": {
+        "prompt": "To-Be model bỏ một bước kiểm tra thủ công nhưng policy owner chưa duyệt. Rủi ro chính là gì?",
+        "options": {
+          "a": "Model có thể tối ưu mất một control bắt buộc.",
+          "b": "BPMN ID sẽ trở nên quá ngắn.",
+          "c": "Tasklist sẽ tự đổi ngôn ngữ."
+        },
+        "explanation": "Cải tiến process phải giữ control bắt buộc trừ khi owner có trách nhiệm thay đổi nó.",
+        "feedback": {
+          "misconception": "Nhanh hơn không có nghĩa là đúng nếu compliance bị âm thầm loại bỏ.",
+          "conceptual_hint": "Hãy truy vết từng control tới owner và business rule.",
+          "similar_example": "Bỏ bước duyệt thanh toán bốn mắt có thể nhanh hơn nhưng tăng rủi ro gian lận."
         }
       }
+}
     },
     "quiz-02-01": {
       "title": "Kiểm tra nền tảng BPMN",
@@ -555,8 +751,106 @@
             "conceptual_hint": "Hãy xét cách test và incident record nhận diện Service Task sau khi label thay đổi.",
             "similar_example": "`task_persist_decision` có thể giữ nguyên khi visible label được dịch."
           }
+        },
+      "question-02-01-04": {
+        "prompt": "Flow nào nối các activity bên trong cùng một BPMN process?",
+        "options": {
+          "a": "Sequence Flow",
+          "b": "Message Flow",
+          "c": "Association"
+        },
+        "explanation": "Sequence Flow xác định thứ tự thực thi trong một process hoặc pool.",
+        "feedback": {
+          "misconception": "Message Flow biểu diễn giao tiếp giữa các participant độc lập.",
+          "conceptual_hint": "Trước tiên hãy hỏi hai element có thuộc cùng process không.",
+          "similar_example": "User Task nối tiếp Service Task trong một pool dùng Sequence Flow."
+        }
+      },
+      "question-02-01-05": {
+        "prompt": "None Start Event truyền đạt điều gì?",
+        "options": {
+          "a": "Process bắt đầu mà không khai báo một loại trigger cụ thể.",
+          "b": "Process chờ mọi incoming message.",
+          "c": "Process đã kết thúc."
+        },
+        "explanation": "None Start Event đánh dấu điểm vào mà không khai báo message, timer hay trigger có type khác.",
+        "feedback": {
+          "misconception": "Start không type không phải subscription bắt mọi message.",
+          "conceptual_hint": "Hãy so sánh ký hiệu start rỗng với marker của typed event.",
+          "similar_example": "Checklist nội bộ được khởi động thủ công có thể dùng none Start Event."
+        }
+      },
+      "question-02-01-06": {
+        "prompt": "End Event nên mô tả điều gì?",
+        "options": {
+          "a": "Kết quả hoàn thành có ý nghĩa của nhánh đó",
+          "b": "Password của user tiếp theo",
+          "c": "Một kết nối sang lane khác"
+        },
+        "explanation": "Đặt tên outcome giúp phân biệt rõ nhánh thành công, từ chối và hủy.",
+        "feedback": {
+          "misconception": "End Event không chỉ là ký hiệu dừng để trang trí.",
+          "conceptual_hint": "Hãy đặt tên điều đã trở thành đúng khi nhánh kết thúc.",
+          "similar_example": "Order Fulfilled và Order Cancelled là hai outcome nghiệp vụ khác nhau."
+        }
+      },
+      "question-02-01-07": {
+        "prompt": "Task type nào phù hợp nhất khi nhân viên đưa ra phán đoán trong Tasklist?",
+        "options": {
+          "a": "User Task",
+          "b": "Service Task",
+          "c": "Script Task"
+        },
+        "explanation": "User Task tạo công việc cho participant là con người.",
+        "feedback": {
+          "misconception": "Task tự động không biểu diễn hàng đợi quyết định của con người.",
+          "conceptual_hint": "Hãy hỏi có người phải claim hoặc complete công việc không.",
+          "similar_example": "Nhân viên tín dụng kiểm tra hồ sơ được mô hình bằng User Task."
+        }
+      },
+      "question-02-01-08": {
+        "prompt": "Process gọi API chấm điểm tín dụng tự động. BPMN activity nào rõ nhất?",
+        "options": {
+          "a": "Manual Task",
+          "b": "Service Task",
+          "c": "User Task"
+        },
+        "explanation": "Service Task biểu diễn công việc dịch vụ tự động như API call.",
+        "feedback": {
+          "misconception": "Có dữ liệu nghiệp vụ không đồng nghĩa activity là human task.",
+          "conceptual_hint": "Hãy phân loại người thực hiện: con người hay software service.",
+          "similar_example": "API kiểm tra địa chỉ được mô hình bằng Service Task."
+        }
+      },
+      "question-02-01-09": {
+        "prompt": "Khi nào hai tổ chức thường nên được vẽ thành hai pool riêng?",
+        "options": {
+          "a": "Khi đó là participant độc lập trao đổi message",
+          "b": "Bất cứ khi nào dùng màu lane khác nhau",
+          "c": "Chỉ khi cùng chạy một database"
+        },
+        "explanation": "Pool riêng giữ ranh giới participant và dùng Message Flow để giao tiếp.",
+        "feedback": {
+          "misconception": "Lane chia trách nhiệm bên trong một participant.",
+          "conceptual_hint": "Hãy hỏi một participant có điều khiển sequence nội bộ của bên kia không.",
+          "similar_example": "Người mua và đơn vị vận chuyển ngoài thường là hai pool."
+        }
+      },
+      "question-02-01-10": {
+        "prompt": "Model dùng Sequence Flow nối hai pool riêng. Điều gì sai?",
+        "options": {
+          "a": "Sequence Flow không được vượt ranh giới participant pool.",
+          "b": "Sequence Flow luôn phải hướng lên.",
+          "c": "Mọi đường nối giữa pool phải là association."
+        },
+        "explanation": "Giao tiếp qua các pool độc lập được mô hình bằng Message Flow.",
+        "feedback": {
+          "misconception": "Execution control không truyền trực tiếp vào private process của participant khác.",
+          "conceptual_hint": "Hãy kiểm tra connector theo ranh giới participant.",
+          "similar_example": "Khách hàng gửi hồ sơ cho ngân hàng bằng Message Flow."
         }
       }
+}
     },
     "quiz-03-01": {
       "title": "Kiểm tra Gateway",
@@ -672,8 +966,36 @@
             "conceptual_hint": "Gateway điều khiển Sequence Flow trong một process participant.",
             "similar_example": "Áp dụng cùng sự phân biệt này cho Gateway trong Smart Lab Purchase Approval."
           }
+        },
+      "question-03-01-09": {
+        "prompt": "XOR split chỉ gửi token vào một nhánh nhưng các nhánh nhập lại bằng Parallel Gateway. Vì sao process có thể chờ mãi?",
+        "options": {
+          "a": "Parallel join chờ token từ các nhánh mà XOR chưa từng kích hoạt.",
+          "b": "XOR split luôn tạo hai token.",
+          "c": "Parallel Gateway không thể có incoming flow."
+        },
+        "explanation": "Parallel join mong đợi các incoming path cần thiết, không phù hợp với split loại trừ lẫn nhau.",
+        "feedback": {
+          "misconception": "Hành vi join phải khớp cách các branch được tạo.",
+          "conceptual_hint": "Hãy đếm số token split có thể tạo và số token join chờ.",
+          "similar_example": "Gửi một đoàn tàu vào một đường không thể thỏa cổng chờ tàu từ cả hai đường."
+        }
+      },
+      "question-03-01-10": {
+        "prompt": "Không condition nào khớp tại Exclusive Gateway. Điều gì ngăn runtime failure bất ngờ?",
+        "options": {
+          "a": "Một default Sequence Flow được mô hình rõ",
+          "b": "Thêm một Parallel Join",
+          "c": "Xóa mọi condition expression"
+        },
+        "explanation": "Default Flow tạo fallback rõ ràng khi không conditional outgoing flow nào khớp.",
+        "feedback": {
+          "misconception": "Condition không chắc bao phủ mọi giá trị tương lai.",
+          "conceptual_hint": "Hãy model nhánh else và đặt outcome có ý nghĩa.",
+          "similar_example": "Risk band không biết có thể chuyển Manual Review thay vì gây lỗi."
         }
       }
+}
     },
     "quiz-04-01": {
       "title": "Kiểm tra Variable và Expression",
@@ -789,8 +1111,36 @@
             "conceptual_hint": "Contract hẹp dễ kiểm thử và an toàn hơn khi thay đổi.",
             "similar_example": "Áp dụng cùng sự phân biệt này cho Variable và Expression trong Smart Lab Purchase Approval."
           }
+        },
+      "question-04-01-09": {
+        "prompt": "Gateway so sánh amount > 1000 nhưng amount được gửi dưới dạng chuỗi '1500'. Nên sửa gì trước?",
+        "options": {
+          "a": "Chuẩn hóa và validate type của variable tại input boundary.",
+          "b": "Thêm nhiều outgoing flow cho gateway.",
+          "c": "Đổi tên process definition."
+        },
+        "explanation": "Dữ liệu số có type đúng phải được thiết lập trước khi expression so sánh số.",
+        "feedback": {
+          "misconception": "Giá trị trông giống số chưa chắc là numeric variable.",
+          "conceptual_hint": "Hãy kiểm tra REST variable type và mapping trước khi đổi condition.",
+          "similar_example": "Sắp xếp text '10', '2' khác sắp xếp số 10, 2."
+        }
+      },
+      "question-04-01-10": {
+        "prompt": "Service nhận toàn bộ customer object nhưng chỉ cần customerId. Mapping nào an toàn hơn?",
+        "options": {
+          "a": "Chỉ map customerId vào task và chỉ map lại output cần thiết.",
+          "b": "Cho service truy cập mọi process variable.",
+          "c": "Lưu object vào mọi local scope."
+        },
+        "explanation": "Input/output mapping hẹp giảm coupling và rò rỉ dữ liệu ngoài ý muốn.",
+        "feedback": {
+          "misconception": "Quyền truy cập rộng cho tiện sẽ tạo dependency ẩn.",
+          "conceptual_hint": "Hãy liệt kê tối thiểu field mà task contract cần.",
+          "similar_example": "Shipping service cần địa chỉ, không cần toàn bộ hồ sơ tài chính."
         }
       }
+}
     },
     "quiz-05-01": {
       "title": "Kiểm tra Human Task và Form",
@@ -906,8 +1256,36 @@
             "conceptual_hint": "Group hoặc expression thường thích nghi tốt hơn với thay đổi tổ chức.",
             "similar_example": "Áp dụng cùng sự phân biệt này cho Human Task và Form trong Smart Lab Purchase Approval."
           }
+        },
+      "question-05-01-09": {
+        "prompt": "Assignee khác candidate group như thế nào?",
+        "options": {
+          "a": "Assignee sở hữu task; candidate group gồm user có thể claim.",
+          "b": "Hai khái niệm luôn giống nhau.",
+          "c": "Candidate group tự động complete task."
+        },
+        "explanation": "Candidate membership làm task khả dụng, còn claim hoặc assignment xác lập owner.",
+        "feedback": {
+          "misconception": "Có quyền xử lý không đồng nghĩa đang sở hữu công việc.",
+          "conceptual_hint": "Hãy tách ai có thể claim khỏi ai đã claim.",
+          "similar_example": "Mọi finance reviewer thấy task nhưng chỉ Lan claim và sở hữu."
+        }
+      },
+      "question-05-01-10": {
+        "prompt": "Lý do từ chối bắt buộc chỉ được kiểm tra bằng browser JavaScript. Điểm yếu là gì?",
+        "options": {
+          "a": "Direct API request có thể bỏ qua rule phía client.",
+          "b": "Form luôn tạo incident.",
+          "c": "Tasklist không hiển thị được text field."
+        },
+        "explanation": "Validation có thẩm quyền phải chạy server-side vì client không đáng tin.",
+        "feedback": {
+          "misconception": "Client validation cải thiện feedback nhưng không phải security boundary.",
+          "conceptual_hint": "Hãy thử gửi completion request mà không qua browser.",
+          "similar_example": "HTML button bị disable không chặn được HTTP request tự tạo."
         }
       }
+}
     },
     "quiz-06-01": {
       "title": "Kiểm tra Service Task và External Task",
@@ -1023,8 +1401,36 @@
             "conceptual_hint": "Technical retry cạn sẽ công khai incident.",
             "similar_example": "Áp dụng cùng sự phân biệt này cho Service Task và External Task trong Smart Lab Purchase Approval."
           }
+        },
+      "question-06-01-09": {
+        "prompt": "Worker hết lock khi đang gọi API chậm và worker khác fetch task. Thiết kế nào hạn chế side effect trùng?",
+        "options": {
+          "a": "Idempotency key gắn với operation nghiệp vụ",
+          "b": "Business key ngẫu nhiên mới ở mỗi retry",
+          "c": "Bỏ qua complete response"
+        },
+        "explanation": "Downstream operation idempotent làm repeated delivery an toàn khi lock hết hoặc call retry.",
+        "feedback": {
+          "misconception": "Lock giảm concurrency nhưng không đảm bảo exactly-once.",
+          "conceptual_hint": "Hãy bảo vệ external side effect, không chỉ fetch call.",
+          "similar_example": "Payment API có thể từ chối charge lần hai với cùng order idempotency key."
+        }
+      },
+      "question-06-01-10": {
+        "prompt": "Dịch vụ credit ngoài tạm thời timeout. Worker thường nên báo thế nào?",
+        "options": {
+          "a": "Technical failure với retry hữu hạn và retry timeout",
+          "b": "Successful completion",
+          "c": "BPMN business error nói khách hàng bị từ chối"
+        },
+        "explanation": "Sự cố kỹ thuật tạm thời nên dùng failure/retry, không được bịa outcome nghiệp vụ.",
+        "feedback": {
+          "misconception": "Service availability và customer eligibility là hai sự thật khác nhau.",
+          "conceptual_hint": "Hãy xét retry sau có thể thành công với cùng input hay không.",
+          "similar_example": "Network timeout có thể hồi phục; policy rejection rõ ràng thì không."
         }
       }
+}
     },
     "quiz-07-01": {
       "title": "Kiểm tra Event và Message",
@@ -1140,8 +1546,36 @@
             "conceptual_hint": "Ambiguous correlation có thể fail hoặc nhắm vào execution ngoài ý muốn.",
             "similar_example": "Áp dụng cùng sự phân biệt này cho Event và Message trong Smart Lab Purchase Approval."
           }
+        },
+      "question-07-01-09": {
+        "prompt": "Hai order đang chạy có cùng customer ID. Giá trị correlation nào nhắm đúng một payment message?",
+        "options": {
+          "a": "Order business key duy nhất",
+          "b": "Chỉ customer ID dùng chung",
+          "c": "Vị trí Message Event trên màn hình"
+        },
+        "explanation": "Correlation nên dùng giá trị ổn định và đủ duy nhất để chọn đúng instance đang chờ.",
+        "feedback": {
+          "misconception": "Identifier quen thuộc vẫn có thể mơ hồ.",
+          "conceptual_hint": "Hãy chọn business identifier ổn định và hẹp nhất.",
+          "similar_example": "Order number phân biệt hai giao dịch đồng thời của cùng khách hàng."
+        }
+      },
+      "question-07-01-10": {
+        "prompt": "Interrupting Timer Boundary Event kích hoạt trên User Task. Task sẽ ra sao?",
+        "options": {
+          "a": "Task bị hủy và execution đi theo timer path.",
+          "b": "Task tiếp tục song song với timer path.",
+          "c": "Toàn bộ process definition bị xóa."
+        },
+        "explanation": "Interrupting Boundary Event hủy activity được gắn trước khi đi theo outgoing path.",
+        "feedback": {
+          "misconception": "Interrupting và non-interrupting marker có hành vi token khác nhau.",
+          "conceptual_hint": "Hãy xem viền Boundary Event là nét liền hay nét đứt.",
+          "similar_example": "Approval timeout có thể hủy task đang chờ và chuyển escalation."
         }
       }
+}
     },
     "quiz-08-01": {
       "title": "Kiểm tra Job, Error và Incident",
@@ -1257,8 +1691,36 @@
             "conceptual_hint": "Resolution gồm verification, không chỉ đổi retry count.",
             "similar_example": "Áp dụng cùng sự phân biệt này cho Job, Error và Incident trong Smart Lab Purchase Approval."
           }
+        },
+      "question-08-01-09": {
+        "prompt": "Failed Job còn zero retry. Trạng thái vận hành nào được mong đợi?",
+        "options": {
+          "a": "Incident cần điều tra hoặc sửa retry",
+          "b": "Tự động complete thành công",
+          "c": "Process definition version mới"
+        },
+        "explanation": "Retry cạn thường tạo incident tồn tại tới khi nguyên nhân và retry state được xử lý.",
+        "feedback": {
+          "misconception": "Hết retry không biến failure thành success.",
+          "conceptual_hint": "Hãy xem exception, variable và failed activity trước khi tăng retry.",
+          "similar_example": "Sửa endpoint thiếu và reset retry có thể tiếp tục chính instance đó."
+        }
+      },
+      "question-08-01-10": {
+        "prompt": "Vì sao đặt async-before trước Service Task rủi ro có thể tăng khả năng phục hồi?",
+        "options": {
+          "a": "Nó tạo transaction boundary và retryable job trước task.",
+          "b": "Nó đổi mọi error thành business approval.",
+          "c": "Nó xóa mọi process state đã persist."
+        },
+        "explanation": "Job Executor có thể retry từ asynchronous continuation mà không lặp transaction trước.",
+        "feedback": {
+          "misconception": "Async continuation đổi transaction boundary, không đổi ý nghĩa nghiệp vụ.",
+          "conceptual_hint": "Hãy xác định phần nào nên commit trước khi risky call bắt đầu.",
+          "similar_example": "Persist order đã nhận trước khi gọi shipping giúp không lặp order intake."
         }
       }
+}
     },
     "quiz-09-01": {
       "title": "Kiểm tra DMN",
@@ -1374,8 +1836,36 @@
             "conceptual_hint": "Boundary test phát hiện gap và overlap.",
             "similar_example": "Áp dụng cùng sự phân biệt này cho DMN trong Smart Lab Purchase Approval."
           }
+        },
+      "question-09-01-09": {
+        "prompt": "Decision table dùng UNIQUE nhưng cùng input khớp hai rule. Điều đó cho thấy gì?",
+        "options": {
+          "a": "Các rule overlap và vi phạm hit policy đã chọn.",
+          "b": "Hai output nên được âm thầm nối lại.",
+          "c": "Physical row đầu luôn đúng."
+        },
+        "explanation": "UNIQUE yêu cầu không quá một rule khớp với mọi input được evaluate.",
+        "feedback": {
+          "misconception": "Hit policy là ràng buộc thực thi, không phải tùy chọn hiển thị.",
+          "conceptual_hint": "Hãy test boundary value nơi hai rule lân cận gặp nhau.",
+          "similar_example": "Khoảng age <= 18 và age >= 18 overlap đúng tại 18."
+        }
+      },
+      "question-09-01-10": {
+        "prompt": "Bảng FIRST trả rule bất ngờ dù nhiều rule cùng khớp. Nên kiểm tra gì trước?",
+        "options": {
+          "a": "Thứ tự rule và input entry bị overlap",
+          "b": "Màu BPMN lane",
+          "c": "XP level của learner"
+        },
+        "explanation": "FIRST chọn rule khớp sớm nhất nên thứ tự và overlap quyết định kết quả.",
+        "feedback": {
+          "misconception": "Kết quả deterministic vẫn có thể mã hóa sai priority.",
+          "conceptual_hint": "Hãy liệt kê mọi row khớp trước khi đổi output.",
+          "similar_example": "Wildcard rule rộng đặt đầu có thể che high-risk rule cụ thể ở dưới."
         }
       }
+}
     },
     "quiz-10-01": {
       "title": "Kiểm tra Integration",
@@ -1491,8 +1981,36 @@
             "conceptual_hint": "Live failure phải tách biệt trong khi Simulation vẫn khả dụng.",
             "similar_example": "Áp dụng cùng sự phân biệt này cho Integration trong Smart Lab Purchase Approval."
           }
+        },
+      "question-10-01-09": {
+        "prompt": "Upstream Camunda REST error body có chi tiết server. Academy nên trả gì?",
+        "options": {
+          "a": "Stable local error không chứa credential, configured URL hay raw body",
+          "b": "Toàn bộ upstream response và Authorization header",
+          "c": "Một deployment success giả"
+        },
+        "explanation": "Adapter nên giữ stable error boundary và tránh lộ chi tiết kết nối.",
+        "feedback": {
+          "misconception": "Debug information có thể chứa secret hoặc deployment topology.",
+          "conceptual_hint": "Chỉ log và trả field có giới hạn, được chọn chủ ý.",
+          "similar_example": "Payment proxy báo payment_unavailable mà không trả provider API key."
+        }
+      },
+      "question-10-01-10": {
+        "prompt": "Vì sao dùng enable-duplicate-filtering khi deploy BPMN resource không đổi?",
+        "options": {
+          "a": "Để tránh tạo deployment version trùng không cần thiết",
+          "b": "Để xóa mọi running instance",
+          "c": "Để bỏ qua BPMN XML validation"
+        },
+        "explanation": "Duplicate filtering có thể ngăn deployment mới khi resource gửi lên không đổi.",
+        "feedback": {
+          "misconception": "Deployment versioning và xóa instance là hai vấn đề riêng.",
+          "conceptual_hint": "Hãy so nội dung resource, không chỉ deployment name.",
+          "similar_example": "CI retry không nên tạo thêm process version giống hệt."
         }
       }
+}
     },
     "quiz-11-01": {
       "title": "Kiểm tra Testing và tư duy Production",
@@ -1608,8 +2126,36 @@
             "conceptual_hint": "Controlled rollout giúp evidence và rollback khả thi.",
             "similar_example": "Áp dụng cùng sự phân biệt này cho Testing và tư duy Production trong Smart Lab Purchase Approval."
           }
+        },
+      "question-11-01-09": {
+        "prompt": "Process version mới bỏ activity nơi running instance đang chờ. Cần gì trước migration?",
+        "options": {
+          "a": "Mapping hợp lệ từ activity cũ tới target phù hợp trong definition mới",
+          "b": "Chỉ một màu diagram mới",
+          "c": "Xóa deployment cũ ngay"
+        },
+        "explanation": "Migration phải map execution position đang active tới activity tương thích trong target definition.",
+        "feedback": {
+          "misconception": "Deploy version không tự di chuyển running token.",
+          "conceptual_hint": "Hãy inventory active state và variable trước khi lập mapping.",
+          "similar_example": "Approval token có thể map sang approval task đổi tên nhưng cùng semantics."
+        }
+      },
+      "question-11-01-10": {
+        "prompt": "Bằng chứng nào chứng minh test khôi phục incident thành công?",
+        "options": {
+          "a": "Sửa root cause, retry chạy lại, incident biến mất và instance tới state mong đợi.",
+          "b": "Ẩn error message khỏi UI.",
+          "c": "Khởi động một process instance trống mới."
+        },
+        "explanation": "Bằng chứng recovery phải nối fix với chính instance bị ảnh hưởng và state sau đó.",
+        "feedback": {
+          "misconception": "Ẩn lỗi không đồng nghĩa khôi phục execution.",
+          "conceptual_hint": "Hãy theo dõi cùng process instance trước và sau remediation.",
+          "similar_example": "Sau khi phục hồi endpoint, failed order job hoàn thành và order tới bước shipment."
         }
       }
+}
     }
   },
   "labs": {

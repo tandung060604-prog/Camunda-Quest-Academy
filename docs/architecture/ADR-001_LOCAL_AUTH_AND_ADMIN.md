@@ -4,12 +4,16 @@
 
 Accepted on 2026-07-20.
 
+The module-gate portion is superseded by
+`docs/decisions/ADR-0004-practice-track-and-project-showcase.md`: labs remain
+available as optional exercises, while lessons and quizzes unlock modules.
+
 ## Context
 
 Learner progress was persisted under UUID profile routes, but the browser had
 no durable way to identify the returning learner. Shared navigation could drop
 the learner ID, making a saved profile appear lost. The learning map also hid
-the exact lesson, quiz, and lab evidence required to unlock the next module.
+the exact learning evidence required to unlock the next module.
 The requested local instructor view requires private user statistics and a
 leaderboard without turning the application into a cloud or multiplayer
 service.

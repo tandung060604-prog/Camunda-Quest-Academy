@@ -99,6 +99,9 @@ class Certificate(Base):
     classification: Mapped[str] = mapped_column(String(40), nullable=False)
     skills_json: Mapped[str] = mapped_column(Text, nullable=False)
     project_name: Mapped[str] = mapped_column(String(160), nullable=False)
+    assessment_policy_version: Mapped[str] = mapped_column(
+        String(40), nullable=False, default="v2-practice-2026-07-20"
+    )
     issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     verification_hash: Mapped[str] = mapped_column(String(64), nullable=False)
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="valid")

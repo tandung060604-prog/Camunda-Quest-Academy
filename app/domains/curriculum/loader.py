@@ -451,6 +451,10 @@ def _validate_catalog(catalog: ContentCatalog) -> None:
     for quiz in catalog.quizzes.values():
         if quiz.lesson_id not in catalog.lessons:
             issues.append(f"{quiz.id}: unknown lesson {quiz.lesson_id}")
+        if len(quiz.questions) != 10:
+            issues.append(
+                f"{quiz.id}: expected exactly 10 questions, got {len(quiz.questions)}"
+            )
         for question in quiz.questions:
             if question.id in question_ids:
                 issues.append(f"Duplicate quiz question id: {question.id}")
@@ -460,6 +464,11 @@ def _validate_catalog(catalog: ContentCatalog) -> None:
                 issues.append(f"{question.id}: duplicate option ids")
             if question.correct_answer not in option_ids:
                 issues.append(f"{question.id}: correct_answer is not an option id")
+
+    if len(question_ids) != 120:
+        issues.append(
+            f"Quiz bank must contain exactly 120 questions, got {len(question_ids)}"
+        )
 
     for lab in catalog.labs.values():
         if lab.metadata.lesson_id not in catalog.lessons:

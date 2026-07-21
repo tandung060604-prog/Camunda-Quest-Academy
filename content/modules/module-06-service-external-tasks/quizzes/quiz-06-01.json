@@ -219,6 +219,60 @@
         "similar_example": "Apply the same distinction to Service Tasks and External Tasks in Smart Lab Purchase Approval."
       },
       "difficulty": "medium"
+    },
+    {
+      "id": "question-06-01-09",
+      "type": "single_choice",
+      "prompt": "A worker's lock expires while it calls a slow API, and another worker fetches the task. What design limits duplicate side effects?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An idempotency key tied to the business operation"
+        },
+        {
+          "id": "b",
+          "text": "A random new business key on every retry"
+        },
+        {
+          "id": "c",
+          "text": "Ignoring the complete response"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "Idempotent downstream operations make repeated delivery safe when locks expire or calls retry.",
+      "feedback": {
+        "misconception": "A lock reduces concurrency but cannot guarantee exactly-once delivery.",
+        "conceptual_hint": "Protect the external side effect, not only the fetch call.",
+        "similar_example": "A payment API can reject a second charge with the same order idempotency key."
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "question-06-01-10",
+      "type": "single_choice",
+      "prompt": "An external credit service times out temporarily. How should a worker normally report it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As a technical failure with bounded retries and retry timeout"
+        },
+        {
+          "id": "b",
+          "text": "As a successful completion"
+        },
+        {
+          "id": "c",
+          "text": "As a BPMN business error saying the customer is rejected"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "A transient technical outage should use failure/retry semantics, not invent a business outcome.",
+      "feedback": {
+        "misconception": "Service availability and customer eligibility are different facts.",
+        "conceptual_hint": "Classify whether retrying later could succeed with unchanged business input.",
+        "similar_example": "A network timeout may recover; an explicit policy rejection will not."
+      },
+      "difficulty": "hard"
     }
-  ]
+]
 }

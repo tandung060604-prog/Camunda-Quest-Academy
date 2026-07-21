@@ -17,6 +17,7 @@ from app.api.routes.curriculum import router as curriculum_router
 from app.api.routes.gamification import router as gamification_router
 from app.api.routes.health import router as health_router
 from app.api.routes.profiles import router as profiles_router
+from app.api.routes.practice import router as practice_router
 from app.api.routes.simulation import router as simulation_router
 from app.core.config import PROJECT_ROOT, get_settings
 from app.core.database import get_database
@@ -34,6 +35,8 @@ from app.web.routes.curriculum import router as curriculum_page_router
 from app.web.routes.gamification import router as gamification_page_router
 from app.web.routes.home import router as home_router
 from app.web.routes.learners import router as learners_router
+from app.web.routes.practice import router as practice_page_router
+from app.web.routes.projects import router as project_page_router
 from app.web.routes.simulation import router as simulation_page_router
 from app.web.auth_context import LocalAuthenticationMiddleware
 
@@ -80,6 +83,8 @@ def create_app() -> FastAPI:
     application.include_router(auth_page_router)
     application.include_router(admin_page_router)
     application.include_router(learners_router)
+    application.include_router(practice_page_router)
+    application.include_router(project_page_router)
     application.include_router(curriculum_page_router)
     application.include_router(assessment_page_router)
     application.include_router(gamification_page_router)
@@ -89,6 +94,7 @@ def create_app() -> FastAPI:
     application.include_router(health_router)
     application.include_router(admin_router)
     application.include_router(profiles_router)
+    application.include_router(practice_router)
     application.include_router(curriculum_router)
     application.include_router(assessments_router)
     application.include_router(gamification_router)

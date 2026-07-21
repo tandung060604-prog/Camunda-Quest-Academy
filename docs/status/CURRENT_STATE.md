@@ -1,6 +1,6 @@
 # Current State
 
-Last updated: 2026-07-20
+Last updated: 2026-07-21
 
 ## Working
 
@@ -27,9 +27,11 @@ Last updated: 2026-07-20
 - Onboarding creates a local learner and redirects to a working learner dashboard.
 - Initial learner stats and profile activity are created atomically.
 - File-backed curriculum loading validates safe YAML/JSON paths, references, prerequisites, headings, XP totals, quiz options, locale-pack IDs, and declared translation completeness.
-- The canonical curriculum contains 12 Camunda 7 modules, 45 lessons, 12 private-answer quizzes with 81 questions, and 15 validated labs.
+- The canonical curriculum contains 12 Camunda 7 modules, 45 lessons, 12
+  private-answer quizzes with exactly 120 questions, and 15 optional validated
+  labs whose history and XP remain supported.
 - The complete Vietnamese locale pack covers 12/12 modules, 45/45 lessons,
-  81/81 quiz questions and private feedback paths, 15/15 labs, and 15/15
+  120/120 quiz questions and private feedback paths, 15/15 labs, and 15/15
   glossary terms while preserving canonical IDs and scoring.
 - Learning pages default to Vietnamese, support an English server-rendered
   variant, and preserve learner/query context when locale changes.
@@ -43,16 +45,20 @@ Last updated: 2026-07-20
 - Quiz submissions are scored on the backend with immutable attempt history and separate best score.
 - Wrong quiz answers receive four-stage feedback without public answer leakage.
 - Labs use private allow-listed validators with readable checks and four-stage persisted hints; newly returned lab checks and hints follow the requested locale.
-- Quiz, lab, and no-hint XP awards are idempotent through a unique XP ledger.
+- Quiz-question, first-quiz-pass, lab, practice-day, practice-completion, and
+  no-hint XP awards are idempotent through a unique XP ledger.
 - Server-rendered quiz and lab workflows support submission, feedback, hints, and history.
 - Six documented XP levels are calculated and cached by the backend.
 - Twelve badges seed with stable IDs and earned badges are idempotent.
-- Five daily quests derive from the current UTC+7 learning-day ledger.
+- Five daily quests derive from the current UTC+7 learning-day ledger; the
+  primary practice quest advances the reviewed 14-stage track instead of
+  requiring a legacy lab.
 - Meaningful actions maintain a no-punishment daily streak.
 - Required lesson completion awards XP once and returns accessible achievement feedback.
 - Learner-aware map progress and content unlocks are enforced by backend completion rules.
 - Every learner-aware region now explains its complete gate with an ordered
-  checklist of required lessons, linked quizzes, and required labs. The next
+  checklist of required lessons and linked quizzes. Optional labs stay
+  available from lesson pages but do not block mastery. The next
   incomplete task is explicit, and a mastered region links to the next newly
   unlocked region.
 - Dashboard shows levels, next-level XP, quests, streak, badges, and sound-off/reduced-motion behavior.
@@ -82,7 +88,7 @@ Last updated: 2026-07-20
   sealed, available, and mastered regions plus keyboard-accessible actions.
 - Cultivation is now a separate competency-gated projection: an explicit
   breakthrough requires both the configured XP threshold and authoritative
-  mastery of the required lesson, quiz, and lab regions.
+  mastery of the required lesson and quiz regions.
 - The map explains every unmet gate and recommends the next source-authored
   lesson without letting browser state submit or award progress.
 - Generated Web Audio river, wind, drone, bell ambience and interface cues require explicit opt-in, remain off by default, and retain an accessible state label on narrow screens.
@@ -123,7 +129,10 @@ Last updated: 2026-07-20
 - Capstone completion awards 1000 XP and the Final Project Finisher badge once.
 - The capstone workspace supports example-based JSON submission and accessible overall validation.
 - Ten private-answer final-assessment questions are backend-scored into immutable attempt history.
-- Weighted eligibility enforces required lessons, quiz average, labs, final assessment, capstone, and the documented 80% total gate.
+- Weighted eligibility policy v2 enforces required lessons, quiz average, all
+  14 mentor-reviewed practice stages, final assessment, capstone, and the
+  documented 80% total gate. Weights are quiz 30%, practice 25%, boss 15%,
+  final assessment 10%, and Smart Lab capstone 20%.
 - Idempotent local certificate issuance snapshots the learner result and unlocks the Camunda Quest Graduate badge.
 - ReportLab generates a contained one-page PDF with Unicode learner names, a QR verification link, and the required independent-course disclaimer.
 - SHA-256 HMAC verification reports valid, revoked, invalid, and missing records without persisting or exposing the configured secret.
@@ -133,29 +142,43 @@ Last updated: 2026-07-20
 - Process start, message correlation, and external-task lifecycle calls map bounded typed-scalar payloads to configured `engine-rest` resources.
 - Fixed outbound paths, redirect rejection, response/timeout limits, and sanitized failures prevent fake success and credential leakage.
 - The playground displays the real optional-adapter state while keeping Simulation available.
-- The validated curriculum now contains 12 modules, 45 lessons, 81 quiz questions, and 15 labs through Camunda 7 production thinking.
+- The validated curriculum now contains 12 modules, 45 lessons, 120 quiz
+  questions, 15 optional labs, and a 14-stage practice track through Camunda 7
+  production thinking.
 - Twelve new structured labs use allow-listed backend validators and reproducible smoke-test examples.
-- Three private-answer boss challenges persist immutable attempts, award 300 XP once, and provide an authoritative 20% weighted score.
+- Three private-answer boss challenges persist immutable attempts, award 300 XP once, and provide an authoritative 15% weighted score.
 - A perfect learner can now reach a 100 `Outstanding` final score; no missing component is auto-credited.
 - Page smoke checks cover the semantic shell, live regions, keyboard focus CSS, reduced motion, and broken routes.
 - A protected local admin dashboard presents aggregate user statistics, recent
   activity, and a deterministic backend-derived XP leaderboard.
 - The admin account owns a normal learner profile and may open every curriculum
   region, while its completion, XP, scores, and mastery remain evidence-based.
+- Learners can submit bounded summaries and up to ten HTTPS evidence references
+  for each of 14 ordered practice stages. Only an authenticated admin can set a
+  score, request changes, pass a stage, and trigger the idempotent 100 XP award;
+  full-track completion adds 300 XP once.
+- The dashboard shows reviewed practice progress and the admin dashboard links
+  to a server-rendered review queue with submitted, changes-requested, passed,
+  and average-score statistics.
+- Certificate snapshots include an assessment policy version. An additive
+  SQLite migration labels historical rows `v1-legacy-lab`, preserves their old
+  HMAC payload, and issues new rows under `v2-practice-2026-07-20`.
+- `/projects/ocr-bank-card-opening` presents the OCR bank-card-opening workflow,
+  architecture boundary, milestones, acceptance criteria, and ten-case test
+  matrix from validated local content. It has no OCR worker, model dependency,
+  upload, database table, external health probe, XP, or fake repository/demo link.
+- The OCR infographic is served as a local 128 KB WebP asset; repository and demo
+  actions appear only after a public HTTPS URL is configured.
 
 ## Milestone status
 
-- Milestones 0–18 are complete.
+- Milestones 0–18 and the bounded post-MVP Practice/Quiz/Showcase release are complete.
 - Milestone 19 remains a separately scoped guarded Live Camunda practice
   candidate.
 
 ## Not implemented
 
 - No planned core MVP scope remains unimplemented.
-- The proposed 14-day practice track, 120-question quiz expansion, required-lab
-  transition, assessment v2, and content-only OCR project showcase are not
-  implemented. Their bounded design is documented in
-  `docs/plans/active/PRACTICE_TRACK_QUIZ_PROJECT_SHOWCASE_PLAN.md`.
 - Spaced-repetition review scheduling, learner export/import, self-service
   password recovery, and advanced cohort filtering are not yet implemented;
   they remain separate post-MVP candidates.
@@ -177,9 +200,11 @@ Acceptance:
 ## Latest validation
 
 - `python -m ruff check .`: passed.
-- `python -m mypy app`: passed for 110 source files.
-- `python -m pytest`: 69 passed.
+- `python -m mypy app`: passed for 122 source files.
+- `python -m pytest`: 75 passed (17 existing HTTPX cookie deprecation warnings).
 - `python -m app.scripts.validate_content`: canonical content and complete
-  Vietnamese locale coverage passed.
+  Vietnamese locale coverage, 14-stage practice content, and OCR project
+  showcase passed.
 - `python -m app.scripts.smoke_test`: complete local course-to-certificate
-  journey passed with the optional Live Camunda adapter disabled.
+  journey passed with Practice review, assessment v2, showcase rendering, and
+  the optional Live Camunda adapter disabled.

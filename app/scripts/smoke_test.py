@@ -9,13 +9,18 @@ import sys
 import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from http.cookiejar import CookieJar
 from urllib.error import URLError
-from urllib.request import Request, urlopen
+from urllib.parse import urlencode
+from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 
 from app.domains.capstone.rubric import MILESTONES
 from app.domains.assessments.validators import valid_structured_submission
 from app.domains.certificates.catalog import QUESTIONS
 from app.domains.curriculum.service import get_curriculum_service
+from app.core.config import get_settings
+from app.core.database import Database
+from app.domains.auth.service import AuthService
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -141,6 +146,7 @@ def main() -> int:
             )
             with urlopen(request, timeout=2) as response:  # noqa: S310
                 profile = json.load(response)
+            catalog = get_curriculum_service().catalog
             with urlopen(  # noqa: S310
                 f"{base_url}/learners/{profile['id']}/dashboard",
                 timeout=2,
@@ -186,9 +192,8 @@ def main() -> int:
                     {
                         "learner_id": profile["id"],
                         "answers": {
-                            "question-00-01-01": "b",
-                            "question-00-01-02": "b",
-                            "question-00-01-03": "b",
+                            item.id: item.correct_answer
+                            for item in catalog.quizzes["quiz-00-01"].questions
                         },
                     }
                 ).encode(),
@@ -197,7 +202,7 @@ def main() -> int:
             )
             with urlopen(quiz_attempt_request, timeout=2) as response:  # noqa: S310
                 quiz_attempt = json.load(response)
-            if quiz_attempt["score"] != 100 or quiz_attempt["xp_awarded"] != 30:
+            if quiz_attempt["score"] != 100 or quiz_attempt["xp_awarded"] != 140:
                 raise RuntimeError("Backend quiz scoring or XP award was incorrect")
 
             with urlopen(  # noqa: S310
@@ -227,7 +232,7 @@ def main() -> int:
                 timeout=2,
             ) as response:
                 gamification = json.load(response)
-            if gamification["total_xp"] != 50 or gamification["streak_count"] != 1:
+            if gamification["total_xp"] != 160 or gamification["streak_count"] != 1:
                 raise RuntimeError("Gamification totals or streak were incorrect")
             if not any(
                 badge["slug"] == "first-process" and badge["unlocked"]
@@ -308,17 +313,15 @@ def main() -> int:
                 (
                     "quiz-01-01",
                     {
-                        "question-01-01-01": "b",
-                        "question-01-01-02": "b",
-                        "question-01-01-03": "c",
+                        item.id: item.correct_answer
+                        for item in catalog.quizzes["quiz-01-01"].questions
                     },
                 ),
                 (
                     "quiz-02-01",
                     {
-                        "question-02-01-01": "b",
-                        "question-02-01-02": "b",
-                        "question-02-01-03": "b",
+                        item.id: item.correct_answer
+                        for item in catalog.quizzes["quiz-02-01"].questions
                     },
                 ),
             )
@@ -355,7 +358,6 @@ def main() -> int:
                 if not module_lab["passed"]:
                     raise RuntimeError(f"Module {module_number} lab did not pass")
 
-            catalog = get_curriculum_service().catalog
             for module in sorted(catalog.modules.values(), key=lambda item: item.order):
                 if module.order < 3:
                     continue
@@ -412,6 +414,80 @@ def main() -> int:
                         raise RuntimeError(
                             f"Lab did not pass: {lab_definition.metadata.id}"
                         )
+
+            runtime_database = Database(temporary_path / "smoke.db")
+            with runtime_database.session_factory() as session:
+                AuthService(session, get_settings()).create_or_update_admin(
+                    username="smoke.admin",
+                    password="smokeadminpass123",
+                    display_name="Smoke Mentor",
+                )
+            runtime_database.dispose()
+            cookie_jar = CookieJar()
+            admin_opener = build_opener(HTTPCookieProcessor(cookie_jar))
+            login_request = Request(  # noqa: S310
+                f"{base_url}/login",
+                data=urlencode(
+                    {
+                        "username": "smoke.admin",
+                        "password": "smokeadminpass123",
+                        "next": "/admin/practice-submissions",
+                    }
+                ).encode(),
+                headers={"Content-Type": "application/x-www-form-urlencoded"},
+                method="POST",
+            )
+            with admin_opener.open(login_request, timeout=3) as response:  # noqa: S310
+                if response.status != 200:
+                    raise RuntimeError("Smoke mentor login did not complete")
+            for day_number in range(1, 15):
+                day_id = f"day-{day_number:02d}"
+                practice_submission = _post_json(
+                    f"{base_url}/api/learners/{profile['id']}/practice-tracks/"
+                    f"camunda-7-14-day/days/{day_id}/submit",
+                    {
+                        "summary": (
+                            f"Completed smoke practice stage {day_number} with "
+                            "traceable evidence and review notes."
+                        ),
+                        "evidence_references": [
+                            {
+                                "label": "Smoke proof",
+                                "url": "https://github.com/example/smoke-proof",
+                            }
+                        ],
+                    },
+                )
+                review_request = Request(  # noqa: S310
+                    f"{base_url}/api/admin/practice-submissions/"
+                    f"{practice_submission['submission_id']}/review",
+                    data=json.dumps(
+                        {
+                            "decision": "passed",
+                            "score": 100,
+                            "feedback": "Smoke evidence accepted.",
+                        }
+                    ).encode(),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with admin_opener.open(review_request, timeout=3) as response:  # noqa: S310
+                    reviewed = json.load(response)
+                if reviewed["xp_awarded"] != 100:
+                    raise RuntimeError(f"Practice XP failed for {day_id}")
+                expected_completion_xp = 300 if day_number == 14 else 0
+                if reviewed["track_completion_xp_awarded"] != expected_completion_xp:
+                    raise RuntimeError("Practice completion XP was incorrect")
+
+            with urlopen(  # noqa: S310
+                f"{base_url}/projects/ocr-bank-card-opening", timeout=2
+            ) as response:
+                project_page = response.read().decode("utf-8")
+            if (
+                "Mở thẻ ngân hàng có OCR hỗ trợ" not in project_page
+                or "Repository: Chưa công bố" not in project_page
+            ):
+                raise RuntimeError("Content-only OCR showcase did not render")
 
             with urlopen(f"{base_url}/playground", timeout=2) as response:  # noqa: S310
                 playground = response.read().decode("utf-8")
@@ -487,7 +563,7 @@ def main() -> int:
                 timeout=3,
             ) as response:
                 eligibility = json.load(response)
-            if not eligibility["eligible"] or eligibility["final_score"] != 80:
+            if not eligibility["eligible"] or eligibility["final_score"] != 85:
                 raise RuntimeError("Weighted certificate eligibility was incorrect")
 
             certificate = _post_empty(
@@ -518,7 +594,8 @@ def main() -> int:
         "Smoke test passed: health, profile, dashboard, curriculum, safe quiz "
         "payload, scoring, idempotent XP, badge, streak, and attempt page responded "
         "plus a local-only workflow simulation and the full 100-point capstone "
-        "followed by the final assessment, weighted eligibility, PDF certificate, "
+        "followed by reviewed practice, the content-only OCR showcase, final "
+        "assessment, weighted eligibility, PDF certificate, "
         "public verification, and a safely disabled optional Camunda 7 adapter "
         "from one Uvicorn process."
     )

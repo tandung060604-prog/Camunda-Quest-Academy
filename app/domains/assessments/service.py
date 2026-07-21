@@ -45,6 +45,7 @@ from app.domains.profiles.models import (
 )
 
 QUIZ_QUESTION_XP = 10
+QUIZ_FIRST_PASS_XP = 40
 LAB_NO_HINT_BONUS_XP = 30
 
 
@@ -120,6 +121,14 @@ class AssessmentService:
             )
             for question_id in correct_ids
         )
+        if passed:
+            xp_awarded += self._award_once(
+                payload.learner_id,
+                "quiz",
+                quiz_id,
+                "first_pass",
+                QUIZ_FIRST_PASS_XP,
+            )
         attempt.xp_awarded = xp_awarded
         best_score = self._update_best_score(payload.learner_id, quiz.lesson_id, score)
         self._record_activity(

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Thực chiến 14 chặng · {{ app_name }}{% endblock %}
+{% block body_attrs %}class="practice-page"{% endblock %}
+
+{% block content %}
+  <section class="practice-track-shell" aria-labelledby="practice-title">
+    <header class="practice-track-hero">
+      <div>
+        <p class="eyebrow">Camunda 7 · Mentor reviewed</p>
+        <h1 id="practice-title">{{ track.title }}</h1>
+        <p>{{ track.description }}</p>
+        <p class="practice-policy">“Day” là chặng theo thứ tự, không phải deadline. Không bị trừ XP khi học chậm hơn 14 ngày.</p>
+      </div>
+      <div class="practice-score-card" aria-label="Tiến độ Practice Track">
+        <strong>{{ track.passed_days }}/{{ track.total_days }}</strong>
+        <span>chặng đã được duyệt</span>
+        <div class="practice-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ track.progress_percent }}"><span style="width: {{ track.progress_percent }}%"></span></div>
+        <small>Điểm trung bình: {{ track.average_score }}/100</small>
+      </div>
+    </header>
+
+    <ol class="practice-day-grid">
+      {% for day in track.days %}
+        <li class="practice-day-card status-{{ day.status }}{% if not day.available %} is-locked{% endif %}">
+          <div class="practice-day-number">{{ '%02d' | format(day.order) }}</div>
+          <div>
+            <span class="practice-status">
+              {% if day.status == 'passed' %}Đã duyệt{% elif day.status == 'submitted' %}Chờ duyệt{% elif day.status == 'changes_requested' %}Cần chỉnh sửa{% elif day.available %}Sẵn sàng{% else %}Đang khóa{% endif %}
+            </span>
+            <h2>{{ day.title }}</h2>
+            <p>{{ day.estimated_minutes }} phút · {{ day.xp_reward }} XP khi được duyệt</p>
+            {% if day.score is not none %}<strong>{{ day.score }}/100</strong>{% endif %}
+          </div>
+          {% if day.available %}
+            <a href="/learners/{{ learner_id }}/practice/14-day/{{ day.id }}">{% if day.status == 'not_started' %}Mở nhiệm vụ{% else %}Xem tiến độ{% endif %}</a>
+          {% else %}
+            <span>Hoàn thành {{ day.prerequisite_day }} trước</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+
+    <nav class="practice-footer-actions" aria-label="Điều hướng Practice Track">
+      {% if track.next_day_id %}<a class="primary-link" href="/learners/{{ learner_id }}/practice/14-day/{{ track.next_day_id }}">Tiếp tục chặng hiện tại</a>{% endif %}
+      <a class="health-link" href="/learners/{{ learner_id }}/dashboard">Về Động phủ</a>
+    </nav>
+  </section>
+{% endblock %}

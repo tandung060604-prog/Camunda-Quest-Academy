@@ -219,6 +219,60 @@
         "similar_example": "Apply the same distinction to DMN in Smart Lab Purchase Approval."
       },
       "difficulty": "medium"
+    },
+    {
+      "id": "question-09-01-09",
+      "type": "single_choice",
+      "prompt": "A UNIQUE decision table matches two rules for the same input. What does that indicate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rules overlap and violate the selected hit policy."
+        },
+        {
+          "id": "b",
+          "text": "Both outputs should be silently concatenated."
+        },
+        {
+          "id": "c",
+          "text": "The first physical row is always correct."
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "UNIQUE requires no more than one matching rule for any evaluated input.",
+      "feedback": {
+        "misconception": "Hit policy is an executable constraint, not a display preference.",
+        "conceptual_hint": "Test boundary values where neighboring rules meet.",
+        "similar_example": "Intervals age <= 18 and age >= 18 overlap at exactly 18."
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "question-09-01-10",
+      "type": "single_choice",
+      "prompt": "A FIRST table returns a surprising rule even though several rules match. What should be inspected first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rule order and overlapping input entries"
+        },
+        {
+          "id": "b",
+          "text": "BPMN lane colors"
+        },
+        {
+          "id": "c",
+          "text": "The learner's XP level"
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": "FIRST selects the earliest matching rule, so ordering and overlap determine the result.",
+      "feedback": {
+        "misconception": "A deterministic result can still encode the wrong priority.",
+        "conceptual_hint": "List every matching row before changing the output.",
+        "similar_example": "A broad wildcard rule placed first can hide a specific high-risk rule below it."
+      },
+      "difficulty": "hard"
     }
-  ]
+]
 }

@@ -80,6 +80,28 @@ The `(learner_id, lab_id, attempt_number)` tuple is unique.
 The `(learner_id, lab_id, hint_number)` tuple is unique. Once any hint is
 opened for a lab, that learner is no longer eligible for its no-hint bonus.
 
+### practice_day_progress
+
+- `id`: integer primary key
+- `learner_id`: foreign key to `learner_profiles`, cascade delete
+- `track_id`: stable practice-track content identifier
+- `day_id`: stable practice-day content identifier
+- `status`: `submitted`, `changes_requested`, or `passed`
+- `score`: nullable reviewer-owned integer from 0 to 100
+- `submission_payload`: bounded summary and evidence references serialized as JSON text
+- `review_feedback`: nullable bounded reviewer feedback
+- `reviewed_by`: nullable foreign key to the reviewing administrator account
+- `submitted_at`: latest submission UTC timestamp
+- `reviewed_at`: nullable latest review UTC timestamp
+- `passed_at`: nullable first successful-review UTC timestamp; never cleared
+- `updated_at`: UTC timestamp
+
+The `(learner_id, track_id, day_id)` tuple is unique. Learners may submit and
+resubmit, but only an authenticated administrator can set the score and review
+status. A passed day creates one idempotent XP award; passing all 14 days creates
+one separate track-completion award. Evidence is stored as references only;
+binary proof and arbitrary filesystem paths are not accepted.
+
 ### xp_awards
 
 - `id`: integer primary key
@@ -177,6 +199,7 @@ challenge awards 300 XP once through the existing unique XP ledger.
 - `classification`: score-derived completion classification
 - `skills_json`: earned skill labels serialized as JSON text
 - `project_name`: completed capstone project name
+- `assessment_policy_version`: immutable assessment policy used for issuance
 - `issued_at`: UTC timestamp
 - `verification_hash`: SHA-256 HMAC of canonical certificate fields
 - `status`: `valid` or `revoked`
@@ -197,8 +220,9 @@ fields. Revocation is an explicit status change and does not overwrite history.
 ## Derived gamification projections
 
 - Level is selected from configured XP thresholds and cached in `learner_stats.current_level`.
-- Daily quests are derived for the UTC+7 learning date from attempts, XP awards, and meaningful activity events; no quest-progress table is required.
-- Module completion requires every required lesson completed, every linked quiz passed, and every required linked lab passed.
+- Daily quests are derived for the UTC+7 learning date from attempts, XP awards, practice submissions, and meaningful activity events; no quest-progress table is required.
+- Module completion requires every required lesson completed and every linked quiz passed. Labs remain available as optional practice and historical records.
+- Practice-track completion and score are derived from all 14 current reviewed day rows; the track is an assessment gate independent from module unlocking.
 - Module unlock state is calculated server-side from the prerequisite module's completion state.
 - Badge definitions are idempotently seeded; earned state remains in `learner_badges`.
 - Cultivation realm is derived from ordered `cultivation_breakthrough` activity
@@ -213,6 +237,7 @@ fields. Revocation is an explicit status change and does not overwrite history.
 - Unique learner and badge row.
 - Unique attempt number per learner and assessment.
 - Unique staged lab hint per learner and lab.
+- Unique practice day per learner, track, and day ID.
 - Unique capstone milestone per learner.
 - Unique final-assessment attempt number per learner.
 - Unique boss-challenge attempt number per learner and challenge.

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} · {{ app_name }}{% endblock %}
+{% block body_attrs %}class="project-showcase-page"{% endblock %}
+
+{% block content %}
+  <article class="project-showcase" aria-labelledby="project-title">
+    <header class="project-hero">
+      <div>
+        <p class="eyebrow">Dự án mở rộng · Content-only showcase</p>
+        <h1 id="project-title">{{ project.title }}</h1>
+        <p>{{ project.summary }}</p>
+        <div class="project-status"><span>Trạng thái</span><strong>{{ project.status }}</strong><small>Trang này mô tả thiết kế; không tuyên bố OCR đang chạy.</small></div>
+      </div>
+      <div class="project-links">
+        {% if project.repository_url %}<a class="primary-link" href="{{ project.repository_url }}" target="_blank" rel="noopener noreferrer">Repository dự án</a>{% else %}<span>Repository: Chưa công bố</span>{% endif %}
+        {% if project.demo_url %}<a class="health-link" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Xem demo</a>{% else %}<span>Demo: Chưa công bố</span>{% endif %}
+      </div>
+    </header>
+
+    <section class="project-infographic" aria-labelledby="workflow-title">
+      <div class="section-heading"><div><p class="eyebrow">Camunda → External Task → OCR → Variables</p><h2 id="workflow-title">Workflow dự kiến</h2></div></div>
+      <img src="{{ url_for('static', path='/images/ocr-bank-card-opening.webp') }}" alt="Sơ đồ trực quan workflow mở thẻ ngân hàng: ảnh thẻ thử nghiệm đi qua Camunda 7, Python OCR Worker, trích xuất dữ liệu, kiểm tra confidence rồi tới Auto Continue, Manual Review hoặc Request Reupload." width="1680" height="941" loading="eager">
+    </section>
+
+    <section class="project-problem" aria-labelledby="problem-title">
+      <div><p class="eyebrow">Bài toán</p><h2 id="problem-title">Vì sao làm đề tài này?</h2><p>{{ project.problem }}</p></div>
+      <div><h3>Giá trị nghiệp vụ</h3><ul>{% for item in project.business_value %}<li>{{ item }}</li>{% endfor %}</ul></div>
+    </section>
+
+    <section aria-labelledby="steps-title">
+      <div class="section-heading"><div><p class="eyebrow">Luồng trách nhiệm</p><h2 id="steps-title">Năm bước end-to-end</h2></div></div>
+      <ol class="project-step-grid">
+        {% for step in project.workflow_steps %}
+          <li><span>{{ loop.index }}</span><h3>{{ step.title }}</h3><small>{{ step.owner }}</small><p>{{ step.description }}</p><strong>Output: {{ step.output }}</strong></li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section class="project-boundary" aria-labelledby="boundary-title">
+      <div class="section-heading"><div><p class="eyebrow">Không làm app phình to</p><h2 id="boundary-title">Ranh giới kiến trúc</h2></div></div>
+      <div class="table-scroll" tabindex="0"><table><thead><tr><th>Component</th><th>Trách nhiệm</th><th>Nằm ở đâu</th></tr></thead><tbody>{% for item in project.architecture_boundary %}<tr><td><strong>{{ item.component }}</strong></td><td>{{ item.responsibility }}</td><td>{% if item.location == 'academy' %}Academy{% else %}Repository dự án ngoài{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+    </section>
+
+    <div class="project-scope-grid">
+      <section aria-labelledby="scope-title"><h2 id="scope-title">Trong MVP</h2><ul>{% for item in project.scope %}<li>{{ item }}</li>{% endfor %}</ul></section>
+      <section aria-labelledby="out-title"><h2 id="out-title">Không làm</h2><ul>{% for item in project.out_of_scope %}<li>{{ item }}</li>{% endfor %}</ul></section>
+    </div>
+
+    <section aria-labelledby="milestones-title">
+      <div class="section-heading"><div><p class="eyebrow">Nghiệm thu theo bằng chứng</p><h2 id="milestones-title">Milestones</h2></div></div>
+      <ol class="project-milestones">{% for item in project.milestones %}<li class="status-{{ item.status }}"><span>{{ item.status | replace('_', ' ') }}</span><h3>{{ item.title }}</h3><p>{{ item.acceptance }}</p></li>{% endfor %}</ol>
+    </section>
+
+    <section class="project-test-matrix" aria-labelledby="test-matrix-title">
+      <div class="section-heading"><div><p class="eyebrow">10 synthetic fixtures tối thiểu</p><h2 id="test-matrix-title">Test matrix dự kiến</h2></div></div>
+      <div class="table-scroll" tabindex="0"><table><thead><tr><th>Ảnh</th><th>Điều kiện</th><th>Kết quả mong đợi</th></tr></thead><tbody>{% for item in project.test_matrix %}<tr><td>{{ item.id }}</td><td>{{ item.condition }}</td><td><span class="outcome outcome-{{ item.expected_outcome | lower | replace(' ', '-') }}">{{ item.expected_outcome }}</span></td></tr>{% endfor %}</tbody></table></div>
+    </section>
+
+    <div class="project-acceptance-grid">
+      <section><h2>Tiêu chí nghiệm thu</h2><ul>{% for item in project.acceptance_criteria %}<li>{{ item }}</li>{% endfor %}</ul></section>
+      <section><h2>Deliverables</h2><ul>{% for item in project.deliverables %}<li>{{ item }}</li>{% endfor %}</ul></section>
+    </div>
+
+    <aside class="project-privacy-note"><strong>Privacy boundary:</strong> Academy không nhận ảnh, không chạy OCR, không poll External Task và không probe link ngoài. Chỉ repository dự án độc lập mới chứa worker, fixture giả lập và runtime demo.</aside>
+  </article>
+{% endblock %}

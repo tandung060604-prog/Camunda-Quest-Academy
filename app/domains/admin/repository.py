@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.domains.assessments.models import LabAttempt, QuizAttempt
 from app.domains.auth.models import AuthAccount
 from app.domains.certificates.models import Certificate
+from app.domains.practice.models import PracticeDayProgress
 from app.domains.profiles.models import (
     ActivityEvent,
     LearnerProfile,
@@ -110,6 +111,30 @@ class AdminRepository:
     def certificate_count(self) -> int:
         return int(
             self.session.scalar(select(func.count()).select_from(Certificate)) or 0
+        )
+
+    def practice_summary(self) -> tuple[int, int, int, int]:
+        counts = {
+            status: int(
+                self.session.scalar(
+                    select(func.count()).select_from(PracticeDayProgress).where(
+                        PracticeDayProgress.status == status
+                    )
+                )
+                or 0
+            )
+            for status in ("submitted", "changes_requested", "passed")
+        }
+        average = self.session.scalar(
+            select(func.avg(PracticeDayProgress.score)).where(
+                PracticeDayProgress.status == "passed"
+            )
+        )
+        return (
+            counts["submitted"],
+            counts["changes_requested"],
+            counts["passed"],
+            round(float(average or 0)),
         )
 
     def recent_events(self, limit: int = 12) -> list[ActivityEvent]:

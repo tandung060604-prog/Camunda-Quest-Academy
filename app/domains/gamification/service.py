@@ -51,6 +51,8 @@ MEANINGFUL_EVENT_TYPES = frozenset(
         "lesson_completed",
         "quiz_submitted",
         "lab_submitted",
+        "practice_day_submitted",
+        "practice_day_reviewed",
         "boss_challenge_submitted",
         "capstone_milestone_completed",
     }
@@ -285,7 +287,10 @@ class GamificationService:
             )
             for attempt in quiz_attempts
         )
-        lab_attempts = sum(event.event_type == "lab_submitted" for event in activities)
+        practice_actions = sum(
+            event.event_type in {"practice_day_submitted", "practice_day_reviewed"}
+            for event in activities
+        )
         meaningful = sum(
             event.event_type in MEANINGFUL_EVENT_TYPES for event in activities
         )
@@ -304,7 +309,13 @@ class GamificationService:
                 correct_answers,
                 3,
             ),
-            ("lab-step", "Lab Step", "Submit one lab attempt.", lab_attempts, 1),
+            (
+                "practice-step",
+                "Practice Step",
+                "Submit or advance one reviewed practice day.",
+                practice_actions,
+                1,
+            ),
             (
                 "xp-sprint",
                 "XP Sprint",

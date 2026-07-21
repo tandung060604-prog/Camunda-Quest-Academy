@@ -4,7 +4,7 @@
 
 {% block content %}
   <article class="assessment" aria-labelledby="lab-title">
-    <p class="eyebrow">{% if content_locale == "vi" %}Lab kiểm định cục bộ{% else %}Validated local lab{% endif %} · {{ lab.xp_reward }} XP</p>
+    <p class="eyebrow">{% if content_locale == "vi" %}Lab luyện tập tùy chọn · không phải certificate gate{% else %}Optional validated lab · not a certificate gate{% endif %} · {{ lab.xp_reward }} XP</p>
     <h1 id="lab-title">{{ lab.title }}</h1>
     <div class="lesson-content">{{ lab.content_html | safe }}</div>
 

@@ -259,6 +259,11 @@ End
 
 ## Day 4 — Timer, Boundary Event và Escalation
 
+**Trạng thái:** `TODO`.
+
+**Execution plan:**
+[`docs/plans/active/DAY_04_TIMERS_BOUNDARY_ESCALATION_PLAN.md`](docs/plans/active/DAY_04_TIMERS_BOUNDARY_ESCALATION_PLAN.md)
+
 ### Kiến thức
 
 - Timer Start Event.
@@ -289,6 +294,11 @@ User Task: Xử lý yêu cầu
 
 ## Day 5 — Message Event, Signal Event và Subprocess
 
+**Trạng thái:** `TODO`.
+
+**Execution plan:**
+[`docs/plans/active/DAY_05_MESSAGES_SIGNALS_SUBPROCESS_PLAN.md`](docs/plans/active/DAY_05_MESSAGES_SIGNALS_SUBPROCESS_PLAN.md)
+
 ### Kiến thức
 
 - Message Start Event.
@@ -311,6 +321,11 @@ User Task: Xử lý yêu cầu
 ---
 
 ## Day 6 — REST API cơ bản
+
+**Trạng thái:** `TODO`.
+
+**Execution plan:**
+[`docs/plans/active/DAY_06_REST_API_PRACTICE_PLAN.md`](docs/plans/active/DAY_06_REST_API_PRACTICE_PLAN.md)
 
 ### REST endpoint cần thực hành
 
@@ -336,6 +351,11 @@ User Task: Xử lý yêu cầu
 ---
 
 ## Day 7 — External Task Worker
+
+**Trạng thái:** `TODO`.
+
+**Execution plan:**
+[`docs/plans/active/DAY_07_EXTERNAL_TASK_LIFECYCLE_PLAN.md`](docs/plans/active/DAY_07_EXTERNAL_TASK_LIFECYCLE_PLAN.md)
 
 ### Kiến thức
 
@@ -377,6 +397,11 @@ End
 
 ## Day 8 — FastAPI hoặc Python Worker
 
+**Trạng thái:** `TODO`.
+
+**Execution plan:**
+[`docs/plans/active/DAY_08_PYTHON_EXTERNAL_WORKER_PLAN.md`](docs/plans/active/DAY_08_PYTHON_EXTERNAL_WORKER_PLAN.md)
+
 ### Mục tiêu
 
 Tích hợp Camunda với một service Python độc lập.
@@ -395,6 +420,11 @@ Tích hợp Camunda với một service Python độc lập.
 ---
 
 ## Day 9 — Spring Boot và Java Delegate
+
+**Trạng thái:** `TODO`.
+
+**Execution plan:**
+[`docs/plans/active/DAY_09_SPRING_BOOT_JAVA_DELEGATE_PLAN.md`](docs/plans/active/DAY_09_SPRING_BOOT_JAVA_DELEGATE_PLAN.md)
 
 ### Kiến thức
 
@@ -420,6 +450,11 @@ Tích hợp Camunda với một service Python độc lập.
 
 ## Day 10 — Async Continuation, Job Executor và Error Handling
 
+**Trạng thái:** `TODO`.
+
+**Execution plan:**
+[`docs/plans/active/DAY_10_ASYNC_JOBS_ERROR_HANDLING_PLAN.md`](docs/plans/active/DAY_10_ASYNC_JOBS_ERROR_HANDLING_PLAN.md)
+
 ### Kiến thức
 
 - Async before.
@@ -444,6 +479,11 @@ Tích hợp Camunda với một service Python độc lập.
 ---
 
 ## Day 11 — DMN và Business Rule Task
+
+**Trạng thái:** `TODO`.
+
+**Execution plan:**
+[`docs/plans/active/DAY_11_DMN_BUSINESS_RULE_PLAN.md`](docs/plans/active/DAY_11_DMN_BUSINESS_RULE_PLAN.md)
 
 ### Kiến thức
 
@@ -473,80 +513,76 @@ riskScore < 30  → AUTO_APPROVE
 
 ---
 
-## Day 12 — Thiết kế mini-project
+## Day 12 — Thiết kế dự án OCR mở thẻ ngân hàng
+
+**Trạng thái:** `TODO`.
+
+**Execution plan:**
+[`docs/plans/active/DAY_12_OCR_CAPSTONE_DESIGN_PLAN.md`](docs/plans/active/DAY_12_OCR_CAPSTONE_DESIGN_PLAN.md)
 
 ## Mini-project
 
-**AI/RAG Knowledge Update Approval Workflow**
+**OCR-assisted Bank Card Opening Workflow**
 
 ### Luồng
 
 ```text
-Upload tài liệu
+Khách hàng tải ảnh CCCD trong ứng dụng dự án bên ngoài
     ↓
-Validate file
+Camunda tạo External Task `extract-id-card`
     ↓
-Kiểm tra metadata
+Python OCR Worker nhận task và tiền xử lý ảnh
     ↓
-Đánh giá rủi ro bằng DMN
-    ├── Low → Tiếp tục
-    ├── Medium → Human Review
-    └── High → Senior Review
+OCR + chuẩn hóa trường dữ liệu + tính confidence
     ↓
-Chunk và index tài liệu
-    ↓
-Chạy evaluation
-    ↓
-Đạt yêu cầu?
-    ├── Có → Publish
-    └── Không → Yêu cầu sửa
-    ↓
-Thông báo kết quả
+Camunda quyết định kết quả
+    ├── Đủ dữ liệu, confidence cao → Auto Continue
+    ├── Chưa chắc chắn → Manual Review
+    └── Thiếu ID/ảnh không đọc được → Request Reupload
     ↓
 End
 ```
 
 ### TODO
 
-- [ ] Viết use case.
-- [ ] Xác định actors.
-- [ ] Xác định process variables.
-- [ ] Xác định external task topics.
-- [ ] Xác định user tasks.
-- [ ] Xác định DMN rules.
+- [ ] Viết use case và ranh giới MVP.
+- [ ] Xác định actors: khách hàng, reviewer, Camunda, OCR Worker.
+- [ ] Xác định process variables và quy tắc không lưu ảnh CCCD trong Academy.
+- [ ] Chốt External Task topic `extract-id-card` và contract input/output.
+- [ ] Xác định Manual Review và Request Reupload.
+- [ ] Xác định ngưỡng confidence và ba outcome.
 - [ ] Vẽ BPMN phiên bản đầu.
-- [ ] Viết architecture.md.
+- [ ] Viết `architecture.md` và acceptance criteria trong repository độc lập.
 
 ---
 
-## Day 13 — Implement mini-project
+## Day 13 — Implement dự án OCR trong repository độc lập
 
 ### TODO
 
-- [ ] Deploy BPMN.
-- [ ] Deploy DMN.
-- [ ] Implement validation worker.
-- [ ] Implement mock RAG worker.
-- [ ] Implement evaluation worker.
-- [ ] Implement Human Review.
-- [ ] Tạo retry và error path.
-- [ ] Test end-to-end.
-- [ ] Ghi log và lưu bằng chứng.
+- [ ] Tạo repository riêng cho BPMN, worker, test data giả lập và tài liệu.
+- [ ] Deploy BPMN vào Camunda 7.
+- [ ] Implement Python External Task Worker.
+- [ ] Implement pipeline tiền xử lý, OCR, chuẩn hóa và confidence.
+- [ ] Trả process variables về Camunda mà không log dữ liệu nhạy cảm.
+- [ ] Implement Manual Review và Request Reupload.
+- [ ] Tạo retry, BPMN Error và technical failure path.
+- [ ] Test end-to-end tối thiểu ba outcome.
+- [ ] Ghi log đã che dữ liệu và lưu reference bằng chứng trong Academy.
 
 ---
 
-## Day 14 — Testing, tài liệu và demo
+## Day 14 — Nghiệm thu, tài liệu và demo OCR
 
 ### TODO
 
-- [ ] Tạo ít nhất 10 test case.
-- [ ] Test happy path.
-- [ ] Test invalid file.
-- [ ] Test medium risk.
-- [ ] Test high risk.
-- [ ] Test worker failure.
-- [ ] Test retry.
-- [ ] Test evaluation fail.
+- [ ] Tạo ít nhất 10 ảnh CCCD giả lập, không dùng giấy tờ thật.
+- [ ] Test ảnh sạch và tên dài → Auto Continue.
+- [ ] Test ảnh xoay, tối, contrast thấp, blur và phối cảnh.
+- [ ] Test che ngày sinh → Manual Review.
+- [ ] Test thiếu ID thử nghiệm → Request Reupload.
+- [ ] Test worker failure, retry và BPMN Error.
+- [ ] Tổng hợp precision theo trường dữ liệu và tỷ lệ ba outcome.
 - [ ] Viết README.
 - [ ] Viết setup guide.
 - [ ] Viết architecture diagram.
@@ -558,7 +594,7 @@ End
 ## 7. Cấu trúc thư mục mini-project đề xuất
 
 ```text
-camunda7-ai-rag-workflow/
+camunda7-ocr-bank-card-opening/
 ├── README.md
 ├── docs/
 │   ├── architecture.md
@@ -566,16 +602,13 @@ camunda7-ai-rag-workflow/
 │   ├── daily-progress.md
 │   └── test-cases.md
 ├── bpmn/
-│   └── knowledge-update.bpmn
+│   └── bank-card-opening.bpmn
 ├── dmn/
-│   └── document-risk.dmn
+│   └── ocr-confidence-routing.dmn
 ├── workers/
-│   ├── validation-worker/
-│   ├── rag-worker/
-│   └── evaluation-worker/
-├── springboot/
-├── api/
-│   └── fastapi-service/
+│   └── ocr-worker/
+├── fixtures/
+│   └── synthetic-id-cards/
 ├── postman/
 │   └── camunda7-api.collection.json
 ├── tests/

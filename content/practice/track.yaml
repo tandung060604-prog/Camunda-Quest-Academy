@@ -1,0 +1,18 @@
+id: camunda-7-14-day
+title: Thực chiến Camunda 7 trong 14 chặng
+description: Lộ trình có thứ tự, không ép deadline theo ngày lịch; mỗi chặng được mentor hoặc admin duyệt bằng bằng chứng tham chiếu.
+days:
+  - days/day-01.md
+  - days/day-02.md
+  - days/day-03.md
+  - days/day-04.md
+  - days/day-05.md
+  - days/day-06.md
+  - days/day-07.md
+  - days/day-08.md
+  - days/day-09.md
+  - days/day-10.md
+  - days/day-11.md
+  - days/day-12.md
+  - days/day-13.md
+  - days/day-14.md

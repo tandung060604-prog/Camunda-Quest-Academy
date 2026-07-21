@@ -73,9 +73,14 @@ Backend scoring, XP, unlocks, and validation never move into browser code.
 
 - Server rendering provides initial usable content.
 - Signed-in navigation retains the learner identity across the map, lesson,
-  quiz, lab, and dashboard routes.
+  quiz, lab, practice, project-showcase, and dashboard routes.
 - Every learner-aware region exposes a server-rendered checklist of required
-  lessons, linked quizzes, and required labs plus the next incomplete action.
+  lessons and linked quizzes plus the next incomplete action. Labs remain
+  visible as optional exercises and do not gate module completion.
+- The 14-day practice track is an independent reviewed journey with
+  server-rendered status, evidence references, and prerequisite guidance.
+- The OCR capstone page is a content-only project showcase. It must not upload
+  identity images, run OCR, or call an external project from the Academy.
 - A mastered region links directly to the next newly available region.
 - The administrator dashboard renders aggregate statistics, a horizontally
   scrollable leaderboard table, and recent activity without client-side score

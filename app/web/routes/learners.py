@@ -23,6 +23,7 @@ from app.domains.profiles.errors import (
 )
 from app.domains.profiles.schemas import LearnerProfileCreate
 from app.domains.profiles.service import ALLOWED_AVATARS, ProfileService
+from app.domains.practice.service import PracticeService
 from app.web.auth_context import set_session_cookie
 
 router = APIRouter(tags=["learner pages"])
@@ -126,6 +127,9 @@ def learner_dashboard(
     gamification = GamificationService(session, curriculum)
     context["gamification"] = gamification.gamification(learner_id, locale)
     context["quests"] = gamification.quests(learner_id)
+    context["practice"] = PracticeService(session, curriculum).learner_track(
+        learner_id
+    )
     context["content_locale"] = locale
     return templates.TemplateResponse(
         request=request,

@@ -47,7 +47,8 @@ an administrator may inspect other local learner pages.
 
 Both require an authenticated `admin` role. The overview returns aggregate
 profile/account counts, XP, completed lessons and modules, quiz/lab attempts
-and pass rates, issued certificate count, recent activity, and a deterministic
+and pass rates, practice submissions by status, practice average score, issued
+certificate count, recent activity, and a deterministic
 XP leaderboard. Ranking order is total XP descending, mastered regions
 descending, normalized display name, then learner ID. Non-admin requests return
 `admin_required`; signed-out JSON requests return `authentication_required`.
@@ -141,8 +142,41 @@ profiles are allow-listed Python functions and are never returned publicly.
 Hint requests use `{ "learner_id": "..." }`, progress through four stages, and
 remove only the no-hint bonus. Passing lab and bonus XP use unique award keys.
 
+Labs are optional practice. Their routes, attempt history, hints, and earned XP
+remain supported, but a lab is not a module-completion or certificate gate.
+
 Lab attempt and hint POST endpoints accept `?locale=en|vi`; only their readable
 check and hint messages are localized.
+
+## 14-day practice track
+
+- GET `/practice-tracks/camunda-7-14-day`
+- GET `/learners/{learner_id}/practice-tracks/camunda-7-14-day`
+- POST `/learners/{learner_id}/practice-tracks/camunda-7-14-day/days/{day_id}/submit`
+- POST `/admin/practice-submissions/{submission_id}/review`
+
+The public track response contains the 14 ordered day definitions and no learner
+state. The learner response adds backend-derived status, score, prerequisite
+state, progress totals, and next action. A submission uses bounded text and
+reference-only evidence:
+
+```json
+{
+  "summary": "Modeled and deployed the Day 2 workflow.",
+  "evidence_references": [
+    {"label": "Commit", "url": "https://github.com/example/repo/commit/abc"}
+  ]
+}
+```
+
+The backend accepts at most ten HTTPS evidence references and never accepts a
+binary upload or local filesystem path. Day prerequisites are enforced. A learner
+cannot submit `status`, `score`, reviewer fields, or XP.
+
+The admin review body is `{ "decision": "passed|changes_requested", "score":
+80, "feedback": "..." }`. Only an authenticated administrator may review.
+`passed` requires a score of at least 80, awards 100 XP once for the day, and
+awards a separate 300 XP once when all 14 days have passed.
 
 ## Gamification
 
@@ -237,10 +271,11 @@ separate best score. Incomplete, extra, or invalid answers return
 `invalid_final_assessment_submission` with HTTP 422.
 
 Eligibility requires all required lessons, quiz average of at least 80%, all
-required labs, a final-assessment best score of at least 80%, a completed
+14 practice days reviewed as passed, a final-assessment best score of at least 80%, a completed
 capstone of at least 80 with mandatory checks, and a weighted total of at least
-80. Component weights are quizzes 20%, labs 30%, boss challenges 20%, final
-assessment 10%, and capstone 20%.
+80. Component weights are quizzes 30%, 14-day practice 25%, boss challenges
+15%, final assessment 10%, and capstone 20%. Optional lab results do not affect
+eligibility or the weighted score.
 
 ## Boss challenges
 
@@ -273,6 +308,14 @@ match their SHA-256 HMAC. The configured secret is never included in an API
 response, template, PDF, log, or database row. Both PDF and verification page
 state that the certificate is not an official Camunda certification and is
 valid only within this local application instance.
+
+## Project showcase
+
+The server-rendered public route `GET /projects/ocr-bank-card-opening` presents
+a validated local, content-only project profile. It may render configured HTTPS
+repository and demo links, but the application does not probe those URLs. The
+showcase has no JSON mutation API, learner progress, XP, OCR execution, upload,
+worker, or project database table.
 
 ## Optional Camunda
 

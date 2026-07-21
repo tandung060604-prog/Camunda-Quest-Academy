@@ -105,6 +105,7 @@ class CertificateRead(BaseModel):
     classification: str
     skills: list[str]
     project_name: str
+    assessment_policy_version: str
     issued_at: datetime
     status: Literal["valid", "revoked"]
     verification_url: str
@@ -119,5 +120,6 @@ class CertificateVerificationRead(BaseModel):
     final_score: int | None = None
     classification: str | None = None
     project_name: str | None = None
+    assessment_policy_version: str | None = None
     issued_at: datetime | None = None
     disclaimer: str

@@ -33,7 +33,8 @@ def test_seed_catalog_is_complete_and_cross_referenced() -> None:
     assert len(catalog.modules) == 12
     assert len(catalog.lessons) == 45
     assert len(catalog.quizzes) == 12
-    assert sum(len(item.questions) for item in catalog.quizzes.values()) == 81
+    assert sum(len(item.questions) for item in catalog.quizzes.values()) == 120
+    assert all(len(item.questions) == 10 for item in catalog.quizzes.values())
     assert len(catalog.labs) == 15
     assert len(catalog.glossary) == 15
     assert catalog.lessons["lesson-02-01"].metadata.prerequisites == ["lesson-01-01"]
@@ -42,7 +43,7 @@ def test_seed_catalog_is_complete_and_cross_referenced() -> None:
     assert len(catalog.locales["vi"].lessons) == 45
     assert (
         sum(len(quiz.questions) for quiz in catalog.locales["vi"].quizzes.values())
-        == 81
+        == 120
     )
     assert len(catalog.locales["vi"].labs) == 15
 
@@ -98,7 +99,7 @@ def test_vietnamese_curriculum_api_preserves_private_quiz_boundary(
 def test_public_quiz_and_lab_hide_private_fields(test_app: FastAPI) -> None:
     quiz = get(test_app, "/api/quizzes/quiz-00-01")
     assert quiz.status_code == 200
-    assert len(quiz.json()["questions"]) == 3
+    assert len(quiz.json()["questions"]) == 10
     assert "correct_answer" not in quiz.text
     assert "explanation" not in quiz.text
 
