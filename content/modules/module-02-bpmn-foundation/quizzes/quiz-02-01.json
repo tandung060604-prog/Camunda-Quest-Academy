@@ -7,6 +7,7 @@
     {
       "id": "question-02-01-01",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "Which connector should represent communication from the lab organization to an external vendor pool?",
       "options": [
         {"id": "a", "text": "Sequence flow"},
@@ -25,6 +26,7 @@
     {
       "id": "question-02-01-02",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "What does a lane primarily represent?",
       "options": [
         {"id": "a", "text": "A separate deployed process instance"},
@@ -43,6 +45,7 @@
     {
       "id": "question-02-01-03",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "Why should BPMN element IDs remain stable in an executable Camunda 7 model?",
       "options": [
         {"id": "a", "text": "Only to make the diagram colors consistent"},
@@ -61,6 +64,7 @@
     {
       "id": "question-02-01-04",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "Which flow connects activities inside the same BPMN process?",
       "options": [
         {
@@ -88,6 +92,7 @@
     {
       "id": "question-02-01-05",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "What does a none Start Event communicate?",
       "options": [
         {
@@ -115,6 +120,7 @@
     {
       "id": "question-02-01-06",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "What should an End Event describe?",
       "options": [
         {
@@ -142,6 +148,7 @@
     {
       "id": "question-02-01-07",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "Which task type best represents a clerk making a judgment in Tasklist?",
       "options": [
         {
@@ -169,6 +176,7 @@
     {
       "id": "question-02-01-08",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "A process calls an automated credit API. Which BPMN activity is the clearest choice?",
       "options": [
         {
@@ -196,6 +204,7 @@
     {
       "id": "question-02-01-09",
       "type": "single_choice",
+      "category": "debugging",
       "prompt": "When should two organizations normally be shown as separate pools?",
       "options": [
         {
@@ -223,6 +232,7 @@
     {
       "id": "question-02-01-10",
       "type": "single_choice",
+      "category": "debugging",
       "prompt": "A model uses Sequence Flow between two separate pools. What is wrong?",
       "options": [
         {

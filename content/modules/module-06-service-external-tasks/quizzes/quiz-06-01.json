@@ -7,6 +7,7 @@
     {
       "id": "question-06-01-01",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "Where does a Java Delegate execute?",
       "options": [
         {
@@ -34,6 +35,7 @@
     {
       "id": "question-06-01-02",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "What identifies external task work for workers?",
       "options": [
         {
@@ -61,6 +63,7 @@
     {
       "id": "question-06-01-03",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "Why must complete use the same worker ID?",
       "options": [
         {
@@ -88,6 +91,7 @@
     {
       "id": "question-06-01-04",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "When should a worker report BPMN error?",
       "options": [
         {
@@ -115,6 +119,7 @@
     {
       "id": "question-06-01-05",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "What does external-task failure communicate?",
       "options": [
         {
@@ -142,6 +147,7 @@
     {
       "id": "question-06-01-06",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "Why is idempotency necessary?",
       "options": [
         {
@@ -169,6 +175,7 @@
     {
       "id": "question-06-01-07",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "What should lock duration reflect?",
       "options": [
         {
@@ -196,6 +203,7 @@
     {
       "id": "question-06-01-08",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "What happens when retries reach zero after failure?",
       "options": [
         {
@@ -223,6 +231,7 @@
     {
       "id": "question-06-01-09",
       "type": "single_choice",
+      "category": "debugging",
       "prompt": "A worker's lock expires while it calls a slow API, and another worker fetches the task. What design limits duplicate side effects?",
       "options": [
         {
@@ -250,6 +259,7 @@
     {
       "id": "question-06-01-10",
       "type": "single_choice",
+      "category": "debugging",
       "prompt": "An external credit service times out temporarily. How should a worker normally report it?",
       "options": [
         {

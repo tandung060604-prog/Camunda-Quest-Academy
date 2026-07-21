@@ -455,6 +455,16 @@ def _validate_catalog(catalog: ContentCatalog) -> None:
             issues.append(
                 f"{quiz.id}: expected exactly 10 questions, got {len(quiz.questions)}"
             )
+        category_counts = {
+            category: sum(question.category == category for question in quiz.questions)
+            for category in ("foundation", "scenario", "debugging")
+        }
+        expected_categories = {"foundation": 3, "scenario": 5, "debugging": 2}
+        if category_counts != expected_categories:
+            issues.append(
+                f"{quiz.id}: expected category mix {expected_categories}, "
+                f"got {category_counts}"
+            )
         for question in quiz.questions:
             if question.id in question_ids:
                 issues.append(f"Duplicate quiz question id: {question.id}")

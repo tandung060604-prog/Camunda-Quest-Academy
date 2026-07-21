@@ -7,6 +7,7 @@
     {
       "id": "question-03-01-01",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "How many outgoing paths does an exclusive gateway select for one evaluation?",
       "options": [
         {
@@ -34,6 +35,7 @@
     {
       "id": "question-03-01-02",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "What does a parallel split evaluate before activating branches?",
       "options": [
         {
@@ -61,6 +63,7 @@
     {
       "id": "question-03-01-03",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "Which gateway can activate several condition-based branches?",
       "options": [
         {
@@ -88,6 +91,7 @@
     {
       "id": "question-03-01-04",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "What selects the path after an event-based gateway?",
       "options": [
         {
@@ -115,6 +119,7 @@
     {
       "id": "question-03-01-05",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "Why can an XOR split followed by an AND join deadlock?",
       "options": [
         {
@@ -142,6 +147,7 @@
     {
       "id": "question-03-01-06",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "Where should an unmatched exclusive decision go?",
       "options": [
         {
@@ -169,6 +175,7 @@
     {
       "id": "question-03-01-07",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "What does an inclusive join wait for?",
       "options": [
         {
@@ -196,6 +203,7 @@
     {
       "id": "question-03-01-08",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "Which connector leaves a gateway inside one process?",
       "options": [
         {
@@ -223,6 +231,7 @@
     {
       "id": "question-03-01-09",
       "type": "single_choice",
+      "category": "debugging",
       "prompt": "An XOR split sends the token to one branch, but the branches rejoin at a parallel gateway. Why can the process wait forever?",
       "options": [
         {
@@ -250,6 +259,7 @@
     {
       "id": "question-03-01-10",
       "type": "single_choice",
+      "category": "debugging",
       "prompt": "No condition matches at an exclusive gateway. What prevents an unexpected runtime failure?",
       "options": [
         {

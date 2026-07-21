@@ -67,6 +67,7 @@ class QuizFeedbackDefinition(ContentModel):
 class QuizQuestionDefinition(ContentModel):
     id: str
     type: Literal["single_choice"]
+    category: Literal["foundation", "scenario", "debugging"]
     prompt: str
     options: list[QuizOption] = Field(min_length=2)
     correct_answer: str

@@ -99,7 +99,8 @@ idempotent and returns newly awarded XP, total XP, current level, and newly
 unlocked badges. Locked content returns `content_locked` with HTTP 409.
 
 Each module progress item also includes ordered `tasks` for every required
-lesson, linked quiz, and required lab. Each task has a backend-derived completed
+lesson and linked quiz. Optional labs remain available outside the module gate.
+Each task has a backend-derived completed
 flag and action URL. `completed_parts`, `total_parts`, `quiz_count`, `lab_count`,
 `next_action_url`, and `next_action_label` make the complete gate and the next
 newly available region explicit. Administrator-linked learners receive unlocked
@@ -112,7 +113,9 @@ content availability but no synthetic task completion.
 - GET `/learners/{learner_id}/quizzes/{quiz_id}/attempts`
 
 The curriculum GET response must not include correct answers, explanations, or
-private feedback. Submit all question IDs in one backend-scored request:
+private feedback. Public questions include the canonical `category` used to
+audit the 3 foundation / 5 scenario / 2 debugging mix. Submit all question IDs
+in one backend-scored request:
 
 ```json
 {

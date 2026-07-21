@@ -1,6 +1,6 @@
 """Server-rendered learner practice and administrator review pages."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 from urllib.parse import parse_qs
 
 from fastapi import APIRouter, Depends, Request
@@ -26,13 +26,14 @@ templates = Jinja2Templates(directory=PROJECT_ROOT / "app" / "web" / "templates"
 SessionDependency = Annotated[Session, Depends(get_session)]
 CurriculumDependency = Annotated[CurriculumService, Depends(get_curriculum_service)]
 SettingsDependency = Annotated[Settings, Depends(get_settings)]
+Locale = Literal["vi", "en"]
 
 
-def _context(settings: Settings) -> dict[str, object]:
+def _context(settings: Settings, locale: Locale) -> dict[str, object]:
     return {
         "app_name": settings.app_name,
         "operating_mode": settings.operating_mode,
-        "content_locale": "vi",
+        "content_locale": locale,
     }
 
 
@@ -46,8 +47,9 @@ def practice_overview(
     session: SessionDependency,
     curriculum: CurriculumDependency,
     settings: SettingsDependency,
+    locale: Locale = "vi",
 ) -> HTMLResponse:
-    context = _context(settings)
+    context = _context(settings, locale)
     context.update(
         {
             "learner_id": learner_id,
@@ -72,12 +74,13 @@ def practice_day(
     session: SessionDependency,
     curriculum: CurriculumDependency,
     settings: SettingsDependency,
+    locale: Locale = "vi",
 ) -> HTMLResponse:
     track = PracticeService(session, curriculum).learner_track(learner_id)
     day = next((item for item in track.days if item.id == day_id), None)
     if day is None:
         raise PracticeNotFoundError(day_id)
-    context = _context(settings)
+    context = _context(settings, locale)
     context.update(
         {
             "learner_id": learner_id,
@@ -105,6 +108,7 @@ async def submit_practice_day_page(
     session: SessionDependency,
     curriculum: CurriculumDependency,
     settings: SettingsDependency,
+    locale: Locale = "vi",
 ) -> Response:
     form = parse_qs((await request.body()).decode("utf-8"), keep_blank_values=True)
     values = {key: items[0] for key, items in form.items() if items}
@@ -129,7 +133,7 @@ async def submit_practice_day_page(
         day = next((item for item in track.days if item.id == day_id), None)
         if day is None:
             raise PracticeNotFoundError(day_id)
-        context = _context(settings)
+        context = _context(settings, locale)
         context.update(
             {
                 "learner_id": learner_id,
@@ -138,7 +142,11 @@ async def submit_practice_day_page(
                 "error": getattr(
                     error,
                     "message",
-                    "Tóm tắt hoặc bằng chứng chưa đúng định dạng.",
+                    (
+                        "Tóm tắt hoặc bằng chứng chưa đúng định dạng."
+                        if locale == "vi"
+                        else "The summary or evidence references are invalid."
+                    ),
                 ),
                 "values": values,
             }
@@ -150,7 +158,7 @@ async def submit_practice_day_page(
             status_code=422,
         )
     return RedirectResponse(
-        f"/learners/{learner_id}/practice/14-day/{day_id}",
+        f"/learners/{learner_id}/practice/14-day/{day_id}?locale={locale}",
         status_code=303,
     )
 
@@ -161,6 +169,7 @@ def admin_practice_queue(
     session: SessionDependency,
     curriculum: CurriculumDependency,
     settings: SettingsDependency,
+    locale: Locale = "vi",
 ) -> Response:
     principal = current_principal(request)
     if principal is None:
@@ -168,15 +177,19 @@ def admin_practice_queue(
             "/login?next=/admin/practice-submissions", status_code=303
         )
     if not principal.is_admin:
-        context = _context(settings)
-        context["message"] = "Bạn cần tài khoản quản trị để duyệt bài thực hành."
+        context = _context(settings, locale)
+        context["message"] = (
+            "Bạn cần tài khoản quản trị để duyệt bài thực hành."
+            if locale == "vi"
+            else "An administrator account is required to review practice work."
+        )
         return templates.TemplateResponse(
             request=request,
             name="error.html",
             context=context,
             status_code=403,
         )
-    context = _context(settings)
+    context = _context(settings, locale)
     context.update(
         {
             "admin": principal,
@@ -201,6 +214,7 @@ async def admin_review_practice_page(
     session: SessionDependency,
     curriculum: CurriculumDependency,
     settings: SettingsDependency,
+    locale: Locale = "vi",
 ) -> Response:
     principal = current_principal(request)
     if principal is None:
@@ -208,8 +222,12 @@ async def admin_review_practice_page(
             "/login?next=/admin/practice-submissions", status_code=303
         )
     if not principal.is_admin:
-        context = _context(settings)
-        context["message"] = "Bạn cần tài khoản quản trị để duyệt bài thực hành."
+        context = _context(settings, locale)
+        context["message"] = (
+            "Bạn cần tài khoản quản trị để duyệt bài thực hành."
+            if locale == "vi"
+            else "An administrator account is required to review practice work."
+        )
         return templates.TemplateResponse(
             request=request,
             name="error.html",
@@ -227,7 +245,7 @@ async def admin_review_practice_page(
         )
         service.review(submission_id, principal.account_id, review)
     except (ValueError, ValidationError, PracticeSubmissionError) as error:
-        context = _context(settings)
+        context = _context(settings, locale)
         context.update(
             {
                 "admin": principal,
@@ -235,7 +253,11 @@ async def admin_review_practice_page(
                 "error": getattr(
                     error,
                     "message",
-                    "Quyết định, điểm hoặc feedback chưa hợp lệ.",
+                    (
+                        "Quyết định, điểm hoặc feedback chưa hợp lệ."
+                        if locale == "vi"
+                        else "The decision, score, or feedback is invalid."
+                    ),
                 ),
             }
         )
@@ -245,4 +267,6 @@ async def admin_review_practice_page(
             context=context,
             status_code=422,
         )
-    return RedirectResponse("/admin/practice-submissions", status_code=303)
+    return RedirectResponse(
+        f"/admin/practice-submissions?locale={locale}", status_code=303
+    )

@@ -2,7 +2,15 @@
 
 ## Trạng thái
 
-`COMPLETE` — implemented and fully validated on 2026-07-21.
+`COMPLETE` — implemented, closeout-audited, and fully validated on 2026-07-21.
+
+### Closeout audit
+
+- [x] Practice learner pages preserve `vi|en` locale and expose bilingual UI copy.
+- [x] Quiz content records and validates the 3 foundation / 5 scenario / 2 debugging mix.
+- [x] Tests cover practice path containment and a configured HTTPS showcase link.
+- [x] Migration test preserves learner, quiz, lab, XP, and certificate history.
+- [x] Desktop, narrow-viewport, keyboard, and reduced-motion browser QA is recorded.
 
 ## Mục tiêu
 
@@ -460,7 +468,7 @@ Acceptance:
 |---|---|
 | Xóa lab làm hỏng module unlock | Chỉ chuyển optional sau khi practice gate hoạt động |
 | Mất lịch sử lab/XP | Giữ bảng, endpoint và award cũ |
-| Quiz tăng nhưng chất lượng giảm | Enforce difficulty mix và review 39 câu mới |
+| Quiz tăng nhưng chất lượng giảm | Enforce 3/5/2 question-category mix và review 39 câu mới |
 | Learner tự khai DONE | Chỉ admin review có quyền pass |
 | XP bị award lặp | Dùng unique ledger keys theo day/track |
 | Certificate cũ bị vô hiệu | Certificate snapshot bất biến, test migration DB cũ |

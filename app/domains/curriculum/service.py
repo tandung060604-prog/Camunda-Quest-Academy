@@ -107,6 +107,7 @@ class CurriculumService:
                 QuizQuestionRead(
                     id=question.id,
                     type=question.type,
+                    category=question.category,
                     prompt=(
                         localized_question.prompt
                         if localized_question

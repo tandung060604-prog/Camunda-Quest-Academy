@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Thực chiến 14 chặng · {{ app_name }}{% endblock %}
+{% block title %}{% if content_locale == 'vi' %}Thực chiến 14 chặng{% else %}14-Stage Practice{% endif %} · {{ app_name }}{% endblock %}
 {% block body_attrs %}class="practice-page"{% endblock %}
 
 {% block content %}
@@ -8,15 +8,15 @@
     <header class="practice-track-hero">
       <div>
         <p class="eyebrow">Camunda 7 · Mentor reviewed</p>
-        <h1 id="practice-title">{{ track.title }}</h1>
-        <p>{{ track.description }}</p>
-        <p class="practice-policy">“Day” là chặng theo thứ tự, không phải deadline. Không bị trừ XP khi học chậm hơn 14 ngày.</p>
+        <h1 id="practice-title">{% if content_locale == 'vi' %}{{ track.title }}{% else %}14-Stage Camunda 7 Practice{% endif %}</h1>
+        <p>{% if content_locale == 'vi' %}{{ track.description }}{% else %}An ordered evidence-based journey. Each stage is reviewed by a mentor or local administrator and is not tied to a calendar deadline.{% endif %}</p>
+        <p class="practice-policy">{% if content_locale == 'vi' %}“Day” là chặng theo thứ tự, không phải deadline. Không bị trừ XP khi học chậm hơn 14 ngày.{% else %}“Day” means an ordered learning stage, not a deadline. Taking longer than 14 calendar days does not remove XP.{% endif %}</p>
       </div>
-      <div class="practice-score-card" aria-label="Tiến độ Practice Track">
+      <div class="practice-score-card" aria-label="{% if content_locale == 'vi' %}Tiến độ Practice Track{% else %}Practice Track progress{% endif %}">
         <strong>{{ track.passed_days }}/{{ track.total_days }}</strong>
-        <span>chặng đã được duyệt</span>
+        <span>{% if content_locale == 'vi' %}chặng đã được duyệt{% else %}reviewed stages passed{% endif %}</span>
         <div class="practice-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ track.progress_percent }}"><span style="width: {{ track.progress_percent }}%"></span></div>
-        <small>Điểm trung bình: {{ track.average_score }}/100</small>
+        <small>{% if content_locale == 'vi' %}Điểm trung bình{% else %}Average score{% endif %}: {{ track.average_score }}/100</small>
       </div>
     </header>
 
@@ -26,24 +26,24 @@
           <div class="practice-day-number">{{ '%02d' | format(day.order) }}</div>
           <div>
             <span class="practice-status">
-              {% if day.status == 'passed' %}Đã duyệt{% elif day.status == 'submitted' %}Chờ duyệt{% elif day.status == 'changes_requested' %}Cần chỉnh sửa{% elif day.available %}Sẵn sàng{% else %}Đang khóa{% endif %}
+              {% if day.status == 'passed' %}{% if content_locale == 'vi' %}Đã duyệt{% else %}Passed{% endif %}{% elif day.status == 'submitted' %}{% if content_locale == 'vi' %}Chờ duyệt{% else %}Awaiting review{% endif %}{% elif day.status == 'changes_requested' %}{% if content_locale == 'vi' %}Cần chỉnh sửa{% else %}Changes requested{% endif %}{% elif day.available %}{% if content_locale == 'vi' %}Sẵn sàng{% else %}Ready{% endif %}{% else %}{% if content_locale == 'vi' %}Đang khóa{% else %}Locked{% endif %}{% endif %}
             </span>
             <h2>{{ day.title }}</h2>
-            <p>{{ day.estimated_minutes }} phút · {{ day.xp_reward }} XP khi được duyệt</p>
+            <p>{{ day.estimated_minutes }} {% if content_locale == 'vi' %}phút{% else %}minutes{% endif %} · {{ day.xp_reward }} XP {% if content_locale == 'vi' %}khi được duyệt{% else %}after approval{% endif %}</p>
             {% if day.score is not none %}<strong>{{ day.score }}/100</strong>{% endif %}
           </div>
           {% if day.available %}
-            <a href="/learners/{{ learner_id }}/practice/14-day/{{ day.id }}">{% if day.status == 'not_started' %}Mở nhiệm vụ{% else %}Xem tiến độ{% endif %}</a>
+            <a href="/learners/{{ learner_id }}/practice/14-day/{{ day.id }}?locale={{ content_locale }}">{% if day.status == 'not_started' %}{% if content_locale == 'vi' %}Mở nhiệm vụ{% else %}Open task{% endif %}{% else %}{% if content_locale == 'vi' %}Xem tiến độ{% else %}View progress{% endif %}{% endif %}</a>
           {% else %}
-            <span>Hoàn thành {{ day.prerequisite_day }} trước</span>
+            <span>{% if content_locale == 'vi' %}Hoàn thành {{ day.prerequisite_day }} trước{% else %}Complete {{ day.prerequisite_day }} first{% endif %}</span>
           {% endif %}
         </li>
       {% endfor %}
     </ol>
 
-    <nav class="practice-footer-actions" aria-label="Điều hướng Practice Track">
-      {% if track.next_day_id %}<a class="primary-link" href="/learners/{{ learner_id }}/practice/14-day/{{ track.next_day_id }}">Tiếp tục chặng hiện tại</a>{% endif %}
-      <a class="health-link" href="/learners/{{ learner_id }}/dashboard">Về Động phủ</a>
+    <nav class="practice-footer-actions" aria-label="{% if content_locale == 'vi' %}Điều hướng Practice Track{% else %}Practice Track navigation{% endif %}">
+      {% if track.next_day_id %}<a class="primary-link" href="/learners/{{ learner_id }}/practice/14-day/{{ track.next_day_id }}?locale={{ content_locale }}">{% if content_locale == 'vi' %}Tiếp tục chặng hiện tại{% else %}Continue current stage{% endif %}</a>{% endif %}
+      <a class="health-link" href="/learners/{{ learner_id }}/dashboard?locale={{ content_locale }}">{% if content_locale == 'vi' %}Về Động phủ{% else %}Back to dashboard{% endif %}</a>
     </nav>
   </section>
 {% endblock %}

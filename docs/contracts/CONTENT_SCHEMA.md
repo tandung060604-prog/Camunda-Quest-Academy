@@ -68,6 +68,7 @@ Question:
 
 - id
 - type
+- category (`foundation`, `scenario`, or `debugging`)
 - prompt
 - options
 - correct_answer
@@ -90,6 +91,10 @@ Options use stable IDs:
 ```
 
 Correct answers remain server-side.
+
+Each canonical module quiz contains exactly three `foundation`, five
+`scenario`, and two `debugging` questions. Content validation rejects any other
+mix.
 
 ## Lab file
 

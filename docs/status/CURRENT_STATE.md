@@ -30,11 +30,17 @@ Last updated: 2026-07-21
 - The canonical curriculum contains 12 Camunda 7 modules, 45 lessons, 12
   private-answer quizzes with exactly 120 questions, and 15 optional validated
   labs whose history and XP remain supported.
+- Every module quiz validates exactly three foundation, five scenario, and two
+  debugging questions; the public safe projection exposes category but never
+  answers or explanations.
 - The complete Vietnamese locale pack covers 12/12 modules, 45/45 lessons,
   120/120 quiz questions and private feedback paths, 15/15 labs, and 15/15
   glossary terms while preserving canonical IDs and scoring.
 - Learning pages default to Vietnamese, support an English server-rendered
   variant, and preserve learner/query context when locale changes.
+- Practice overview, submission, and administrator-review controls preserve the
+  selected Vietnamese/English locale; mentor-authored task briefs remain
+  explicitly Vietnamese-first.
 - Lesson pages use a responsive academic-scroll layout with an objective plate,
   linked table of contents, active-section tracking, reading progress, and
   visually distinct story, concept, example, knowledge-check, challenge, and
@@ -201,10 +207,13 @@ Acceptance:
 
 - `python -m ruff check .`: passed.
 - `python -m mypy app`: passed for 122 source files.
-- `python -m pytest`: 75 passed (17 existing HTTPX cookie deprecation warnings).
+- `python -m pytest`: 78 passed (18 existing HTTPX cookie deprecation warnings).
 - `python -m app.scripts.validate_content`: canonical content and complete
   Vietnamese locale coverage, 14-stage practice content, and OCR project
   showcase passed.
 - `python -m app.scripts.smoke_test`: complete local course-to-certificate
   journey passed with Practice review, assessment v2, showcase rendering, and
   the optional Live Camunda adapter disabled.
+- Browser closeout QA passed at desktop and 390px-class narrow viewport with no
+  horizontal overflow, visible keyboard focus, bilingual locale switching, and
+  explicit reduced-motion coverage.

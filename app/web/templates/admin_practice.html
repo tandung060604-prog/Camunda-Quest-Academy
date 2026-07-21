@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Duyệt Practice Track · {{ app_name }}{% endblock %}
+{% block title %}{% if content_locale == 'vi' %}Duyệt Practice Track{% else %}Review Practice Track{% endif %} · {{ app_name }}{% endblock %}
 {% block body_attrs %}class="admin-page practice-admin-page"{% endblock %}
 
 {% block content %}
@@ -8,10 +8,10 @@
     <header class="admin-heading">
       <div>
         <p class="eyebrow">Mentor review queue</p>
-        <h1 id="practice-admin-title">Duyệt thực chiến 14 chặng</h1>
-        <p>Learner chỉ nộp tóm tắt và reference. Điểm, trạng thái đạt và XP do backend ghi sau quyết định của admin.</p>
+        <h1 id="practice-admin-title">{% if content_locale == 'vi' %}Duyệt thực chiến 14 chặng{% else %}Review the 14-stage practice track{% endif %}</h1>
+        <p>{% if content_locale == 'vi' %}Learner chỉ nộp tóm tắt và reference. Điểm, trạng thái đạt và XP do backend ghi sau quyết định của admin.{% else %}Learners submit only summaries and evidence references. The backend records scores, pass state, and XP after an administrator decision.{% endif %}</p>
       </div>
-      <a class="health-link" href="/admin">Về Admin Dashboard</a>
+      <a class="health-link" href="/admin">{% if content_locale == 'vi' %}Về Admin Dashboard{% else %}Back to Admin Dashboard{% endif %}</a>
     </header>
     {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
 
@@ -26,27 +26,27 @@
             <p><strong>{{ item.learner_name }}</strong> · {{ item.submitted_at.strftime('%Y-%m-%d %H:%M') }} UTC</p>
             <p>{{ item.summary }}</p>
             <ul>{% for reference in item.evidence_references %}<li><a href="{{ reference.url }}" target="_blank" rel="noopener noreferrer">{{ reference.label }}</a></li>{% endfor %}</ul>
-            {% if item.review_feedback %}<p><strong>Feedback hiện tại:</strong> {{ item.review_feedback }}</p>{% endif %}
+            {% if item.review_feedback %}<p><strong>{% if content_locale == 'vi' %}Feedback hiện tại{% else %}Current feedback{% endif %}:</strong> {{ item.review_feedback }}</p>{% endif %}
             {% if item.status != 'passed' %}
-              <form method="post" action="/admin/practice-submissions/{{ item.submission_id }}/review" class="practice-review-form">
-                <label>Quyết định
+              <form method="post" action="/admin/practice-submissions/{{ item.submission_id }}/review?locale={{ content_locale }}" class="practice-review-form">
+                <label>{% if content_locale == 'vi' %}Quyết định{% else %}Decision{% endif %}
                   <select name="decision" required>
                     <option value="passed">Passed</option>
                     <option value="changes_requested">Changes requested</option>
                   </select>
                 </label>
-                <label>Điểm<input type="number" name="score" min="0" max="100" value="80" required></label>
+                <label>{% if content_locale == 'vi' %}Điểm{% else %}Score{% endif %}<input type="number" name="score" min="0" max="100" value="80" required></label>
                 <label>Feedback<textarea name="feedback" minlength="1" maxlength="2000" rows="3" required></textarea></label>
-                <button type="submit">Lưu review</button>
+                <button type="submit">{% if content_locale == 'vi' %}Lưu review{% else %}Save review{% endif %}</button>
               </form>
             {% else %}
-              <p><strong>Đã duyệt:</strong> {{ item.score }}/100</p>
+              <p><strong>{% if content_locale == 'vi' %}Đã duyệt{% else %}Passed{% endif %}:</strong> {{ item.score }}/100</p>
             {% endif %}
           </article>
         {% endfor %}
       </div>
     {% else %}
-      <p>Chưa có bài thực hành nào được nộp.</p>
+      <p>{% if content_locale == 'vi' %}Chưa có bài thực hành nào được nộp.{% else %}No practice submissions are available yet.{% endif %}</p>
     {% endif %}
   </section>
 {% endblock %}

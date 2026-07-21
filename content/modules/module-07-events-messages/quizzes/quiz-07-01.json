@@ -7,6 +7,7 @@
     {
       "id": "question-07-01-01",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "Which timer form represents a relative wait?",
       "options": [
         {
@@ -34,6 +35,7 @@
     {
       "id": "question-07-01-02",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "What must match a catching message event?",
       "options": [
         {
@@ -61,6 +63,7 @@
     {
       "id": "question-07-01-03",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "What narrows correlation to one business instance?",
       "options": [
         {
@@ -88,6 +91,7 @@
     {
       "id": "question-07-01-04",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "What does an interrupting boundary event do?",
       "options": [
         {
@@ -115,6 +119,7 @@
     {
       "id": "question-07-01-05",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "What does a non-interrupting reminder do?",
       "options": [
         {
@@ -142,6 +147,7 @@
     {
       "id": "question-07-01-06",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "When is timeout a business outcome?",
       "options": [
         {
@@ -169,6 +175,7 @@
     {
       "id": "question-07-01-07",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "When does a message catch subscription exist?",
       "options": [
         {
@@ -196,6 +203,7 @@
     {
       "id": "question-07-01-08",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "What is unsafe correlation?",
       "options": [
         {
@@ -223,6 +231,7 @@
     {
       "id": "question-07-01-09",
       "type": "single_choice",
+      "category": "debugging",
       "prompt": "Two active orders share a customer ID. Which correlation value best targets one payment message?",
       "options": [
         {
@@ -250,6 +259,7 @@
     {
       "id": "question-07-01-10",
       "type": "single_choice",
+      "category": "debugging",
       "prompt": "An interrupting timer boundary event fires on a User Task. What happens to the task?",
       "options": [
         {

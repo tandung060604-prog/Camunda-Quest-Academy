@@ -54,6 +54,7 @@ class QuizOptionRead(BaseModel):
 class QuizQuestionRead(BaseModel):
     id: str
     type: str
+    category: str
     prompt: str
     options: list[QuizOptionRead]
     difficulty: str

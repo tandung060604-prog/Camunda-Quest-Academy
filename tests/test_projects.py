@@ -52,3 +52,36 @@ def test_project_loader_rejects_non_https_external_link(tmp_path: Path) -> None:
     )
     with pytest.raises(ContentValidationError, match="public HTTPS"):
         load_project_showcase(invalid)
+
+
+def test_project_showcase_renders_configured_https_links(
+    test_app: FastAPI,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    canonical = (
+        PROJECT_ROOT / "content" / "projects" / "ocr-bank-card-opening.yaml"
+    ).read_text(encoding="utf-8")
+    configured = tmp_path / "configured-project.yaml"
+    configured.write_text(
+        canonical.replace(
+            "repository_url: null",
+            "repository_url: https://github.com/example/ocr-worker",
+        ).replace(
+            "demo_url: null",
+            "demo_url: https://demo.example.com/ocr",
+        ),
+        encoding="utf-8",
+    )
+    project = load_project_showcase(configured)
+    monkeypatch.setattr(
+        "app.web.routes.projects.get_ocr_project_showcase",
+        lambda: project,
+    )
+
+    page = request(test_app, "GET", "/projects/ocr-bank-card-opening")
+
+    assert page.status_code == 200
+    assert 'href="https://github.com/example/ocr-worker"' in page.text
+    assert 'href="https://demo.example.com/ocr"' in page.text
+    assert page.text.count('target="_blank" rel="noopener noreferrer"') == 2

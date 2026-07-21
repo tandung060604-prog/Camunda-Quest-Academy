@@ -1,13 +1,36 @@
 """Practice content, prerequisite, admin review, and XP tests."""
 
-from fastapi import FastAPI
+from pathlib import Path
+import shutil
 
+from fastapi import FastAPI
+import pytest
+
+from app.core.config import PROJECT_ROOT
 from app.core.config import get_settings
 from app.core.database import Database
 from app.domains.auth.service import AuthService
+from app.domains.curriculum.errors import ContentValidationError
+from app.domains.practice.content import load_practice_track
 from app.domains.practice.models import PracticeDayProgress
 from app.domains.profiles.models import LearnerStats
 from tests.test_assessments import create_learner, request
+
+
+def test_practice_content_rejects_path_escape(tmp_path: Path) -> None:
+    copied_practice = tmp_path / "practice"
+    shutil.copytree(PROJECT_ROOT / "content" / "practice", copied_practice)
+    track_path = copied_practice / "track.yaml"
+    track_path.write_text(
+        track_path.read_text(encoding="utf-8").replace(
+            "days/day-01.md",
+            "../outside.md",
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ContentValidationError, match="Path escapes content root"):
+        load_practice_track(copied_practice)
 
 
 def submission(day_number: int) -> dict[str, object]:
@@ -190,11 +213,31 @@ def test_practice_pages_work_without_javascript(
     assert "0/14" in overview.text
     assert "Khởi động Camunda" in overview.text
 
+    english_overview = request(
+        test_app,
+        "GET",
+        f"/learners/{learner_id}/practice/14-day?locale=en",
+    )
+    assert english_overview.status_code == 200
+    assert '<html lang="en" data-locale="en">' in english_overview.text
+    assert "14-Stage Camunda 7 Practice" in english_overview.text
+    assert "Continue current stage" in english_overview.text
+
     day_page = request(
         test_app, "GET", f"/learners/{learner_id}/practice/14-day/day-01"
     )
     assert day_page.status_code == 200
     assert "Gửi mentor duyệt" in day_page.text
+
+    english_day = request(
+        test_app,
+        "GET",
+        f"/learners/{learner_id}/practice/14-day/day-01?locale=en",
+    )
+    assert english_day.status_code == 200
+    assert "Send for mentor review" in english_day.text
+    assert "Vietnamese-first brief" in english_day.text
+    assert "submit?locale=en" in english_day.text
 
     submitted = request(
         test_app,
@@ -226,3 +269,13 @@ def test_practice_pages_work_without_javascript(
     assert admin_page.status_code == 200
     assert "Practice Page Learner" in admin_page.text
     assert "Lưu review" in admin_page.text
+
+    english_admin_page = request(
+        test_app,
+        "GET",
+        "/admin/practice-submissions?locale=en",
+        cookies=cookies,
+    )
+    assert english_admin_page.status_code == 200
+    assert "Review the 14-stage practice track" in english_admin_page.text
+    assert "Save review" in english_admin_page.text

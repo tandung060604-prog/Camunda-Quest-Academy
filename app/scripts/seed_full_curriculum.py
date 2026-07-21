@@ -1113,6 +1113,13 @@ def _quiz_payload(module: ModuleSeed) -> dict[str, object]:
             {
                 "id": f"question-{module.order:02d}-01-{index:02d}",
                 "type": "single_choice",
+                "category": (
+                    "foundation"
+                    if index <= 3
+                    else "scenario"
+                    if index <= 8
+                    else "debugging"
+                ),
                 "prompt": seed.prompt,
                 "options": [
                     {"id": option_id, "text": value}

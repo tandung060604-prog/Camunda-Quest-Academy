@@ -7,6 +7,7 @@
     {
       "id": "question-05-01-01",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "What does a Camunda 7 user task represent?",
       "options": [
         {
@@ -34,6 +35,7 @@
     {
       "id": "question-05-01-02",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "What is the role of a candidate group?",
       "options": [
         {
@@ -61,6 +63,7 @@
     {
       "id": "question-05-01-03",
       "type": "single_choice",
+      "category": "foundation",
       "prompt": "What does claiming a task do?",
       "options": [
         {
@@ -88,6 +91,7 @@
     {
       "id": "question-05-01-04",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "What happens when delegated work is resolved?",
       "options": [
         {
@@ -115,6 +119,7 @@
     {
       "id": "question-05-01-05",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "Where should authoritative form validation live?",
       "options": [
         {
@@ -142,6 +147,7 @@
     {
       "id": "question-05-01-06",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "When is a rejection reason commonly required?",
       "options": [
         {
@@ -169,6 +175,7 @@
     {
       "id": "question-05-01-07",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "What can model a task SLA timeout?",
       "options": [
         {
@@ -196,6 +203,7 @@
     {
       "id": "question-05-01-08",
       "type": "single_choice",
+      "category": "scenario",
       "prompt": "Why avoid hard-coding a person as assignee?",
       "options": [
         {
@@ -223,6 +231,7 @@
     {
       "id": "question-05-01-09",
       "type": "single_choice",
+      "category": "debugging",
       "prompt": "What is the difference between an assignee and a candidate group?",
       "options": [
         {
@@ -250,6 +259,7 @@
     {
       "id": "question-05-01-10",
       "type": "single_choice",
+      "category": "debugging",
       "prompt": "A required rejection reason is enforced only by browser JavaScript. What is the weakness?",
       "options": [
         {

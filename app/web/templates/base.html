@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="vi" data-locale="vi">
+<html lang="{{ content_locale if content_locale is defined else 'vi' }}" data-locale="{{ content_locale if content_locale is defined else 'vi' }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark light">
     <title>{% block title %}{{ app_name }}{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}?v=20260721-closeout">
   </head>
   <body{% if content_locale is defined %} data-content-locale="{{ content_locale }}"{% endif %} {% block body_attrs %}{% endblock %}>
     <a class="skip-link" href="#main-content" data-i18n="skip_content">Bỏ qua điều hướng</a>
@@ -37,7 +37,7 @@
         <a href="/projects/ocr-bank-card-opening">Dự án OCR</a>
         {% if principal %}
           <a href="/learners/{{ principal.learner_id }}/dashboard">Động phủ</a>
-          <a href="/learners/{{ principal.learner_id }}/practice/14-day">14 chặng</a>
+          <a href="/learners/{{ principal.learner_id }}/practice/14-day?locale={{ content_locale if content_locale is defined else 'vi' }}">14 chặng</a>
           <details class="account-menu">
             <summary>@{{ principal.username }}</summary>
             <div>

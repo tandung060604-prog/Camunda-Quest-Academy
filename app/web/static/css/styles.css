@@ -850,8 +850,9 @@ fieldset,
 
 @media (max-width: 40rem) {
   .brand small, .main-nav, .sound-toggle span:last-child, .mode { display: none; }
-  .site-header { flex-wrap: nowrap; }
-  .experience-controls { gap: 0.25rem; }
+  .site-header { flex-wrap: wrap; }
+  .brand { flex: 1 1 auto; min-width: 0; }
+  .experience-controls { flex: 0 1 100%; justify-content: flex-end; min-width: 0; gap: 0.25rem; }
   .hero-academic { padding: 1.1rem; }
   .academic-facts div { min-width: 0; padding-inline: 0.65rem; }
   .cultivation-card { grid-template-columns: 1fr; }
@@ -2184,4 +2185,12 @@ body.admin-page main { width: min(104rem, calc(100% - 2rem)); }
   .practice-day-layout { display: grid; grid-template-columns: 1fr; }
   .practice-submit-form fieldset,
   .practice-review-form { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-day-card,
+  .practice-track-hero,
+  .practice-day-hero,
+  .practice-progress > span,
+  .project-showcase-preview { animation: none; transition: none; }
 }
