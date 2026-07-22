@@ -2,8 +2,9 @@
 
 This folder is the public-safe landing page for the Camunda 7 Practice Track.
 It is intentionally separate from the FastAPI Academy and contains no learner
-database, local runtime configuration, private review feedback, or raw evidence
-screenshots.
+database, local runtime configuration, or private review feedback. The two
+images in `assets/` are specifically reviewed proof screenshots; they contain
+no credentials, personal Windows paths, or learner data.
 
 ## Local preview
 
@@ -18,5 +19,5 @@ only this folder. To enable publishing, a repository administrator must set
 folder or the workflow will then deploy the public site.
 
 Before publishing, review every external GitHub link and keep personal paths,
-credentials, identifiers, raw screenshots, and private mentor feedback out of
-this folder.
+credentials, unreviewed screenshots, and private mentor feedback out of this
+folder.

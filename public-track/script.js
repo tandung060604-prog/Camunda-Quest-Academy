@@ -1,5 +1,7 @@
 (() => {
+  document.documentElement.classList.add("js");
   const counters = document.querySelectorAll("[data-count]");
+  const revealElements = document.querySelectorAll("[data-reveal]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const renderFinalValues = () => {
@@ -8,10 +10,29 @@
     });
   };
 
+  const revealAll = () => {
+    revealElements.forEach((element) => element.classList.add("is-visible"));
+  };
+
   if (reducedMotion || !("IntersectionObserver" in window)) {
     renderFinalValues();
+    revealAll();
     return;
   }
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.16 },
+  );
+
+  revealElements.forEach((element) => revealObserver.observe(element));
 
   const card = document.querySelector(".hero-card");
   if (!card) {

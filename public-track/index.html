@@ -86,7 +86,7 @@
           <p>Mỗi chặng có mục tiêu nhỏ, output kiểm chứng được và bước tiếp theo rõ ràng.</p>
         </div>
         <ol class="roadmap">
-          <li class="phase foundations">
+          <li class="phase foundations" data-reveal style="--reveal-delay: 0ms">
             <span class="phase-number">01</span>
             <div>
               <p class="phase-label">FOUNDATIONS · DAY 1–3</p>
@@ -95,7 +95,7 @@
               <a href="https://github.com/tandung060604-prog/Camunda-Quest-Academy/blob/main/docs/reports/day-03-report.md">Xem evidence Day 3 ↗</a>
             </div>
           </li>
-          <li class="phase events">
+          <li class="phase events" data-reveal style="--reveal-delay: 90ms">
             <span class="phase-number">02</span>
             <div>
               <p class="phase-label">EVENTS & REST · DAY 4–6</p>
@@ -104,7 +104,7 @@
               <a href="https://github.com/tandung060604-prog/Camunda-Quest-Academy/blob/main/docs/reports/day-05-report.md">Xem evidence Day 5 ↗</a>
             </div>
           </li>
-          <li class="phase automation">
+          <li class="phase automation" data-reveal style="--reveal-delay: 180ms">
             <span class="phase-number">03</span>
             <div>
               <p class="phase-label">AUTOMATION · DAY 7–9</p>
@@ -113,7 +113,7 @@
               <a href="https://github.com/tandung060604-prog/Camunda-Quest-Academy/tree/main/docs/plans/active">Xem execution plans ↗</a>
             </div>
           </li>
-          <li class="phase reliability">
+          <li class="phase reliability" data-reveal style="--reveal-delay: 270ms">
             <span class="phase-number">04</span>
             <div>
               <p class="phase-label">RELIABILITY · DAY 10–11</p>
@@ -122,7 +122,7 @@
               <a href="https://github.com/tandung060604-prog/Camunda-Quest-Academy/blob/main/docs/plans/active/DAY_11_DMN_BUSINESS_RULE_PLAN.md">Xem DMN plan ↗</a>
             </div>
           </li>
-          <li class="phase capstone">
+          <li class="phase capstone" data-reveal style="--reveal-delay: 360ms">
             <span class="phase-number">05</span>
             <div>
               <p class="phase-label">CAPSTONE · DAY 12–14</p>
@@ -145,6 +145,16 @@
           <div role="listitem"><span>03</span><h3>Test</h3><p>Chạy happy path và exception path.</p></div>
           <div role="listitem"><span>04</span><h3>Prove</h3><p>Lưu ảnh, REST output và test case vừa đủ.</p></div>
           <div role="listitem"><span>05</span><h3>Explain</h3><p>Viết report ngắn: học gì, chứng minh ra sao.</p></div>
+        </div>
+        <div class="evidence-gallery" aria-label="Ví dụ evidence từ các bài thực hành">
+          <figure data-reveal style="--reveal-delay: 0ms">
+            <img src="assets/bpmn-model.png" alt="BPMN message subprocess được mở trong Camunda Cockpit" loading="lazy" />
+            <figcaption><span>Model</span> BPMN thực tế có thể mở lại và review.</figcaption>
+          </figure>
+          <figure data-reveal style="--reveal-delay: 120ms">
+            <img src="assets/happy-path.png" alt="Camunda Tasklist không còn task sau khi hoàn thành happy path" loading="lazy" />
+            <figcaption><span>Run + test</span> Happy path kết thúc, không còn task runtime.</figcaption>
+          </figure>
         </div>
       </section>
 
