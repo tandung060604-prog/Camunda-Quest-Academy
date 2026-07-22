@@ -110,6 +110,14 @@ Luồng xử lý một chặng:
 
 Nội dung Practice Track nằm tại [`content/practice/`](content/practice/).
 
+## Public practice track
+
+Phiên bản landing page public-safe của lộ trình nằm tại
+[`public-track/`](public-track/). Site tĩnh này chỉ công bố overview, roadmap
+và link source đã chọn lọc; không xuất bản Academy local runtime, database hoặc
+toàn bộ thư mục `docs/`. Hướng dẫn viết series và kiểm tra privacy nằm tại
+[`docs/PUBLIC_TRACK_PUBLICATION_GUIDE.md`](docs/PUBLIC_TRACK_PUBLICATION_GUIDE.md).
+
 ## Quiz và feedback
 
 Mỗi module có đúng 10 câu hỏi:

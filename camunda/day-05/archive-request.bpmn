@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_17g128e" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.49.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="day-05-archive-request" name="Day 5 - Archive Request" isExecutable="true">
+    <bpmn:startEvent id="archive_start_event">
+      <bpmn:outgoing>flow_archive_start_to_task</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="archive_request_task" name="Lưu hồ sơ" camunda:candidateUsers="demo">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="archiveNote" label="Ghi chú lưu hồ sơ" type="string" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow_archive_start_to_task</bpmn:incoming>
+      <bpmn:outgoing>flow_archive_task_to_end</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="archive_end_event">
+      <bpmn:incoming>flow_archive_task_to_end</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="flow_archive_start_to_task" sourceRef="archive_start_event" targetRef="archive_request_task" />
+    <bpmn:sequenceFlow id="flow_archive_task_to_end" sourceRef="archive_request_task" targetRef="archive_end_event" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="day-05-archive-request">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="archive_start_event">
+        <dc:Bounds x="182" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1euxt9q_di" bpmnElement="archive_request_task">
+        <dc:Bounds x="320" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1kgla2i_di" bpmnElement="archive_end_event">
+        <dc:Bounds x="522" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0t4de01_di" bpmnElement="flow_archive_start_to_task">
+        <di:waypoint x="218" y="120" />
+        <di:waypoint x="320" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0189zhq_di" bpmnElement="flow_archive_task_to_end">
+        <di:waypoint x="420" y="120" />
+        <di:waypoint x="522" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

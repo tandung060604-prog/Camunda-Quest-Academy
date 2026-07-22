@@ -701,29 +701,29 @@ Không chép lại toàn bộ plan vào report.
 
 | ID | TODO | Trạng thái | Proof chấp nhận |
 |---|---|---|---|
-| D3-01 | Tạo Exclusive Gateway | TODO | BPMN + Modeler overview |
-| D3-02 | Viết condition từ `numberOfDays` | TODO | Properties/XML condition |
-| D3-03 | Cấu hình Default Flow | TODO | Properties/XML default attribute |
-| D3-04 | Test `numberOfDays=2` | TODO | `manager_review_task` |
-| D3-05 | Test `numberOfDays=5` | TODO | `department_head_review_task` |
-| D3-06 | Xác minh history từng route | TODO | REST activity history |
+| D3-01 | Tạo Exclusive Gateway | DONE | BPMN/XML đã review |
+| D3-02 | Viết condition từ `numberOfDays` | DONE | `${numberOfDays > 3}` trong BPMN |
+| D3-03 | Cấu hình Default Flow | DONE | `flow_gateway_to_manager` là default |
+| D3-04 | Test `numberOfDays=2` | DONE | REST proof: `manager_review_task` |
+| D3-05 | Test `numberOfDays=5` | DONE | REST proof: `department_head_review_task` |
+| D3-06 | Xác minh history từng route | DONE | `06-rest-history-routes.png` |
 
 ## Definition of Done
 
 Day 3 chỉ được đánh dấu `DONE` khi:
 
-- [ ] Day 2 BPMN vẫn không bị sửa.
-- [ ] `camunda/day-03/leave-request-routing.bpmn` tồn tại.
-- [ ] Process ID là `day-03-leave-request-routing`.
-- [ ] Có đúng một Exclusive Gateway và không có Parallel Gateway.
-- [ ] Nhánh Trưởng phòng dùng `${numberOfDays > 3}`.
-- [ ] Nhánh Quản lý là Default Flow và không có condition.
-- [ ] Test 2 ngày đi tới `manager_review_task`.
-- [ ] Test 5 ngày đi tới `department_head_review_task`.
-- [ ] Hai instance bắt buộc đã kết thúc.
-- [ ] History chứng minh mỗi instance chỉ chạy một review task.
-- [ ] Có BPMN, test cases, data dictionary, proof và report.
-- [ ] Codex đã review bằng chứng.
+- [x] Day 2 BPMN vẫn không bị sửa.
+- [x] `camunda/day-03/leave-request-routing.bpmn` tồn tại.
+- [x] Process ID là `day-03-leave-request-routing`.
+- [x] Có đúng một Exclusive Gateway và không có Parallel Gateway.
+- [x] Nhánh Trưởng phòng dùng `${numberOfDays > 3}`.
+- [x] Nhánh Quản lý là Default Flow và không có condition.
+- [x] Test 2 ngày đi tới `manager_review_task`.
+- [x] Test 5 ngày đi tới `department_head_review_task`.
+- [x] Hai instance bắt buộc đã kết thúc.
+- [x] History chứng minh mỗi instance chỉ chạy một review task.
+- [x] Có BPMN, test cases, data dictionary, proof và report.
+- [x] Codex đã review bằng chứng ngày 21/07/2026.
 
 ## Checkpoint gửi Codex để tiết kiệm token
 

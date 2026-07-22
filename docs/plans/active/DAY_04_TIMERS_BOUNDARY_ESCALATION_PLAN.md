@@ -2,7 +2,7 @@
 
 ## Trạng thái và thời lượng
 
-- Trạng thái: `TODO`.
+- Trạng thái: `DONE_WITH_PROOF_BACKLOG`.
 - Thời gian làm việc: 5 giờ 45 phút.
 - Nghỉ: 3 × 10 phút.
 - Tổng dự kiến: 6 giờ 15 phút.
@@ -172,10 +172,18 @@ Report mentor chỉ ghi kiến thức, hai kết quả, proof, lỗi và Day 5.
 
 ## Definition of Done
 
-- [ ] Có BPMN Day 4 riêng.
-- [ ] Timer `PT1M` interrupting.
-- [ ] Happy path pass.
-- [ ] Timeout path pass.
+- [x] Có BPMN Day 4 riêng.
+- [x] Timer `PT1M` interrupting.
+- [x] Happy path pass.
+- [x] Timeout path pass.
 - [ ] History chứng minh task gốc bị hủy khi timeout.
-- [ ] Giải thích được interrupting/non-interrupting.
+- [x] Giải thích được interrupting/non-interrupting.
 - [ ] Có test cases, ít nhất bốn proof hữu ích và report ngắn.
+
+### Review evidence ngày 21/07/2026
+
+- Đã có ba proof: happy-path Tasklist, escalation task qua REST và timeout final state.
+- BPMN/XML xác nhận Boundary Timer `PT1M` gắn vào `handle_request_task` và
+  dùng interrupting behavior mặc định.
+- Cần bổ sung `01-modeler-boundary-timer.png` và Cockpit/history proof để đóng
+  toàn bộ evidence checklist.

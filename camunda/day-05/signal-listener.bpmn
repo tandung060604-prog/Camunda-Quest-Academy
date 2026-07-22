@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0bk690s" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.49.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="day-05-signal-listener" name="Day 5 - Signal Listener" isExecutable="true">
+    <bpmn:startEvent id="signal_start_event">
+      <bpmn:outgoing>flow_signal_start_to_wait</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="signal_end_event">
+      <bpmn:incoming>flow_signal_wait_to_end</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="wait_for_broadcast_event" name="Chờ thông báo chung">
+      <bpmn:incoming>flow_signal_start_to_wait</bpmn:incoming>
+      <bpmn:outgoing>flow_signal_wait_to_end</bpmn:outgoing>
+      <bpmn:signalEventDefinition id="SignalEventDefinition_0nvkxh3" signalRef="Signal_2cg5pp0" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="flow_signal_start_to_wait" sourceRef="signal_start_event" targetRef="wait_for_broadcast_event" />
+    <bpmn:sequenceFlow id="flow_signal_wait_to_end" sourceRef="wait_for_broadcast_event" targetRef="signal_end_event" />
+  </bpmn:process>
+  <bpmn:signal id="Signal_2cg5pp0" name="leave-broadcast-signal" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="day-05-signal-listener">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="signal_start_event">
+        <dc:Bounds x="182" y="82" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="155" y="125" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0eedupg_di" bpmnElement="signal_end_event">
+        <dc:Bounds x="432" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0r1yif5_di" bpmnElement="wait_for_broadcast_event">
+        <dc:Bounds x="312" y="82" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="293" y="125" width="74" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1vb1hng_di" bpmnElement="flow_signal_start_to_wait">
+        <di:waypoint x="218" y="100" />
+        <di:waypoint x="312" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_08icot3_di" bpmnElement="flow_signal_wait_to_end">
+        <di:waypoint x="348" y="100" />
+        <di:waypoint x="432" y="100" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

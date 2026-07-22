@@ -2,10 +2,11 @@
 
 ## Trạng thái và thời lượng
 
-- Trạng thái: `TODO`.
-- Thời gian làm việc: 5 giờ 50 phút.
-- Nghỉ: 3 × 10 phút.
-- Tổng dự kiến: 6 giờ 20 phút.
+- Trạng thái: `DONE` — REST deployment, task lifecycle, typed variables,
+  history và safe delete đã được thực hành, có report và 5 proof ảnh.
+- Core practice: 2-3 giờ tập trung.
+- Bản mở rộng: 5 giờ 50 phút thực hành và 3 × 10 phút nghỉ nếu thực hiện đầy
+  đủ toàn bộ block, troubleshooting và notes.
 
 ## Goal
 
@@ -205,10 +206,10 @@ Proof:
 
 ## Definition of Done
 
-- [ ] Deploy bằng REST.
-- [ ] Start bằng REST với business key.
-- [ ] Query, claim và complete đủ task.
-- [ ] Variables có đúng type.
-- [ ] Đọc được history sau khi kết thúc.
-- [ ] Xóa an toàn đúng một runtime test instance.
-- [ ] Có collection Markdown, test cases, proof và report.
+- [x] Deploy bằng REST.
+- [x] Start bằng REST với business key.
+- [x] Query, claim và complete đủ task.
+- [x] Variables có đúng type.
+- [x] Đọc được history sau khi kết thúc.
+- [x] Xóa an toàn đúng một runtime test instance.
+- [x] Có collection Markdown, test cases, proof và report.

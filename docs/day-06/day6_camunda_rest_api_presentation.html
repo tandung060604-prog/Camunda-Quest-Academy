@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 6 — Camunda 7 REST API</title>
+<style>
+:root{--bg:#09101f;--panel:#121d35;--text:#eef4ff;--muted:#b7c3d9;--a:#58a6ff;--b:#7ee787;--line:#ffffff20}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 90% 0,#193b6b 0,transparent 32%),var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif;overflow:hidden}
+.deck{height:100vh;display:grid;grid-template-rows:7px 1fr 68px} .track{background:#ffffff15} .bar{height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:.25s}
+.stage{position:relative;overflow:hidden} .slide{position:absolute;inset:0;padding:clamp(28px,6vw,82px);display:grid;align-content:center;gap:22px;opacity:0;transform:translateX(35px);pointer-events:none;transition:.28s;overflow:auto}
+.slide.active{opacity:1;transform:none;pointer-events:auto} .kicker{color:var(--b);font-weight:800;letter-spacing:.13em;font-size:14px} h1{font-size:clamp(38px,6vw,76px);line-height:1.04;margin:0;max-width:1150px}
+.lead{font-size:clamp(21px,2.4vw,31px);line-height:1.5;color:#dbe8ff;max-width:1100px;margin:0}
+ul{margin:0;padding:22px 28px 22px 48px;max-width:1100px;background:linear-gradient(180deg,#ffffff0e,#ffffff07);border:1px solid var(--line);border-radius:20px}
+li{font-size:clamp(17px,1.8vw,25px);line-height:1.55;color:var(--muted);margin:8px 0} li::marker{color:var(--a)}
+.controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 20px;border-top:1px solid var(--line);background:#070c18dd}
+button{padding:11px 17px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:800;cursor:pointer} button:disabled{opacity:.35} #next{justify-self:end} .count{color:var(--muted);font-weight:700}
+@media(max-width:700px){.slide{padding:26px 18px 100px}}
+@media print{body{background:white;color:black;overflow:visible}.deck{height:auto;display:block}.track,.controls{display:none}.stage{overflow:visible}.slide{position:relative;opacity:1;transform:none;pointer-events:auto;min-height:100vh;page-break-after:always}.lead,li{color:#333}ul{border-color:#bbb;background:#f5f5f5}}
+</style>
+</head>
+<body>
+<main class="deck">
+  <div class="track"><div class="bar" id="bar"></div></div>
+  <div class="stage">
+    <section class="slide active">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 01</div>
+      <h1>Day 6 — Camunda 7 REST API</h1>
+      <p class="lead">Mục tiêu của bài lab không phải thuộc lệnh PowerShell. Mục tiêu là hiểu cách một backend, worker hoặc AI service điều khiển Camunda mà không cần bấm trên Cockpit/Tasklist.</p>
+      <ul><li>Deploy BPMN</li><li>Start process</li><li>Query task</li><li>Claim</li><li>Complete</li><li>History</li><li>Delete</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 02</div>
+      <h1>Vì sao gần như không dùng giao diện Camunda?</h1>
+      <p class="lead">Tasklist/Cockpit dành cho con người. REST API dành cho chương trình bên ngoài.</p>
+      <ul><li>PowerShell đang đóng vai một backend service.</li><li>Sau này có thể thay PowerShell bằng FastAPI, Spring Boot, Node.js hoặc Python worker.</li><li>Camunda vẫn là process engine; công cụ gọi API có thể thay đổi.</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 03</div>
+      <h1>Kiến trúc bạn đã thực hành</h1>
+      <p class="lead">PowerShell → HTTP/JSON → Camunda REST API → Process Engine → Runtime/History Database</p>
+      <ul><li>PowerShell chỉ là HTTP client.</li><li>Camunda nhận request, thực thi BPMN rồi trả response.</li><li>Day 7–8 sẽ thay thao tác thủ công bằng External Task Worker.</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 04</div>
+      <h1>REST request gồm những gì?</h1>
+      <p class="lead">Mỗi lệnh đều có contract rõ ràng.</p>
+      <ul><li>Method: GET, POST, DELETE</li><li>URL/Resource: /task, /process-instance, /history/...</li><li>Query parameter: lọc theo processInstanceId hoặc process key</li><li>JSON body: businessKey, variables, userId</li><li>HTTP status: 200, 204, 400, 404</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 05</div>
+      <h1>Những gì bạn đã làm</h1>
+      <p class="lead">Toàn bộ flow Day 6</p>
+      <ul><li>Deploy BPMN Day 3 bằng REST và tạo version 2.</li><li>Start instance D6-REST-001.</li><li>Query employee_submit_task.</li><li>Claim task cho user demo.</li><li>Complete task với typed variables.</li><li>Xác minh gateway đi tới manager_review_task.</li><li>Complete manager task với approved=true.</li><li>Đọc variables và activity history.</li><li>Tạo rồi xóa an toàn D6-DELETE-ONLY-001.</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 06</div>
+      <h1>Business key và instance ID</h1>
+      <p class="lead">Hai loại định danh có mục đích khác nhau.</p>
+      <ul><li>Business key: do ứng dụng đặt, ví dụ D6-REST-001.</li><li>Process instance ID: do Camunda sinh, dùng cho API và database.</li><li>Trong sản phẩm thật, business key có thể là mã đơn hàng, hồ sơ hoặc ticket.</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 07</div>
+      <h1>Task lifecycle</h1>
+      <p class="lead">Query → Claim → Complete</p>
+      <ul><li>Query: tìm task đang chờ.</li><li>Claim: gán ownership cho một user.</li><li>Complete: gửi kết quả để token đi tiếp.</li><li>Response 204 No Content vẫn là thành công.</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 08</div>
+      <h1>Typed variables</h1>
+      <p class="lead">Camunda cần cả value và type.</p>
+      <ul><li>employeeName = String</li><li>numberOfDays = Long</li><li>reason = String</li><li>approved = Boolean</li><li>Số 2 dạng Long khác chuỗi "2"; gateway cần đúng kiểu để so sánh.</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 09</div>
+      <h1>REST gửi dữ liệu, BPMN quyết định route</h1>
+      <p class="lead">numberOfDays = 2 → Exclusive Gateway → manager_review_task</p>
+      <ul><li>Backend không hard-code nhánh.</li><li>Backend chỉ gửi biến.</li><li>Camunda thực thi điều kiện đã mô hình hóa trong BPMN.</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 10</div>
+      <h1>Runtime và History</h1>
+      <p class="lead">Hai nhóm API phục vụ hai mục đích khác nhau.</p>
+      <ul><li>Runtime API: chỉ chứa instance/task đang hoạt động.</li><li>History API: lưu variables, activity trace, startTime và endTime.</li><li>Sau khi process kết thúc, runtime count = 0 nhưng history vẫn đọc được.</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 11</div>
+      <h1>DELETE an toàn</h1>
+      <p class="lead">Không xóa instance chỉ vì nghĩ rằng ID là đúng.</p>
+      <ul><li>Tạo business key riêng D6-DELETE-ONLY-001.</li><li>Query lại ID và business key.</li><li>Chỉ sau đó mới DELETE.</li><li>Xác nhận RuntimeInstanceCount = 0 và RuntimeTaskCount = 0.</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 12</div>
+      <h1>Những lỗi đã gặp</h1>
+      <p class="lead">Lỗi cũng là một phần của bài học.</p>
+      <ul><li>$camundaRest chưa khai báo → Invalid URI.</li><li>Gõ dính hai lệnh → ParserError.</li><li>Bài học: cấu hình lại mỗi terminal mới và chạy từng bước để debug.</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 13</div>
+      <h1>Liên hệ với AI/RAG</h1>
+      <p class="lead">REST API là cầu nối tích hợp.</p>
+      <ul><li>Backend start process khi người dùng upload tài liệu.</li><li>AI worker nhận việc và xử lý.</li><li>Worker complete/failure qua API.</li><li>Camunda route sang auto-approve, human review hoặc retry.</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 14</div>
+      <h1>Bạn thực sự cần hiểu gì?</h1>
+      <p class="lead">Không cần thuộc lòng toàn bộ PowerShell.</p>
+      <ul><li>REST contract</li><li>Task lifecycle</li><li>Typed variables</li><li>Business key vs instance ID</li><li>Runtime vs History</li><li>Safe delete</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 15</div>
+      <h1>Bài thực hành lại không copy-paste</h1>
+      <p class="lead">Tự làm lại một case nhỏ.</p>
+      <ul><li>Start instance mới với business key riêng.</li><li>Query task và claim.</li><li>Complete employee task với numberOfDays = 5.</li><li>Dự đoán task tiếp theo trước khi query.</li><li>Kỳ vọng: department_head_review_task.</li></ul>
+    </section>
+    <section class="slide">
+      <div class="kicker">CAMUNDA 7 · DAY 6 · 16</div>
+      <h1>Kết luận</h1>
+      <p class="lead">Day 6 = học cách phần mềm điều khiển workflow.</p>
+      <ul><li>PowerShell chỉ là phương tiện.</li><li>Kiến thức cốt lõi là HTTP, JSON và contract với Camunda.</li><li>Bạn đã sẵn sàng chuyển sang External Task Lifecycle.</li></ul>
+    </section></div>
+  <footer class="controls">
+    <button id="prev">← Trước</button>
+    <div class="count"><span id="cur">1</span> / <span id="total">16</span></div>
+    <button id="next">Tiếp →</button>
+  </footer>
+</main>
+<script>
+const s=[...document.querySelectorAll('.slide')],bar=document.getElementById('bar'),cur=document.getElementById('cur');
+const prev=document.getElementById('prev'),next=document.getElementById('next');let i=0;
+function show(){s.forEach((x,n)=>x.classList.toggle('active',n===i));cur.textContent=i+1;bar.style.width=((i+1)/s.length*100)+'%';prev.disabled=i===0;next.disabled=i===s.length-1}
+prev.onclick=()=>{if(i>0)i--;show()};next.onclick=()=>{if(i<s.length-1)i++;show()};
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();if(i<s.length-1)i++;show()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();if(i>0)i--;show()}});
+show();
+</script>
+</body>
+</html>

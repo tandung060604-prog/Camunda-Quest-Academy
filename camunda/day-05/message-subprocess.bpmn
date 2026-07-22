@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_17wsmq7" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.49.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="day-05-message-subprocess" name="Day 5 - Message Subprocess" isExecutable="true">
+    <bpmn:startEvent id="main_start_event">
+      <bpmn:outgoing>flow_main_start_to_subprocess</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:callActivity id="archive_request_call" name="Lưu hồ sơ" calledElement="day-05-archive-request">
+      <bpmn:incoming>flow_message_to_call_activity</bpmn:incoming>
+      <bpmn:outgoing>flow_call_activity_to_main_end</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="main_end_event">
+      <bpmn:incoming>flow_call_activity_to_main_end</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:subProcess id="prepare_request_subprocess">
+      <bpmn:incoming>flow_main_start_to_subprocess</bpmn:incoming>
+      <bpmn:outgoing>flow_subprocess_to_message</bpmn:outgoing>
+      <bpmn:startEvent id="prepare_start_event">
+        <bpmn:outgoing>flow_prepare_start_to_task</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="prepare_request_task" name="Chuẩn bị yêu cầu" camunda:candidateUsers="demo">
+        <bpmn:extensionElements>
+          <camunda:formData>
+            <camunda:formField id="requestCode" label="Mã yêu cầu" type="string">
+              <camunda:validation />
+            </camunda:formField>
+            <camunda:formField id="requestNote" label="Nội dung yêu cầu" type="string" />
+          </camunda:formData>
+        </bpmn:extensionElements>
+        <bpmn:incoming>flow_prepare_start_to_task</bpmn:incoming>
+        <bpmn:outgoing>flow_prepare_task_to_end</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:endEvent id="prepare_end_event">
+        <bpmn:incoming>flow_prepare_task_to_end</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="flow_prepare_start_to_task" sourceRef="prepare_start_event" targetRef="prepare_request_task" />
+      <bpmn:sequenceFlow id="flow_prepare_task_to_end" sourceRef="prepare_request_task" targetRef="prepare_end_event" />
+    </bpmn:subProcess>
+    <bpmn:sequenceFlow id="flow_main_start_to_subprocess" sourceRef="main_start_event" targetRef="prepare_request_subprocess" />
+    <bpmn:intermediateCatchEvent id="wait_for_confirmation_event" name="Chờ xác nhận">
+      <bpmn:incoming>flow_subprocess_to_message</bpmn:incoming>
+      <bpmn:outgoing>flow_message_to_call_activity</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1eqh5en" messageRef="Message_2hlc716" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="flow_subprocess_to_message" sourceRef="prepare_request_subprocess" targetRef="wait_for_confirmation_event" />
+    <bpmn:sequenceFlow id="flow_message_to_call_activity" sourceRef="wait_for_confirmation_event" targetRef="archive_request_call" />
+    <bpmn:sequenceFlow id="flow_call_activity_to_main_end" sourceRef="archive_request_call" targetRef="main_end_event" />
+  </bpmn:process>
+  <bpmn:message id="Message_2hlc716" name="leave-confirmed-message" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="day-05-message-subprocess">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="main_start_event">
+        <dc:Bounds x="152" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="128" y="125" width="84" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1f82ztp_di" bpmnElement="wait_for_confirmation_event">
+        <dc:Bounds x="832" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="816" y="205" width="69" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ax5jrq_di" bpmnElement="archive_request_call">
+        <dc:Bounds x="1000" y="130" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0cs94ui_di" bpmnElement="main_end_event">
+        <dc:Bounds x="1202" y="162" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_12ix804_di" bpmnElement="prepare_request_subprocess" isExpanded="true">
+        <dc:Bounds x="360" y="80" width="350" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1gpvtvb_di" bpmnElement="prepare_request_task">
+        <dc:Bounds x="480" y="140" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0n2rfmc_di" bpmnElement="prepare_start_event">
+        <dc:Bounds x="382" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="357" y="205" width="86" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1df0ud2_di" bpmnElement="prepare_end_event">
+        <dc:Bounds x="642" y="162" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0eoz3oy_di" bpmnElement="flow_prepare_start_to_task">
+        <di:waypoint x="418" y="180" />
+        <di:waypoint x="480" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0dh35hj_di" bpmnElement="flow_prepare_task_to_end">
+        <di:waypoint x="580" y="180" />
+        <di:waypoint x="642" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_09z2m1l_di" bpmnElement="flow_main_start_to_subprocess">
+        <di:waypoint x="188" y="180" />
+        <di:waypoint x="360" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0cb2lpj_di" bpmnElement="flow_subprocess_to_message">
+        <di:waypoint x="710" y="180" />
+        <di:waypoint x="832" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17n2qgi_di" bpmnElement="flow_message_to_call_activity">
+        <di:waypoint x="868" y="180" />
+        <di:waypoint x="1000" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1c4ijgi_di" bpmnElement="flow_call_activity_to_main_end">
+        <di:waypoint x="1100" y="180" />
+        <di:waypoint x="1202" y="180" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

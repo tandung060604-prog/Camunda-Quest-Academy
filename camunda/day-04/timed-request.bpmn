@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_05xy0hu" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.49.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="day-04-timed-request" name="Day 4 - Timed Request" isExecutable="true">
+    <bpmn:startEvent id="start_event" name="Start Event">
+      <bpmn:outgoing>flow_start_to_submit</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="submit_request_task" name="Gửi yêu cầu" camunda:candidateUsers="demo">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="requestTitle" label="Tiêu đề yêu cầu" type="string">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="requestDetails" label="Nội dung yêu cầu" type="string">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow_start_to_submit</bpmn:incoming>
+      <bpmn:outgoing>flow_submit_to_handle</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="normal_end_event" name="Hoàn thành">
+      <bpmn:incoming>flow_handle_to_normal_end</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="handle_request_task" name="Xử lý yêu cầu" camunda:candidateUsers="demo">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="requestTitle" label="Tiêu đề yêu cầu" type="string" />
+          <camunda:formField id="requestDetails" label="Nội dung yêu cầu" type="string" />
+          <camunda:formField id="resolution" label="Kết quả xử lý" type="string">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow_submit_to_handle</bpmn:incoming>
+      <bpmn:outgoing>flow_handle_to_normal_end</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="flow_start_to_submit" sourceRef="start_event" targetRef="submit_request_task" />
+    <bpmn:sequenceFlow id="flow_submit_to_handle" sourceRef="submit_request_task" targetRef="handle_request_task" />
+    <bpmn:sequenceFlow id="flow_handle_to_normal_end" sourceRef="handle_request_task" targetRef="normal_end_event" />
+    <bpmn:boundaryEvent id="handling_timeout_event" name="Quá hạn xử lý" attachedToRef="handle_request_task">
+      <bpmn:outgoing>flow_timeout_to_escalation</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_04maft7">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT1M</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:userTask id="escalation_review_task" name="Xử lý quá hạn" camunda:candidateUsers="demo">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="escalationNote" label="Ghi chú xử lý quá hạn" type="string">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow_timeout_to_escalation</bpmn:incoming>
+      <bpmn:outgoing>flow_escalation_to_timeout_end</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="timeout_end_event" name="End quá hạn">
+      <bpmn:incoming>flow_escalation_to_timeout_end</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="flow_timeout_to_escalation" name="Flow timer tới escalation" sourceRef="handling_timeout_event" targetRef="escalation_review_task" />
+    <bpmn:sequenceFlow id="flow_escalation_to_timeout_end" name="Flow escalation tới End" sourceRef="escalation_review_task" targetRef="timeout_end_event" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="day-04-timed-request">
+      <bpmndi:BPMNShape id="Activity_1ozt1cr_di" bpmnElement="submit_request_task">
+        <dc:Bounds x="250" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="start_event">
+        <dc:Bounds x="122" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="113" y="145" width="55" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_00mwuhz" bpmnElement="handle_request_task">
+        <dc:Bounds x="430" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1a3tpo2_di" bpmnElement="escalation_review_task">
+        <dc:Bounds x="430" y="280" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0spjuoy_di" bpmnElement="normal_end_event">
+        <dc:Bounds x="672" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="662" y="145" width="57" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0fky4ln_di" bpmnElement="timeout_end_event">
+        <dc:Bounds x="682" y="302" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="669" y="345" width="63" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0t5q6b1_di" bpmnElement="handling_timeout_event">
+        <dc:Bounds x="462" y="142" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="385" y="173" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1sm3ucv_di" bpmnElement="flow_start_to_submit">
+        <di:waypoint x="158" y="120" />
+        <di:waypoint x="250" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0hf3p56_di" bpmnElement="flow_submit_to_handle">
+        <di:waypoint x="350" y="120" />
+        <di:waypoint x="430" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0458a4m_di" bpmnElement="flow_handle_to_normal_end">
+        <di:waypoint x="530" y="120" />
+        <di:waypoint x="672" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1cqb69m_di" bpmnElement="flow_timeout_to_escalation">
+        <di:waypoint x="480" y="178" />
+        <di:waypoint x="480" y="280" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="486" y="217" width="67" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0iicsc8_di" bpmnElement="flow_escalation_to_timeout_end">
+        <di:waypoint x="530" y="320" />
+        <di:waypoint x="682" y="320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="560" y="286" width="76" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

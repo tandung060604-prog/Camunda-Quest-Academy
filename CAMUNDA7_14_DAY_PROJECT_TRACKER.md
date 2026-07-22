@@ -4,8 +4,12 @@
 
 **Tên dự án:** Camunda 7 — 14-Day Learning & Mini Project
 **Thời lượng:** 14 ngày
-**Thời gian học mỗi ngày:** 6–7 giờ
-**Tổng thời gian dự kiến:** 84–98 giờ
+**Thời gian học mỗi chặng:** 2–3 giờ thực hành tập trung
+**Tổng thời gian dự kiến:** 28–42 giờ
+
+> “Day” là đơn vị học theo thứ tự, không phải deadline theo ngày lịch. Thời
+> lượng trên phản ánh trải nghiệm thực tế; các execution plan có thể chứa block
+> mở rộng để đào sâu hoặc xử lý lỗi.
 **Nền tảng:** Windows 64-bit
 **Phạm vi:** Chỉ tập trung Camunda 7, không dùng Camunda 8 trừ khi được yêu cầu riêng.
 
@@ -221,10 +225,13 @@ End
 
 ## Day 3 — Gateway và điều kiện nghiệp vụ
 
-**Trạng thái:** `TODO`.
+**Trạng thái:** `DONE` — BPMN, hai route kiểm thử và REST history proof đã được review ngày 21/07/2026.
 
 **Execution plan:**
 [`docs/plans/active/DAY_03_GATEWAYS_CONDITIONS_PLAN.md`](docs/plans/active/DAY_03_GATEWAYS_CONDITIONS_PLAN.md)
+
+**Báo cáo:**
+[`docs/reports/day-03-report.md`](docs/reports/day-03-report.md)
 
 ### Kiến thức
 
@@ -248,21 +255,24 @@ End
 
 ### TODO
 
-- [ ] Tạo Exclusive Gateway.
-- [ ] Viết điều kiện dựa trên `numberOfDays`.
-- [ ] Cấu hình default flow.
-- [ ] Test trường hợp `numberOfDays = 2`.
-- [ ] Test trường hợp `numberOfDays = 5`.
-- [ ] Xác nhận process đi đúng nhánh.
+- [x] Tạo Exclusive Gateway.
+- [x] Viết điều kiện dựa trên `numberOfDays`.
+- [x] Cấu hình default flow.
+- [x] Test trường hợp `numberOfDays = 2`.
+- [x] Test trường hợp `numberOfDays = 5`.
+- [x] Xác nhận process đi đúng nhánh.
 
 ---
 
 ## Day 4 — Timer, Boundary Event và Escalation
 
-**Trạng thái:** `TODO`.
+**Trạng thái:** `DONE_WITH_PROOF_BACKLOG` — happy path và timeout path đã PASS; còn thiếu ảnh Modeler và Cockpit/history proof.
 
 **Execution plan:**
 [`docs/plans/active/DAY_04_TIMERS_BOUNDARY_ESCALATION_PLAN.md`](docs/plans/active/DAY_04_TIMERS_BOUNDARY_ESCALATION_PLAN.md)
+
+**Báo cáo:**
+[`docs/reports/day-04-report.md`](docs/reports/day-04-report.md)
 
 ### Kiến thức
 
@@ -284,20 +294,23 @@ User Task: Xử lý yêu cầu
 
 ### TODO
 
-- [ ] Gắn Boundary Timer vào User Task.
-- [ ] Test timeout ngắn.
-- [ ] Tạo nhánh escalation.
+- [x] Gắn Boundary Timer vào User Task.
+- [x] Test timeout ngắn.
+- [x] Tạo nhánh escalation.
 - [ ] Quan sát token trong Cockpit.
-- [ ] Giải thích interrupting và non-interrupting.
+- [x] Giải thích interrupting và non-interrupting.
 
 ---
 
 ## Day 5 — Message Event, Signal Event và Subprocess
 
-**Trạng thái:** `TODO`.
+**Trạng thái:** `DONE` — message correlation, call activity và signal broadcast đã được review ngày 21/07/2026.
 
 **Execution plan:**
 [`docs/plans/active/DAY_05_MESSAGES_SIGNALS_SUBPROCESS_PLAN.md`](docs/plans/active/DAY_05_MESSAGES_SIGNALS_SUBPROCESS_PLAN.md)
+
+**Báo cáo:**
+[`docs/reports/day-05-report.md`](docs/reports/day-05-report.md)
 
 ### Kiến thức
 
@@ -311,21 +324,24 @@ User Task: Xử lý yêu cầu
 
 ### TODO
 
-- [ ] Tạo một process chờ message.
-- [ ] Gửi message bằng REST API.
-- [ ] Correlate message theo business key.
-- [ ] Tạo subprocess.
-- [ ] Tạo call activity.
-- [ ] So sánh message và signal.
+- [x] Tạo một process chờ message.
+- [x] Gửi message bằng REST API.
+- [x] Correlate message theo business key.
+- [x] Tạo subprocess.
+- [x] Tạo call activity.
+- [x] So sánh message và signal.
 
 ---
 
 ## Day 6 — REST API cơ bản
 
-**Trạng thái:** `TODO`.
+**Trạng thái:** `DONE` — đã deploy, start, query, claim, complete, kiểm tra history và xóa an toàn instance thử nghiệm qua REST API ngày 22/07/2026.
 
 **Execution plan:**
 [`docs/plans/active/DAY_06_REST_API_PRACTICE_PLAN.md`](docs/plans/active/DAY_06_REST_API_PRACTICE_PLAN.md)
+
+**Báo cáo:**
+[`docs/reports/day-06-report.md`](docs/reports/day-06-report.md)
 
 ### REST endpoint cần thực hành
 
@@ -341,12 +357,12 @@ User Task: Xử lý yêu cầu
 
 ### TODO
 
-- [ ] Dùng Postman hoặc PowerShell gửi request.
-- [ ] Start process bằng REST.
-- [ ] Lấy danh sách task.
-- [ ] Complete task bằng REST.
-- [ ] Gửi variables đúng schema.
-- [ ] Lưu collection API.
+- [x] Dùng PowerShell gửi request.
+- [x] Start process bằng REST.
+- [x] Lấy danh sách task.
+- [x] Complete task bằng REST.
+- [x] Gửi variables đúng schema.
+- [x] Lưu command collection dưới dạng REST API practice notes.
 
 ---
 

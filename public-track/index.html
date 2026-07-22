@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Lộ trình thực hành Camunda 7 gồm 14 chặng: model, deploy, test, proof và report."
+    />
+    <title>Camunda 7 Practice Track — 14 chặng thực hành</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Camunda 7 Practice Track">C7 / PRACTICE</a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#roadmap">Lộ trình</a>
+        <a href="#method">Phương pháp</a>
+        <a href="#publish">Chia sẻ</a>
+        <a class="nav-source" href="https://github.com/tandung060604-prog/Camunda-Quest-Academy">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section id="top" class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">CAMUNDA 7 · EVIDENCE-BASED PRACTICE</p>
+          <h1 id="hero-title">
+            <span>Học Camunda.</span>
+            <span>Xây, kiểm thử.</span>
+            <span>Chứng minh.</span>
+          </h1>
+          <p class="hero-lede">
+            Một lộ trình 14 chặng cho người mới: từ BPMN đầu tiên đến workflow
+            có REST, External Task, DMN và blueprint dự án OCR.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://github.com/tandung060604-prog/Camunda-Quest-Academy/blob/main/CAMUNDA7_14_DAY_PROJECT_TRACKER.md">Xem tracker trên GitHub ↗</a>
+            <a class="button secondary" href="#start">Bắt đầu từ đây</a>
+          </div>
+          <p class="disclaimer">Lộ trình độc lập, không phải khóa học hoặc chứng chỉ chính thức của Camunda.</p>
+        </div>
+        <aside class="hero-card" aria-label="Tóm tắt lộ trình">
+          <div class="card-topline">TRACK AT A GLANCE</div>
+          <dl>
+            <div><dt><span data-count="14">0</span></dt><dd>chặng theo thứ tự</dd></div>
+            <div><dt><span data-count="2">0</span>-<span data-count="3">0</span>h</dt><dd>thời lượng thực tế mỗi chặng</dd></div>
+            <div><dt><span data-count="5">0</span></dt><dd>artifact: BPMN, test, proof, report, Git</dd></div>
+          </dl>
+          <p>“Day” là một unit học tập, không phải deadline lịch.</p>
+        </aside>
+      </section>
+
+      <section id="start" class="section start-section" aria-labelledby="start-title">
+        <div class="section-heading">
+          <p class="eyebrow">START HERE</p>
+          <h2 id="start-title">Dành cho ai?</h2>
+        </div>
+        <div class="three-grid">
+          <article>
+            <h3>Người mới BPMN</h3>
+            <p>Muốn nhìn thấy model biến thành process instance thay vì chỉ học ký hiệu.</p>
+          </article>
+          <article>
+            <h3>Developer mới với workflow</h3>
+            <p>Muốn luyện REST, worker, retry, incident và integration contract.</p>
+          </article>
+          <article>
+            <h3>Mentor hoặc nhóm học</h3>
+            <p>Cần một checklist có artifact, evidence và tiêu chí review rõ ràng.</p>
+          </article>
+        </div>
+        <div class="start-note">
+          <strong>Cần chuẩn bị:</strong> Camunda Modeler, một Camunda 7 runtime tùy chọn cho live lab, Git và thời gian tập trung 2–3 giờ cho mỗi chặng.
+          Academy vẫn có Simulation Mode cho phần học không cần engine.
+        </div>
+      </section>
+
+      <section id="roadmap" class="section roadmap-section" aria-labelledby="roadmap-title">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">THE 14-STAGE PATH</p>
+            <h2 id="roadmap-title">Từ một task đến workflow tích hợp.</h2>
+          </div>
+          <p>Mỗi chặng có mục tiêu nhỏ, output kiểm chứng được và bước tiếp theo rõ ràng.</p>
+        </div>
+        <ol class="roadmap">
+          <li class="phase foundations">
+            <span class="phase-number">01</span>
+            <div>
+              <p class="phase-label">FOUNDATIONS · DAY 1–3</p>
+              <h3>Khởi động, variables và gateway</h3>
+              <p>Deploy BPMN đầu tiên, xử lý form/variables và route theo điều kiện nghiệp vụ.</p>
+              <a href="https://github.com/tandung060604-prog/Camunda-Quest-Academy/blob/main/docs/reports/day-03-report.md">Xem evidence Day 3 ↗</a>
+            </div>
+          </li>
+          <li class="phase events">
+            <span class="phase-number">02</span>
+            <div>
+              <p class="phase-label">EVENTS & REST · DAY 4–6</p>
+              <h3>Timeout, correlation và REST API</h3>
+              <p>Thiết kế boundary timer, message/signal, subprocess và điều khiển workflow qua HTTP.</p>
+              <a href="https://github.com/tandung060604-prog/Camunda-Quest-Academy/blob/main/docs/reports/day-05-report.md">Xem evidence Day 5 ↗</a>
+            </div>
+          </li>
+          <li class="phase automation">
+            <span class="phase-number">03</span>
+            <div>
+              <p class="phase-label">AUTOMATION · DAY 7–9</p>
+              <h3>External Task và worker</h3>
+              <p>Hiểu lifecycle fetch-lock-complete-failure, sau đó kết nối workflow với Python worker.</p>
+              <a href="https://github.com/tandung060604-prog/Camunda-Quest-Academy/tree/main/docs/plans/active">Xem execution plans ↗</a>
+            </div>
+          </li>
+          <li class="phase reliability">
+            <span class="phase-number">04</span>
+            <div>
+              <p class="phase-label">RELIABILITY · DAY 10–11</p>
+              <h3>Error handling và decision automation</h3>
+              <p>Phân biệt business error, retry, incident; tách rule nghiệp vụ sang DMN.</p>
+              <a href="https://github.com/tandung060604-prog/Camunda-Quest-Academy/blob/main/docs/plans/active/DAY_11_DMN_BUSINESS_RULE_PLAN.md">Xem DMN plan ↗</a>
+            </div>
+          </li>
+          <li class="phase capstone">
+            <span class="phase-number">05</span>
+            <div>
+              <p class="phase-label">CAPSTONE · DAY 12–14</p>
+              <h3>Thiết kế, build và demo một workflow OCR</h3>
+              <p>Chốt scope nhỏ, contract worker, test matrix và demo có manual review/reupload path.</p>
+              <a href="https://github.com/tandung060604-prog/Camunda-Quest-Academy/blob/main/docs/plans/active/DAY_12_OCR_CAPSTONE_DESIGN_PLAN.md">Xem capstone blueprint ↗</a>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="method" class="section method-section" aria-labelledby="method-title">
+        <div class="section-heading">
+          <p class="eyebrow">THE LOOP</p>
+          <h2 id="method-title">Không chỉ “học xong”; phải có evidence.</h2>
+        </div>
+        <div class="loop" role="list" aria-label="Chu trình học thực hành">
+          <div role="listitem"><span>01</span><h3>Model</h3><p>Vẽ BPMN có ID và contract rõ ràng.</p></div>
+          <div role="listitem"><span>02</span><h3>Run</h3><p>Deploy hoặc mô phỏng một luồng cụ thể.</p></div>
+          <div role="listitem"><span>03</span><h3>Test</h3><p>Chạy happy path và exception path.</p></div>
+          <div role="listitem"><span>04</span><h3>Prove</h3><p>Lưu ảnh, REST output và test case vừa đủ.</p></div>
+          <div role="listitem"><span>05</span><h3>Explain</h3><p>Viết report ngắn: học gì, chứng minh ra sao.</p></div>
+        </div>
+      </section>
+
+      <section class="section artifact-section" aria-labelledby="artifact-title">
+        <div class="artifact-copy">
+          <p class="eyebrow">PORTFOLIO, NOT JUST NOTES</p>
+          <h2 id="artifact-title">Mỗi chặng để lại một dấu vết có thể review.</h2>
+          <p>Repository là nguồn sự thật. Báo cáo chỉ tóm tắt kết quả; BPMN, test case và proof giúp mentor hoặc recruiter kiểm chứng lại.</p>
+        </div>
+        <ul class="artifact-list">
+          <li><span>BPMN / DMN</span><strong>model có thể mở lại</strong></li>
+          <li><span>Test case</span><strong>input, expected, actual, result</strong></li>
+          <li><span>Proof</span><strong>ảnh hoặc REST output đã redaction</strong></li>
+          <li><span>Report</span><strong>kiến thức, kết quả, lỗi, next step</strong></li>
+          <li><span>Git history</span><strong>tiến độ có thể truy vết</strong></li>
+        </ul>
+      </section>
+
+      <section id="publish" class="section publish-section" aria-labelledby="publish-title">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">SHARE THE JOURNEY</p>
+            <h2 id="publish-title">Một repo, một landing page, bốn bài viết.</h2>
+          </div>
+          <p>Không cần biến 14 report thành 14 bài blog dài.</p>
+        </div>
+        <div class="publish-grid">
+          <article><span>01</span><h3>Khởi động Camunda</h3><p>Day 1–3: runtime, forms, variables và gateway.</p></article>
+          <article><span>02</span><h3>Events và REST</h3><p>Day 4–6: timer, message, signal và API.</p></article>
+          <article><span>03</span><h3>Automation thực tế</h3><p>Day 7–11: worker, failure, incident và DMN.</p></article>
+          <article><span>04</span><h3>Capstone OCR</h3><p>Day 12–14: scope, contract, test matrix và demo.</p></article>
+        </div>
+        <div class="publication-actions">
+          <a class="button primary" href="https://github.com/tandung060604-prog/Camunda-Quest-Academy">Mở repository ↗</a>
+          <a class="button secondary" href="https://github.com/tandung060604-prog/Camunda-Quest-Academy/blob/main/docs/PUBLIC_TRACK_PUBLICATION_GUIDE.md">Đọc publishing guide ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Camunda 7 Practice Track · Vietnamese-first · Evidence-based learning</p>
+      <a href="https://github.com/tandung060604-prog/Camunda-Quest-Academy">Source repository ↗</a>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

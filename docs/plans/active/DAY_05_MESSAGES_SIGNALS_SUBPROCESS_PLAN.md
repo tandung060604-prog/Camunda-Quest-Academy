@@ -2,7 +2,7 @@
 
 ## Trạng thái và thời lượng
 
-- Trạng thái: `TODO`.
+- Trạng thái: `DONE`.
 - Thời gian làm việc: 6 giờ 10 phút.
 - Nghỉ: 3 × 10 phút.
 - Tổng dự kiến: 6 giờ 40 phút.
@@ -107,10 +107,10 @@ Không dùng chung process key với main process.
 
 ### Acceptance
 
-- [ ] Message name dùng kebab-case.
-- [ ] Catch Event tham chiếu đúng message.
-- [ ] Embedded Subprocess có Start/Task/End riêng.
-- [ ] Call Activity tham chiếu đúng called process key.
+- [x] Message name dùng kebab-case.
+- [x] Catch Event tham chiếu đúng message.
+- [x] Embedded Subprocess có Start/Task/End riêng.
+- [x] Call Activity tham chiếu đúng called process key.
 
 ## Block 4 — Test message correlation (75 phút)
 
@@ -209,9 +209,15 @@ Proof naming:
 
 ## Definition of Done
 
-- [ ] Message correlate đúng từng business key.
-- [ ] Embedded Subprocess chạy trong main process.
-- [ ] Call Activity tạo called process.
-- [ ] Signal broadcast tới hai listener đang chờ.
-- [ ] Giải thích được Message vs Signal.
-- [ ] Có ba BPMN, test cases, proof và report ngắn.
+- [x] Message correlate đúng từng business key.
+- [x] Embedded Subprocess chạy trong main process.
+- [x] Call Activity tạo called process.
+- [x] Signal broadcast tới hai listener đang chờ.
+- [x] Giải thích được Message vs Signal.
+- [x] Có ba BPMN, test cases, proof và report ngắn.
+
+### Review evidence ngày 21/07/2026
+
+- Năm file proof đã được nhập và toàn bộ hash khớp package nguồn.
+- Proof `03` và `04` là cùng một capture; nó có đủ evidence cho cả selective
+  message correlation và called process instance.
