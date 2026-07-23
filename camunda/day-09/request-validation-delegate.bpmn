@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1vpm4eo" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.49.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="day-09-request-validation" name="Day 9 - Request Validation" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0xtgudk</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="validate_request_amount_task" name="Validate request amount" camunda:delegateExpression="${requestValidationDelegate}">
+      <bpmn:incoming>Flow_0xtgudk</bpmn:incoming>
+      <bpmn:outgoing>Flow_19r3c0x</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="validation_result_gateway" name="Validation result?">
+      <bpmn:incoming>Flow_19r3c0x</bpmn:incoming>
+      <bpmn:outgoing>Flow_134wk30</bpmn:outgoing>
+      <bpmn:outgoing>Flow_01bdztt</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="review_accepted_request_task" name="Review accepted request" camunda:candidateUsers="demo">
+      <bpmn:incoming>Flow_134wk30</bpmn:incoming>
+      <bpmn:outgoing>Flow_1g9ugcu</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Event_01waqb6" name="Accepted">
+      <bpmn:incoming>Flow_1g9ugcu</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="review_rejected_request_task" name="Review rejected request" camunda:candidateUsers="demo">
+      <bpmn:incoming>Flow_01bdztt</bpmn:incoming>
+      <bpmn:outgoing>Flow_136aokr</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Event_0217wiz" name="Rejected">
+      <bpmn:incoming>Flow_136aokr</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0xtgudk" sourceRef="StartEvent_1" targetRef="validate_request_amount_task" />
+    <bpmn:sequenceFlow id="Flow_19r3c0x" sourceRef="validate_request_amount_task" targetRef="validation_result_gateway" />
+    <bpmn:sequenceFlow id="Flow_134wk30" sourceRef="validation_result_gateway" targetRef="review_accepted_request_task">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${validationResult == 'ACCEPTED'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1g9ugcu" sourceRef="review_accepted_request_task" targetRef="Event_01waqb6" />
+    <bpmn:sequenceFlow id="Flow_01bdztt" sourceRef="validation_result_gateway" targetRef="review_rejected_request_task">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${validationResult == 'REJECTED'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_136aokr" sourceRef="review_rejected_request_task" targetRef="Event_0217wiz" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="day-09-request-validation">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1moyrop_di" bpmnElement="validate_request_amount_task">
+        <dc:Bounds x="270" y="60" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1fy0r7i_di" bpmnElement="validation_result_gateway" isMarkerVisible="true">
+        <dc:Bounds x="475" y="75" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="458" y="45" width="84" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_02u5msk_di" bpmnElement="review_accepted_request_task">
+        <dc:Bounds x="630" y="60" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_01waqb6_di" bpmnElement="Event_01waqb6">
+        <dc:Bounds x="832" y="82" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="827" y="125" width="46" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1j1rs0p" bpmnElement="review_rejected_request_task">
+        <dc:Bounds x="630" y="200" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0gkh9vl" bpmnElement="Event_0217wiz">
+        <dc:Bounds x="832" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="828" y="265" width="44" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0xtgudk_di" bpmnElement="Flow_0xtgudk">
+        <di:waypoint x="188" y="100" />
+        <di:waypoint x="270" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_19r3c0x_di" bpmnElement="Flow_19r3c0x">
+        <di:waypoint x="370" y="100" />
+        <di:waypoint x="475" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_134wk30_di" bpmnElement="Flow_134wk30">
+        <di:waypoint x="525" y="100" />
+        <di:waypoint x="630" y="100" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="537" y="82" width="82" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1g9ugcu_di" bpmnElement="Flow_1g9ugcu">
+        <di:waypoint x="730" y="100" />
+        <di:waypoint x="832" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_01bdztt_di" bpmnElement="Flow_01bdztt">
+        <di:waypoint x="500" y="125" />
+        <di:waypoint x="500" y="240" />
+        <di:waypoint x="630" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_136aokr_di" bpmnElement="Flow_136aokr">
+        <di:waypoint x="730" y="240" />
+        <di:waypoint x="832" y="240" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

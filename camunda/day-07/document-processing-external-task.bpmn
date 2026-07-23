@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0rulwh2" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.49.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="day-07-document-processing" name="Day 7 - Document Processing" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="documentId" label="Document ID" type="string">
+            <camunda:validation />
+          </camunda:formField>
+          <camunda:formField id="documentType" label="Document Type" type="string">
+            <camunda:validation />
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>Flow_0fr7007</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="validate_document_task" name="Validate document" camunda:type="external" camunda:topic="validate-document">
+      <bpmn:incoming>Flow_0fr7007</bpmn:incoming>
+      <bpmn:outgoing>Flow_1eb34y8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="document_valid_gateway" name="Document valid?" default="Flow_1oz355p">
+      <bpmn:documentation>isValid</bpmn:documentation>
+      <bpmn:incoming>Flow_1eb34y8</bpmn:incoming>
+      <bpmn:outgoing>Flow_1a2zf92</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1oz355p</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="process_document_task" name="Process document" camunda:type="external" camunda:topic="process-document">
+      <bpmn:incoming>Flow_1a2zf92</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ij3ajm</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="end_completed_event" name="Completed">
+      <bpmn:incoming>Flow_1ij3ajm</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0fr7007" sourceRef="StartEvent_1" targetRef="validate_document_task" />
+    <bpmn:sequenceFlow id="Flow_1eb34y8" sourceRef="validate_document_task" targetRef="document_valid_gateway" />
+    <bpmn:sequenceFlow id="Flow_1a2zf92" name="Valid" sourceRef="document_valid_gateway" targetRef="process_document_task">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${isValid == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1ij3ajm" sourceRef="process_document_task" targetRef="end_completed_event" />
+    <bpmn:userTask id="request_corrected_document_task" name="Request corrected document" camunda:candidateUsers="demo">
+      <bpmn:incoming>Flow_1oz355p</bpmn:incoming>
+      <bpmn:outgoing>Flow_1g93j35</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_1oz355p" name="Default Flow" sourceRef="document_valid_gateway" targetRef="request_corrected_document_task" />
+    <bpmn:endEvent id="end_rejected_event" name="Rejected">
+      <bpmn:incoming>Flow_1g93j35</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1g93j35" sourceRef="request_corrected_document_task" targetRef="end_rejected_event" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="day-07-document-processing">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="182" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0xuc6q2_di" bpmnElement="validate_document_task">
+        <dc:Bounds x="320" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0xhnssx_di" bpmnElement="document_valid_gateway" isMarkerVisible="true">
+        <dc:Bounds x="535" y="95" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="519" y="65" width="82" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_09j1fin" bpmnElement="process_document_task">
+        <dc:Bounds x="710" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0auuqa4_di" bpmnElement="end_completed_event">
+        <dc:Bounds x="962" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="953" y="145" width="54" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1p91cdy_di" bpmnElement="request_corrected_document_task">
+        <dc:Bounds x="710" y="210" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_05o2hzf_di" bpmnElement="end_rejected_event">
+        <dc:Bounds x="962" y="232" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="958" y="275" width="44" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0fr7007_di" bpmnElement="Flow_0fr7007">
+        <di:waypoint x="218" y="120" />
+        <di:waypoint x="320" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1eb34y8_di" bpmnElement="Flow_1eb34y8">
+        <di:waypoint x="420" y="120" />
+        <di:waypoint x="535" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1a2zf92_di" bpmnElement="Flow_1a2zf92">
+        <di:waypoint x="585" y="120" />
+        <di:waypoint x="710" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="636" y="102" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ij3ajm_di" bpmnElement="Flow_1ij3ajm">
+        <di:waypoint x="810" y="120" />
+        <di:waypoint x="962" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1oz355p_di" bpmnElement="Flow_1oz355p">
+        <di:waypoint x="560" y="145" />
+        <di:waypoint x="560" y="250" />
+        <di:waypoint x="710" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="599" y="262.5" width="62" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1g93j35_di" bpmnElement="Flow_1g93j35">
+        <di:waypoint x="810" y="250" />
+        <di:waypoint x="962" y="250" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
